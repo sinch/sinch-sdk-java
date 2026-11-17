@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 public class E164PhoneNumber {
 
   private static final Logger LOGGER = Logger.getLogger(E164PhoneNumber.class.getName());
-  // See https://community.sinch.com/t5/Glossary/E-164/ta-p/7537
+  // See https://support.sinch.com/hc/en-us/articles/52299961578771-E-164
   private static final Pattern PATTERN =
       // adapted from https://stackoverflow.com/a/40347281
       Pattern.compile(
