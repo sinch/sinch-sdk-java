@@ -1,0 +1,32 @@
+{
+  "app_id": "app id value",
+  "accepted_time": "2026-11-19T15:30:01.123456Z",
+  "event_time": "2026-11-19T15:29:58Z",
+  "message_metadata": "metadata value",
+  "project_id": "project id value",
+  "correlation_id": "correlation id value",
+  "message_observed_notification": {
+    "message": {
+      "id": "message id",
+      "direction": "TO_CONTACT",
+      "app_message": {
+        "text_message": {
+          "text": "This is a text message."
+        }
+      },
+      "channel_identity": {
+        "app_id": "an app id",
+        "channel": "WHATSAPP",
+        "identity": "an identity"
+      },
+      "conversation_id": "conversation id",
+      "contact_id": "contact id",
+      "metadata": "",
+      "accept_time": "2026-11-19T15:29:58Z",
+      "sender_id": "sender id value",
+      "processing_mode": "CONVERSATION",
+      "injected": false
+    },
+    "origin": "WHATSAPP_BUSINESS_APP"
+  }
+}
