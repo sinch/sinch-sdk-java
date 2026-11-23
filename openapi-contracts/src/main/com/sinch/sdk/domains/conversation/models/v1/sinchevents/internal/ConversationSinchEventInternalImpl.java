@@ -29,6 +29,7 @@ import com.sinch.sdk.domains.conversation.models.v1.sinchevents.delivery.EventDe
 import com.sinch.sdk.domains.conversation.models.v1.sinchevents.delivery.MessageDeliveryReceiptEventImpl;
 import com.sinch.sdk.domains.conversation.models.v1.sinchevents.inbound.InboundEventImpl;
 import com.sinch.sdk.domains.conversation.models.v1.sinchevents.message.MessageInboundEventImpl;
+import com.sinch.sdk.domains.conversation.models.v1.sinchevents.message.MessageObservedEventImpl;
 import com.sinch.sdk.domains.conversation.models.v1.sinchevents.message.MessageSubmitEventImpl;
 import com.sinch.sdk.domains.conversation.models.v1.sinchevents.opting.OptInEventImpl;
 import com.sinch.sdk.domains.conversation.models.v1.sinchevents.opting.OptOutEventImpl;
@@ -724,6 +725,47 @@ public class ConversationSinchEventInternalImpl extends AbstractOpenApiSchema
             e);
       }
 
+      // deserialize MessageObservedEventImpl
+      try {
+        boolean attemptParsing = true;
+        // ensure that we respect type coercion as set on the client ObjectMapper
+        if (MessageObservedEventImpl.class.equals(Integer.class)
+            || MessageObservedEventImpl.class.equals(Long.class)
+            || MessageObservedEventImpl.class.equals(Float.class)
+            || MessageObservedEventImpl.class.equals(Double.class)
+            || MessageObservedEventImpl.class.equals(Boolean.class)
+            || MessageObservedEventImpl.class.equals(String.class)) {
+          attemptParsing = typeCoercion;
+          if (!attemptParsing) {
+            attemptParsing |=
+                ((MessageObservedEventImpl.class.equals(Integer.class)
+                        || MessageObservedEventImpl.class.equals(Long.class))
+                    && token == JsonToken.VALUE_NUMBER_INT);
+            attemptParsing |=
+                ((MessageObservedEventImpl.class.equals(Float.class)
+                        || MessageObservedEventImpl.class.equals(Double.class))
+                    && token == JsonToken.VALUE_NUMBER_FLOAT);
+            attemptParsing |=
+                (MessageObservedEventImpl.class.equals(Boolean.class)
+                    && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
+            attemptParsing |=
+                (MessageObservedEventImpl.class.equals(String.class)
+                    && token == JsonToken.VALUE_STRING);
+          }
+        }
+        if (attemptParsing) {
+          deserialized = tree.traverse(jp.getCodec()).readValueAs(MessageObservedEventImpl.class);
+          // TODO: there is no validation against JSON schema constraints
+          // (min, max, enum, pattern...), this does not perform a strict JSON
+          // validation, which means the 'match' count may be higher than it should be.
+          match++;
+          log.log(Level.FINER, "Input data matches schema 'MessageObservedEventImpl'");
+        }
+      } catch (Exception e) {
+        // deserialization failed, continue
+        log.log(Level.FINER, "Input data does not match schema 'MessageObservedEventImpl'", e);
+      }
+
       // deserialize MessageSubmitEventImpl
       try {
         boolean attemptParsing = true;
@@ -1074,6 +1116,11 @@ public class ConversationSinchEventInternalImpl extends AbstractOpenApiSchema
     setActualInstance(o);
   }
 
+  public ConversationSinchEventInternalImpl(MessageObservedEventImpl o) {
+    super("oneOf", Boolean.FALSE);
+    setActualInstance(o);
+  }
+
   public ConversationSinchEventInternalImpl(MessageSubmitEventImpl o) {
     super("oneOf", Boolean.FALSE);
     setActualInstance(o);
@@ -1123,6 +1170,7 @@ public class ConversationSinchEventInternalImpl extends AbstractOpenApiSchema
     schemas.put(
         "MessageInboundSmartConversationRedactionEventImpl",
         MessageInboundSmartConversationRedactionEventImpl.class);
+    schemas.put("MessageObservedEventImpl", MessageObservedEventImpl.class);
     schemas.put("MessageSubmitEventImpl", MessageSubmitEventImpl.class);
     schemas.put("OptInEventImpl", OptInEventImpl.class);
     schemas.put("OptOutEventImpl", OptOutEventImpl.class);
@@ -1145,9 +1193,9 @@ public class ConversationSinchEventInternalImpl extends AbstractOpenApiSchema
    * ContactUpdateEventImpl, ConversationDeleteEventImpl, ConversationStartEventImpl,
    * ConversationStopEventImpl, EventDeliveryReceiptEventImpl, InboundEventImpl,
    * MessageDeliveryReceiptEventImpl, MessageInboundEventImpl,
-   * MessageInboundSmartConversationRedactionEventImpl, MessageSubmitEventImpl, OptInEventImpl,
-   * OptOutEventImpl, RecordNotificationEventImpl, SmartConversationsEventImpl,
-   * UnsupportedCallbackEventImpl
+   * MessageInboundSmartConversationRedactionEventImpl, MessageObservedEventImpl,
+   * MessageSubmitEventImpl, OptInEventImpl, OptOutEventImpl, RecordNotificationEventImpl,
+   * SmartConversationsEventImpl, UnsupportedCallbackEventImpl
    *
    * <p>It could be an instance of the 'oneOf' schemas. The oneOf child schemas may themselves be a
    * composed schema (allOf, anyOf, oneOf).
@@ -1244,6 +1292,12 @@ public class ConversationSinchEventInternalImpl extends AbstractOpenApiSchema
     }
 
     if (JSONNavigator.isInstanceOf(
+        MessageObservedEventImpl.class, instance, new HashSet<Class<?>>())) {
+      super.setActualInstance(instance);
+      return;
+    }
+
+    if (JSONNavigator.isInstanceOf(
         MessageSubmitEventImpl.class, instance, new HashSet<Class<?>>())) {
       super.setActualInstance(instance);
       return;
@@ -1284,9 +1338,10 @@ public class ConversationSinchEventInternalImpl extends AbstractOpenApiSchema
             + " ContactUpdateEventImpl, ConversationDeleteEventImpl, ConversationStartEventImpl,"
             + " ConversationStopEventImpl, EventDeliveryReceiptEventImpl, InboundEventImpl,"
             + " MessageDeliveryReceiptEventImpl, MessageInboundEventImpl,"
-            + " MessageInboundSmartConversationRedactionEventImpl, MessageSubmitEventImpl,"
-            + " OptInEventImpl, OptOutEventImpl, RecordNotificationEventImpl,"
-            + " SmartConversationsEventImpl, UnsupportedCallbackEventImpl");
+            + " MessageInboundSmartConversationRedactionEventImpl, MessageObservedEventImpl,"
+            + " MessageSubmitEventImpl, OptInEventImpl, OptOutEventImpl,"
+            + " RecordNotificationEventImpl, SmartConversationsEventImpl,"
+            + " UnsupportedCallbackEventImpl");
   }
 
   /**
@@ -1295,18 +1350,18 @@ public class ConversationSinchEventInternalImpl extends AbstractOpenApiSchema
    * ContactMergeEventImpl, ContactUpdateEventImpl, ConversationDeleteEventImpl,
    * ConversationStartEventImpl, ConversationStopEventImpl, EventDeliveryReceiptEventImpl,
    * InboundEventImpl, MessageDeliveryReceiptEventImpl, MessageInboundEventImpl,
-   * MessageInboundSmartConversationRedactionEventImpl, MessageSubmitEventImpl, OptInEventImpl,
-   * OptOutEventImpl, RecordNotificationEventImpl, SmartConversationsEventImpl,
-   * UnsupportedCallbackEventImpl
+   * MessageInboundSmartConversationRedactionEventImpl, MessageObservedEventImpl,
+   * MessageSubmitEventImpl, OptInEventImpl, OptOutEventImpl, RecordNotificationEventImpl,
+   * SmartConversationsEventImpl, UnsupportedCallbackEventImpl
    *
    * @return The actual instance (CapabilityEventImpl, ChannelEventImpl, ContactCreateEventImpl,
    *     ContactDeleteEventImpl, ContactIdentitiesDuplicationEventImpl, ContactMergeEventImpl,
    *     ContactUpdateEventImpl, ConversationDeleteEventImpl, ConversationStartEventImpl,
    *     ConversationStopEventImpl, EventDeliveryReceiptEventImpl, InboundEventImpl,
    *     MessageDeliveryReceiptEventImpl, MessageInboundEventImpl,
-   *     MessageInboundSmartConversationRedactionEventImpl, MessageSubmitEventImpl, OptInEventImpl,
-   *     OptOutEventImpl, RecordNotificationEventImpl, SmartConversationsEventImpl,
-   *     UnsupportedCallbackEventImpl)
+   *     MessageInboundSmartConversationRedactionEventImpl, MessageObservedEventImpl,
+   *     MessageSubmitEventImpl, OptInEventImpl, OptOutEventImpl, RecordNotificationEventImpl,
+   *     SmartConversationsEventImpl, UnsupportedCallbackEventImpl)
    */
   @Override
   public Object getActualInstance() {
@@ -1482,6 +1537,17 @@ public class ConversationSinchEventInternalImpl extends AbstractOpenApiSchema
   public MessageInboundSmartConversationRedactionEventImpl
       getMessageInboundSmartConversationRedactionEventImpl() throws ClassCastException {
     return (MessageInboundSmartConversationRedactionEventImpl) super.getActualInstance();
+  }
+
+  /**
+   * Get the actual instance of `MessageObservedEventImpl`. If the actual instance is not
+   * `MessageObservedEventImpl`, the ClassCastException will be thrown.
+   *
+   * @return The actual instance of `MessageObservedEventImpl`
+   * @throws ClassCastException if the instance is not `MessageObservedEventImpl`
+   */
+  public MessageObservedEventImpl getMessageObservedEventImpl() throws ClassCastException {
+    return (MessageObservedEventImpl) super.getActualInstance();
   }
 
   /**
