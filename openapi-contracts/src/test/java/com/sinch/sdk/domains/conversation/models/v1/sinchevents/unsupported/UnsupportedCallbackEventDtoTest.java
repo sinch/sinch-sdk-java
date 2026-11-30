@@ -10,6 +10,7 @@ import com.sinch.sdk.domains.conversation.models.v1.ChannelIdentityDtoTest;
 import com.sinch.sdk.domains.conversation.models.v1.ConversationChannel;
 import com.sinch.sdk.domains.conversation.models.v1.ProcessingMode;
 import java.time.Instant;
+import java.util.Collections;
 import org.json.JSONException;
 import org.junit.jupiter.api.Test;
 import org.skyscreamer.jsonassert.JSONAssert;
@@ -33,6 +34,8 @@ public class UnsupportedCallbackEventDtoTest extends ConversationBaseTest {
           .setMessageMetadata("metadata value")
           .setProjectId("project id value")
           .setCorrelationId("correlation id value")
+          .setChannelMetadata(
+              Collections.singletonMap("channel_metadata_key", "channel metadata value"))
           .setCallback(
               UnsupportedCallbackEventCallback.builder()
                   .setChannel(ConversationChannel.MESSENGER)

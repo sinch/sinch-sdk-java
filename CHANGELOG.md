@@ -15,6 +15,11 @@ All notable changes to the **Sinch Java SDK** are documented in this file.
 > - `[tech]` — technical improvement
 
 ---
+## v2.6.0 - Unreleased
+
+### Conversation
+- **[feature]** Sinch Events: new `channelMetadata` field with additional metadata provided by the channel
+
 ## v2.5.0 - 2026-11-19
 
 ### SDK

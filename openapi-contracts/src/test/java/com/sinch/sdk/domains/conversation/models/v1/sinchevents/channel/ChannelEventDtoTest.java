@@ -27,6 +27,8 @@ public class ChannelEventDtoTest extends ConversationBaseTest {
                   .setMessageMetadata("metadata value")
                   .setProjectId("project id value")
                   .setCorrelationId("correlation id value")
+                  .setChannelMetadata(
+                      Collections.singletonMap("channel_metadata_key", "channel metadata value"))
                   .setNotification(
                       ChannelEventNotification.builder()
                           .setChannel(ConversationChannel.WHATSAPP)
