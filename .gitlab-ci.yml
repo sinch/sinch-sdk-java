@@ -77,6 +77,9 @@ e2e-tests:
     # CI/CD > Job token permissions).
     - git clone "https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/sinch/sinch-projects/enterprise-and-messaging/documentation/developer-experience/sdks/sinch-sdk-mockserver.git" sinch-sdk-mockserver
     - ln -s "$CI_PROJECT_DIR/sinch-sdk-mockserver/features" client/src/test/resources
+    # Log the mock the tests target and fail fast if it is down.
+    - echo "Mock server $SINCH_MOCKSERVER_BASE_URL"
+    - curl -sSf -o /dev/null "$SINCH_MOCKSERVER_BASE_URL/health"
     - mvn -B -DskipUTs -Dspotless.check.skip=true verify --file pom.xml
 
 # Replaces .github/workflows/samples-compilation.yaml.
