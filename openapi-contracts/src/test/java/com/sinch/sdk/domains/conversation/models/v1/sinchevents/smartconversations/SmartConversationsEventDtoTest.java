@@ -10,6 +10,7 @@ import com.sinch.sdk.domains.conversation.models.v1.ConversationChannel;
 import com.sinch.sdk.domains.conversation.models.v1.sinchevents.smartconversations.OffensiveAnalysis.EvaluationEnum;
 import java.time.Instant;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -131,6 +132,8 @@ public class SmartConversationsEventDtoTest extends ConversationBaseTest {
           .setMessageMetadata("metadata value")
           .setProjectId("project id value")
           .setCorrelationId("correlation id value")
+          .setChannelMetadata(
+              Collections.singletonMap("channel_metadata_key", "channel metadata value"))
           .setNotification(notification)
           .build();
 

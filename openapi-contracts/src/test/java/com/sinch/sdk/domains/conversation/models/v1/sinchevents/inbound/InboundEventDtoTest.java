@@ -12,6 +12,7 @@ import com.sinch.sdk.domains.conversation.models.v1.events.types.ComposingEventD
 import com.sinch.sdk.domains.conversation.models.v1.events.types.ReactionEventDtoTest;
 import com.sinch.sdk.domains.conversation.models.v1.sinchevents.inbound.Event.DirectionEnum;
 import java.time.Instant;
+import java.util.Collections;
 import org.json.JSONException;
 import org.junit.jupiter.api.Test;
 import org.skyscreamer.jsonassert.JSONAssert;
@@ -41,6 +42,8 @@ public class InboundEventDtoTest extends ConversationBaseTest {
           .setMessageMetadata("metadata value")
           .setProjectId("project id value")
           .setCorrelationId("correlation id value")
+          .setChannelMetadata(
+              Collections.singletonMap("channel_metadata_key", "channel metadata value"))
           .setEvent(
               Event.builder()
                   .setId("event id")
@@ -62,6 +65,8 @@ public class InboundEventDtoTest extends ConversationBaseTest {
           .setMessageMetadata("metadata value")
           .setProjectId("project id value")
           .setCorrelationId("correlation id value")
+          .setChannelMetadata(
+              Collections.singletonMap("channel_metadata_key", "channel metadata value"))
           .setEvent(
               Event.builder()
                   .setId("event id")

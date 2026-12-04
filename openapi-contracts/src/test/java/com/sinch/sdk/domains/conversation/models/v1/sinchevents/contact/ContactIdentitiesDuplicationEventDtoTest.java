@@ -9,6 +9,7 @@ import com.sinch.sdk.domains.conversation.models.v1.sinchevents.internal.Convers
 import com.sinch.sdk.domains.conversation.models.v1.sinchevents.internal.ConversationSinchEventInternalImpl;
 import java.time.Instant;
 import java.util.Arrays;
+import java.util.Collections;
 import org.junit.jupiter.api.Test;
 
 @TestWithResources
@@ -28,6 +29,8 @@ public class ContactIdentitiesDuplicationEventDtoTest extends ConversationBaseTe
                   .setMessageMetadata("metadata value")
                   .setProjectId("project id value")
                   .setCorrelationId("correlation id value")
+                  .setChannelMetadata(
+                      Collections.singletonMap("channel_metadata_key", "channel metadata value"))
                   .setDuplicatedIdentities(
                       Arrays.asList(
                           DuplicatedIdentities.builder()

@@ -10,6 +10,7 @@ import com.sinch.sdk.domains.conversation.models.v1.ConversationChannel;
 import com.sinch.sdk.domains.conversation.models.v1.ProcessingMode;
 import com.sinch.sdk.domains.conversation.models.v1.sinchevents.opting.OptInEventNotification.StatusEnum;
 import java.time.Instant;
+import java.util.Collections;
 import org.json.JSONException;
 import org.junit.jupiter.api.Test;
 import org.skyscreamer.jsonassert.JSONAssert;
@@ -31,6 +32,8 @@ public class OptInEventDtoTest extends ConversationBaseTest {
           .setMessageMetadata("metadata value")
           .setProjectId("project id value")
           .setCorrelationId("correlation id value")
+          .setChannelMetadata(
+              Collections.singletonMap("channel_metadata_key", "channel metadata value"))
           .setNotification(
               OptInEventNotification.builder()
                   .setRequestId("request id")

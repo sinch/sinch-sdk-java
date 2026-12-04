@@ -18,6 +18,7 @@ All notable changes to the **Sinch Java SDK** are documented in this file.
 ## v2.6.0 - Unreleased
 
 ### Conversation
+- **[feature]** Sinch Events: new `channelMetadata` field with additional metadata provided by the channel
 - **[feature]** `EventDestinationTrigger`: new `MESSAGE_OBSERVED` value
 - **[feature]** `MessageObservedEvent`: new Sinch Event, for business messages sent outside Conversation API
 

@@ -8,6 +8,7 @@ import com.sinch.sdk.domains.conversation.models.v1.contacts.ContactDtoTest;
 import com.sinch.sdk.domains.conversation.models.v1.sinchevents.internal.ConversationSinchEventInternal;
 import com.sinch.sdk.domains.conversation.models.v1.sinchevents.internal.ConversationSinchEventInternalImpl;
 import java.time.Instant;
+import java.util.Collections;
 import org.junit.jupiter.api.Test;
 
 @TestWithResources
@@ -26,6 +27,8 @@ public class ContactDeleteEventDtoTest extends ConversationBaseTest {
                   .setMessageMetadata("metadata value")
                   .setProjectId("project id value")
                   .setCorrelationId("correlation id value")
+                  .setChannelMetadata(
+                      Collections.singletonMap("channel_metadata_key", "channel metadata value"))
                   .setNotification(
                       ContactNotification.builder()
                           .setContact(ContactDtoTest.expectedContactResponseDto)

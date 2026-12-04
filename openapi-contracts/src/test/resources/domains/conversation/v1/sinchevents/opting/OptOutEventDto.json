@@ -5,6 +5,9 @@
   "message_metadata": "metadata value",
   "project_id": "project id value",
   "correlation_id": "correlation id value",
+  "channel_metadata": {
+    "channel_metadata_key": "channel metadata value"
+  },
   "opt_out_notification": {
     "request_id": "request id",
     "contact_id": "contact id",

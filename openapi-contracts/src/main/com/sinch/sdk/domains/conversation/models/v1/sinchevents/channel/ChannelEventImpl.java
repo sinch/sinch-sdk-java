@@ -17,6 +17,7 @@ import java.util.Objects;
   ChannelEventImpl.JSON_PROPERTY_PROJECT_ID,
   ChannelEventImpl.JSON_PROPERTY_MESSAGE_METADATA,
   ChannelEventImpl.JSON_PROPERTY_CORRELATION_ID,
+  ChannelEventImpl.JSON_PROPERTY_CHANNEL_METADATA,
   ChannelEventImpl.JSON_PROPERTY_CHANNEL_EVENT_NOTIFICATION
 })
 @JsonFilter("uninitializedFilter")
@@ -50,6 +51,10 @@ public class ChannelEventImpl
 
   private OptionalValue<String> correlationId;
 
+  public static final String JSON_PROPERTY_CHANNEL_METADATA = "channel_metadata";
+
+  private OptionalValue<Object> channelMetadata;
+
   public static final String JSON_PROPERTY_CHANNEL_EVENT_NOTIFICATION =
       "channel_event_notification";
 
@@ -64,6 +69,7 @@ public class ChannelEventImpl
       OptionalValue<String> projectId,
       OptionalValue<String> messageMetadata,
       OptionalValue<String> correlationId,
+      OptionalValue<Object> channelMetadata,
       OptionalValue<ChannelEventNotification> notification) {
     this.appId = appId;
     this.acceptedTime = acceptedTime;
@@ -71,6 +77,7 @@ public class ChannelEventImpl
     this.projectId = projectId;
     this.messageMetadata = messageMetadata;
     this.correlationId = correlationId;
+    this.channelMetadata = channelMetadata;
     this.notification = notification;
   }
 
@@ -141,6 +148,17 @@ public class ChannelEventImpl
   }
 
   @JsonIgnore
+  public Object getChannelMetadata() {
+    return channelMetadata.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_CHANNEL_METADATA)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OptionalValue<Object> channelMetadata() {
+    return channelMetadata;
+  }
+
+  @JsonIgnore
   public ChannelEventNotification getNotification() {
     return notification.orElse(null);
   }
@@ -167,13 +185,21 @@ public class ChannelEventImpl
         && Objects.equals(this.projectId, channelEvent.projectId)
         && Objects.equals(this.messageMetadata, channelEvent.messageMetadata)
         && Objects.equals(this.correlationId, channelEvent.correlationId)
+        && Objects.equals(this.channelMetadata, channelEvent.channelMetadata)
         && Objects.equals(this.notification, channelEvent.notification);
   }
 
   @Override
   public int hashCode() {
     return Objects.hash(
-        appId, acceptedTime, eventTime, projectId, messageMetadata, correlationId, notification);
+        appId,
+        acceptedTime,
+        eventTime,
+        projectId,
+        messageMetadata,
+        correlationId,
+        channelMetadata,
+        notification);
   }
 
   @Override
@@ -186,6 +212,7 @@ public class ChannelEventImpl
     sb.append("    projectId: ").append(toIndentedString(projectId)).append("\n");
     sb.append("    messageMetadata: ").append(toIndentedString(messageMetadata)).append("\n");
     sb.append("    correlationId: ").append(toIndentedString(correlationId)).append("\n");
+    sb.append("    channelMetadata: ").append(toIndentedString(channelMetadata)).append("\n");
     sb.append("    notification: ").append(toIndentedString(notification)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -209,6 +236,7 @@ public class ChannelEventImpl
     OptionalValue<String> projectId = OptionalValue.empty();
     OptionalValue<String> messageMetadata = OptionalValue.empty();
     OptionalValue<String> correlationId = OptionalValue.empty();
+    OptionalValue<Object> channelMetadata = OptionalValue.empty();
     OptionalValue<ChannelEventNotification> notification = OptionalValue.empty();
 
     @JsonProperty(value = JSON_PROPERTY_APP_ID, required = true)
@@ -247,6 +275,12 @@ public class ChannelEventImpl
       return this;
     }
 
+    @JsonProperty(JSON_PROPERTY_CHANNEL_METADATA)
+    public Builder setChannelMetadata(Object channelMetadata) {
+      this.channelMetadata = OptionalValue.of(channelMetadata);
+      return this;
+    }
+
     @JsonProperty(value = JSON_PROPERTY_CHANNEL_EVENT_NOTIFICATION, required = true)
     public Builder setNotification(ChannelEventNotification notification) {
       this.notification = OptionalValue.of(notification);
@@ -255,7 +289,14 @@ public class ChannelEventImpl
 
     public ChannelEvent build() {
       return new ChannelEventImpl(
-          appId, acceptedTime, eventTime, projectId, messageMetadata, correlationId, notification);
+          appId,
+          acceptedTime,
+          eventTime,
+          projectId,
+          messageMetadata,
+          correlationId,
+          channelMetadata,
+          notification);
     }
   }
 }
