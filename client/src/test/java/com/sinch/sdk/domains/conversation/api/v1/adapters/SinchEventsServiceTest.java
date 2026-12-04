@@ -22,6 +22,7 @@ import com.sinch.sdk.domains.conversation.models.v1.sinchevents.delivery.EventDe
 import com.sinch.sdk.domains.conversation.models.v1.sinchevents.delivery.MessageDeliveryReceiptEvent;
 import com.sinch.sdk.domains.conversation.models.v1.sinchevents.inbound.InboundEvent;
 import com.sinch.sdk.domains.conversation.models.v1.sinchevents.message.MessageInboundEvent;
+import com.sinch.sdk.domains.conversation.models.v1.sinchevents.message.MessageObservedEvent;
 import com.sinch.sdk.domains.conversation.models.v1.sinchevents.message.MessageSubmitEvent;
 import com.sinch.sdk.domains.conversation.models.v1.sinchevents.opting.OptInEvent;
 import com.sinch.sdk.domains.conversation.models.v1.sinchevents.opting.OptOutEvent;
@@ -88,6 +89,9 @@ public class SinchEventsServiceTest extends ConversationBaseTest {
 
   @GivenTextResource("domains/conversation/v1/sinchevents/message/MessageInboundEventDto.json")
   String jsonMessageInboundEvent;
+
+  @GivenTextResource("domains/conversation/v1/sinchevents/message/MessageObservedEventDto.json")
+  String jsonMessageObservedEvent;
 
   @GivenTextResource("domains/conversation/v1/sinchevents/message/MessageSubmitEventDto.json")
   String jsonMessageSubmitEvent;
@@ -223,6 +227,11 @@ public class SinchEventsServiceTest extends ConversationBaseTest {
   @Test
   void checkMessageInboundEventDto() throws ApiException {
     assertTrue(serverService.parseEvent(jsonMessageInboundEvent) instanceof MessageInboundEvent);
+  }
+
+  @Test
+  void checkMessageObservedEventDto() throws ApiException {
+    assertTrue(serverService.parseEvent(jsonMessageObservedEvent) instanceof MessageObservedEvent);
   }
 
   @Test
