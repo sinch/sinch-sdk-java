@@ -17,7 +17,8 @@ public class Config {
   public static final String PROJECT_ID = "tinyfrog-jump-high-over-lilypadbasin";
   public static final String KEY_ID = "'keyId";
   public static final String KEY_SECRET = "keySecret";
-  private static final String DEFAULT_MOCK_SERVER_URL = "https://sinch-sdk-mockserver.sliplane.app";
+  private static final String DEFAULT_MOCK_SERVER_URL =
+      "https://mock.eu1tst.sdk-mockserver.staging.sinch.com";
 
   public static final String MOCK_SERVER_URL = resolveMockServerUrl();
   public static final String AUTH_URL = MOCK_SERVER_URL + "/authentication/oauth2/token";
