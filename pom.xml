@@ -8,7 +8,7 @@
 
     <name>Sinch Java SDK</name>
     <description>
-        SDK providing a Java API for the Sinch REST APIs.
+        Official Java SDK for the Sinch REST APIs: Conversation API (SMS, RCS, WhatsApp and more), Numbers API, Number Lookup API, Verification API and Voice API.
     </description>
     <url>https://github.com/sinch/sinch-sdk-java</url>
 
