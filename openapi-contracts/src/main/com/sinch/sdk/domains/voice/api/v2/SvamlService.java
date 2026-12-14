@@ -24,16 +24,19 @@ public interface SvamlService {
   SvamlDescriptionResponse describe(DescribeSvamlRequest describeSvamlRequest) throws ApiException;
 
   /**
-   * Validate a SVAML payload
+   * Validate a call SVAML payload (deprecated)
    *
-   * <p>This endpoint checks the structure and content of the SVAML commands to ensure they conform
-   * to the expected schema and rules. Use <code>validationType</code> to choose <code>NORMAL</code>
-   * (same rules as initiating a call) or <code>STRICT</code> (errors for unrecognised properties).
+   * <p>Checks the structure and content of the SVAML commands of a single call. Use <code>
+   * validationType</code> to choose <code>NORMAL</code> (default, same rules as initiating a call)
+   * or <code>STRICT</code> (errors for unrecognised properties).
    *
    * @param validateSvamlRequest The SVAML payload to validate (required)
    * @return ValidateSvamlResponse
    * @throws ApiException if fails to make API call
    * @since 2.3
+   * @deprecated The API deprecated this operation in favour of dedicated operations to validate the
+   *     SVAML of a call or of a batch, which are not available in this SDK version yet.
    */
+  @Deprecated
   ValidateSvamlResponse validate(ValidateSvamlRequest validateSvamlRequest) throws ApiException;
 }

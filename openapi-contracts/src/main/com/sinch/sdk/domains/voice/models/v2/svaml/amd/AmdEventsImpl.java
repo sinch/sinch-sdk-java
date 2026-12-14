@@ -15,7 +15,8 @@ import java.util.Objects;
   AmdEventsImpl.JSON_PROPERTY_ON_HUMAN,
   AmdEventsImpl.JSON_PROPERTY_ON_MACHINE,
   AmdEventsImpl.JSON_PROPERTY_ON_BEEP,
-  AmdEventsImpl.JSON_PROPERTY_ON_UNKNOWN
+  AmdEventsImpl.JSON_PROPERTY_ON_UNKNOWN,
+  AmdEventsImpl.JSON_PROPERTY_ON_FAILURE
 })
 @JsonFilter("uninitializedFilter")
 @JsonInclude(value = JsonInclude.Include.CUSTOM)
@@ -38,17 +39,23 @@ public class AmdEventsImpl implements AmdEvents {
 
   private OptionalValue<List<SvamlCommand>> onUnknown;
 
+  public static final String JSON_PROPERTY_ON_FAILURE = "onFailure";
+
+  private OptionalValue<List<SvamlCommand>> onFailure;
+
   public AmdEventsImpl() {}
 
   protected AmdEventsImpl(
       OptionalValue<List<SvamlCommand>> onHuman,
       OptionalValue<List<SvamlCommand>> onMachine,
       OptionalValue<List<SvamlCommand>> onBeep,
-      OptionalValue<List<SvamlCommand>> onUnknown) {
+      OptionalValue<List<SvamlCommand>> onUnknown,
+      OptionalValue<List<SvamlCommand>> onFailure) {
     this.onHuman = onHuman;
     this.onMachine = onMachine;
     this.onBeep = onBeep;
     this.onUnknown = onUnknown;
+    this.onFailure = onFailure;
   }
 
   @JsonIgnore
@@ -95,6 +102,17 @@ public class AmdEventsImpl implements AmdEvents {
     return onUnknown;
   }
 
+  @JsonIgnore
+  public List<SvamlCommand> getOnFailure() {
+    return onFailure.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_ON_FAILURE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OptionalValue<List<SvamlCommand>> onFailure() {
+    return onFailure;
+  }
+
   /** Return true if this AmdEvents object is equal to o. */
   @Override
   public boolean equals(Object o) {
@@ -108,12 +126,13 @@ public class AmdEventsImpl implements AmdEvents {
     return Objects.equals(this.onHuman, amdEvents.onHuman)
         && Objects.equals(this.onMachine, amdEvents.onMachine)
         && Objects.equals(this.onBeep, amdEvents.onBeep)
-        && Objects.equals(this.onUnknown, amdEvents.onUnknown);
+        && Objects.equals(this.onUnknown, amdEvents.onUnknown)
+        && Objects.equals(this.onFailure, amdEvents.onFailure);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(onHuman, onMachine, onBeep, onUnknown);
+    return Objects.hash(onHuman, onMachine, onBeep, onUnknown, onFailure);
   }
 
   @Override
@@ -124,6 +143,7 @@ public class AmdEventsImpl implements AmdEvents {
     sb.append("    onMachine: ").append(toIndentedString(onMachine)).append("\n");
     sb.append("    onBeep: ").append(toIndentedString(onBeep)).append("\n");
     sb.append("    onUnknown: ").append(toIndentedString(onUnknown)).append("\n");
+    sb.append("    onFailure: ").append(toIndentedString(onFailure)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -144,6 +164,7 @@ public class AmdEventsImpl implements AmdEvents {
     OptionalValue<List<SvamlCommand>> onMachine = OptionalValue.empty();
     OptionalValue<List<SvamlCommand>> onBeep = OptionalValue.empty();
     OptionalValue<List<SvamlCommand>> onUnknown = OptionalValue.empty();
+    OptionalValue<List<SvamlCommand>> onFailure = OptionalValue.empty();
 
     @JsonProperty(JSON_PROPERTY_ON_HUMAN)
     public Builder setOnHuman(List<SvamlCommand> onHuman) {
@@ -169,8 +190,14 @@ public class AmdEventsImpl implements AmdEvents {
       return this;
     }
 
+    @JsonProperty(JSON_PROPERTY_ON_FAILURE)
+    public Builder setOnFailure(List<SvamlCommand> onFailure) {
+      this.onFailure = OptionalValue.of(onFailure);
+      return this;
+    }
+
     public AmdEvents build() {
-      return new AmdEventsImpl(onHuman, onMachine, onBeep, onUnknown);
+      return new AmdEventsImpl(onHuman, onMachine, onBeep, onUnknown, onFailure);
     }
   }
 }

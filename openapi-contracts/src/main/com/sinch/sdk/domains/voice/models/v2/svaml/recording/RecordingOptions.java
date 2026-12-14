@@ -2,7 +2,12 @@ package com.sinch.sdk.domains.voice.models.v2.svaml.recording;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 
-/** Recording options for this recording. */
+/**
+ * Recording options for this recording.
+ *
+ * <p>Exactly one of <code>destination</code> and <code>destinationUrl</code> must be set. <code>
+ * credentials</code> can only be used together with <code>destinationUrl</code>.
+ */
 @JsonDeserialize(builder = RecordingOptionsImpl.Builder.class)
 public interface RecordingOptions {
 
@@ -23,8 +28,6 @@ public interface RecordingOptions {
   /**
    * Select target service to receive recorded and transcribed files
    *
-   * <p>Field is required
-   *
    * @return destination
    */
   RecordingDestinationType getDestination();
@@ -32,16 +35,12 @@ public interface RecordingOptions {
   /**
    * Destination URL for the recording.
    *
-   * <p>Field is required
-   *
    * @return destinationUrl
    */
   String getDestinationUrl();
 
   /**
    * Credentials to third party storage.
-   *
-   * <p>Field is required
    *
    * @return credentials
    */

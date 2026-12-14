@@ -9,7 +9,14 @@ import java.util.List;
 public interface MessageEvents {
 
   /**
-   * Commands to execute when all messages in the sequence have finished playing.
+   * Commands to execute when playback of the message sequence ends.
+   *
+   * <p><code>onFinish</code> is triggered once playback of the sequence has ended, whether all
+   * messages were played or playback was interrupted by a <code>stopMessages</code> command before
+   * the whole sequence was played.
+   *
+   * <p>If a <code>stopMessages</code> command cancels the sequence before its playback starts, the
+   * sequence is never played and <code>onFinish</code> is not triggered.
    *
    * @return onFinish
    */

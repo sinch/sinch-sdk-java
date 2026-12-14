@@ -91,7 +91,7 @@ public class RecordingOptionsImpl implements RecordingOptions {
   }
 
   @JsonProperty(JSON_PROPERTY_DESTINATION)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public OptionalValue<RecordingDestinationType> destination() {
     return destination;
   }
@@ -102,7 +102,7 @@ public class RecordingOptionsImpl implements RecordingOptions {
   }
 
   @JsonProperty(JSON_PROPERTY_DESTINATION_URL)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public OptionalValue<String> destinationUrl() {
     return destinationUrl;
   }
@@ -113,7 +113,7 @@ public class RecordingOptionsImpl implements RecordingOptions {
   }
 
   @JsonProperty(JSON_PROPERTY_CREDENTIALS)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public OptionalValue<String> credentials() {
     return credentials;
   }
@@ -200,19 +200,19 @@ public class RecordingOptionsImpl implements RecordingOptions {
       return this;
     }
 
-    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = true)
+    @JsonProperty(JSON_PROPERTY_DESTINATION)
     public Builder setDestination(RecordingDestinationType destination) {
       this.destination = OptionalValue.of(destination);
       return this;
     }
 
-    @JsonProperty(value = JSON_PROPERTY_DESTINATION_URL, required = true)
+    @JsonProperty(JSON_PROPERTY_DESTINATION_URL)
     public Builder setDestinationUrl(String destinationUrl) {
       this.destinationUrl = OptionalValue.of(destinationUrl);
       return this;
     }
 
-    @JsonProperty(value = JSON_PROPERTY_CREDENTIALS, required = true)
+    @JsonProperty(JSON_PROPERTY_CREDENTIALS)
     public Builder setCredentials(String credentials) {
       this.credentials = OptionalValue.of(credentials);
       return this;

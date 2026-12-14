@@ -40,7 +40,7 @@ public interface DialCommand extends SvamlCommand {
   CallOrigin getFrom();
 
   /**
-   * Call destination - Phone Number or Stream URI
+   * Call destination. A phone number, a SIP endpoint, a stream or the Voice Relay service.
    *
    * <p>Field is required
    *
@@ -51,6 +51,8 @@ public interface DialCommand extends SvamlCommand {
   /**
    * Maximum time in seconds to wait for the call to be answered. If the timeout expires without an
    * answer, the <code>onTimeout</code> event is triggered.
+   *
+   * <p>Default value: <code>45</code>
    *
    * @return dialTimeoutDurationSeconds
    */

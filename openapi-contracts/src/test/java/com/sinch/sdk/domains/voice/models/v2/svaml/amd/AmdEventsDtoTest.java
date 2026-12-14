@@ -24,8 +24,16 @@ public class AmdEventsDtoTest extends BaseTest {
           .setOnUnknown(Arrays.asList(HangupCommandDtoTest.expectedHangupCommand))
           .build();
 
+  public static final AmdEvents expectedAmdEventsOnFailure =
+      AmdEvents.builder()
+          .setOnFailure(Arrays.asList(HangupCommandDtoTest.expectedHangupCommand))
+          .build();
+
   @GivenTextResource("/domains/voice/v2/svaml/amd/AmdEventsDto.json")
   String jsonAmdEvents;
+
+  @GivenTextResource("/domains/voice/v2/svaml/amd/AmdEventsOnFailureDto.json")
+  String jsonAmdEventsOnFailure;
 
   @Test
   void serialize() throws JsonProcessingException, JSONException {
@@ -39,5 +47,19 @@ public class AmdEventsDtoTest extends BaseTest {
     AmdEvents deserialized = objectMapper.readValue(jsonAmdEvents, AmdEvents.class);
 
     TestHelpers.recursiveEquals(deserialized, expectedAmdEvents);
+  }
+
+  @Test
+  void serializeOnFailure() throws JsonProcessingException, JSONException {
+    String serializedString = objectMapper.writeValueAsString(expectedAmdEventsOnFailure);
+
+    JSONAssert.assertEquals(jsonAmdEventsOnFailure, serializedString, true);
+  }
+
+  @Test
+  void deserializeOnFailure() throws JsonProcessingException {
+    AmdEvents deserialized = objectMapper.readValue(jsonAmdEventsOnFailure, AmdEvents.class);
+
+    TestHelpers.recursiveEquals(deserialized, expectedAmdEventsOnFailure);
   }
 }

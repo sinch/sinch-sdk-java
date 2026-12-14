@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * SVAML commands to execute based on the answering machine detection result. These events define
  * different call flows depending on whether a human, machine, beep, or unknown entity answers the
- * call.
+ * call, or whether the detection failed.
  */
 @JsonDeserialize(builder = AmdEventsImpl.Builder.class)
 public interface AmdEvents {
@@ -39,6 +39,13 @@ public interface AmdEvents {
    * @return onUnknown
    */
   List<SvamlCommand> getOnUnknown();
+
+  /**
+   * SVAML commands to be executed when answering machine detection fails
+   *
+   * @return onFailure
+   */
+  List<SvamlCommand> getOnFailure();
 
   /**
    * Getting builder
@@ -87,6 +94,15 @@ public interface AmdEvents {
      * @see #getOnUnknown
      */
     Builder setOnUnknown(List<SvamlCommand> onUnknown);
+
+    /**
+     * see getter
+     *
+     * @param onFailure see getter
+     * @return Current builder
+     * @see #getOnFailure
+     */
+    Builder setOnFailure(List<SvamlCommand> onFailure);
 
     /**
      * Create instance

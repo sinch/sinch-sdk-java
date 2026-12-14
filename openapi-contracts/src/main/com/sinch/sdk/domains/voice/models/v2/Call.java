@@ -77,7 +77,7 @@ public interface Call {
   CallOrigin getFrom();
 
   /**
-   * Call destination - Phone Number or Stream URI
+   * Call destination. A phone number, a SIP endpoint, a stream or the Voice Relay service.
    *
    * @return to
    */

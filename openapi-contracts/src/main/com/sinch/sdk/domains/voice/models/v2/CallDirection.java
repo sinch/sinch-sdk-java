@@ -8,10 +8,10 @@ import java.util.stream.Stream;
 /** Indicates the direction of the call. */
 public class CallDirection extends EnumDynamic<String, CallDirection> {
 
-  /** A call initiated towards the Sinch Calling Platform. */
+  /** A call initiated towards Sinch. */
   public static final CallDirection INBOUND = new CallDirection("INBOUND");
 
-  /** A call initiated from the Sinch Calling Platform. */
+  /** A call initiated from Sinch. */
   public static final CallDirection OUTBOUND = new CallDirection("OUTBOUND");
 
   private static final EnumSupportDynamic<String, CallDirection> ENUM_SUPPORT =

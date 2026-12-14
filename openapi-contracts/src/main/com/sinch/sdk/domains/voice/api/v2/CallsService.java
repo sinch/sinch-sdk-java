@@ -28,6 +28,10 @@ public interface CallsService {
    * <p>Create a new outbound call session associated to the project's default service or to the
    * service specified by {@link StartCallQueryParameters#getServiceId()}.
    *
+   * <p>The calls are placed asynchronously. A successful response means the session exists and its
+   * commands have started, not that any call connected. Follow each call through the service
+   * webhook or {@link #get(String)}.
+   *
    * @param queryParameter (optional)
    * @param startCallRequest The call to start (required)
    * @return StartCallResponse
@@ -79,6 +83,10 @@ public interface CallsService {
    * <p>Interact with an ongoing call by submitting a set of SVAML commands. Use this to force
    * disconnect, play messages, bridge with another call, or perform other call control actions.
    *
+   * <p>Patching a call that has ended or hasn't started yet fails with a <code>409</code> Call Not
+   * Active error. A <code>404</code> Not Found error means that the project has no call with this
+   * <code>callId</code>.
+   *
    * @param callId The ID of the call. (required)
    * @param callPatchRequest The SVAML commands to apply to the call (required)
    * @throws ApiException if fails to make API call
@@ -92,6 +100,10 @@ public interface CallsService {
    * <p>Interact with an ongoing call identified by its session and call name by submitting a set of
    * SVAML commands. Use this to force disconnect, play messages, bridge with another call, or
    * perform other call control actions.
+   *
+   * <p>Patching a call that has ended or hasn't started yet fails with a <code>409</code> Call Not
+   * Active error. A <code>404</code> Not Found error means that the project has no session with
+   * this <code>sessionId</code>, or that the session has no call with this <code>callName</code>.
    *
    * @param sessionId The ID of the session. (required)
    * @param callName The name of the call leg within the session, as assigned by the <code>callName

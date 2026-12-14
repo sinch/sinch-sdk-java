@@ -53,6 +53,9 @@ public class SinchEventType extends EnumDynamic<String, SinchEventType> {
    */
   public static final SinchEventType CALL_AMD_UNKNOWN = new SinchEventType("call.amd.unknown");
 
+  /** Triggered when answering machine detection fails and no result can be produced. */
+  public static final SinchEventType CALL_AMD_FAILED = new SinchEventType("call.amd.failed");
+
   /** Triggered when all messages in a <code>messages</code> sequence have finished playing. */
   public static final SinchEventType CALL_MESSAGE_FINISHED =
       new SinchEventType("call.message.finished");
@@ -94,6 +97,7 @@ public class SinchEventType extends EnumDynamic<String, SinchEventType> {
               CALL_AMD_MACHINE,
               CALL_AMD_BEEP,
               CALL_AMD_UNKNOWN,
+              CALL_AMD_FAILED,
               CALL_MESSAGE_FINISHED,
               CALL_RECORDING_FINISHED,
               CALL_RECORDING_FAILED,

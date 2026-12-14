@@ -22,6 +22,14 @@ All notable changes to the **Sinch Java SDK** are documented in this file.
 - **[feature]** `EventDestinationTrigger`: new `MESSAGE_OBSERVED` value
 - **[feature]** `MessageObservedEvent`: new Sinch Event, for business messages sent outside Conversation API
 
+### Voice
+- **[feature]** V2 `SendDtmfCommand`: new SVAML command, sends DTMF tones on a call leg
+- **[feature]** V2 `BridgeCallCommand`: new `callName` field, to add another call leg to the bridge
+- **[feature]** V2 `AmdEvents`: new `onFailure` field, run when answering machine detection fails
+- **[feature]** V2 `SinchEventType`: new `CALL_AMD_FAILED` value
+- **[fix]** V2 `RecordingOptions`: `destination`, `destinationUrl` and `credentials` are no longer required
+- **[deprecation notice]** V2 `svaml().validate()`: deprecated by the API
+
 ## v2.5.0 - 2026-11-19
 
 ### SDK
