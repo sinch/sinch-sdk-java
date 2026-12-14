@@ -42,6 +42,10 @@ public class SinchEventsServiceTest extends VerificationBaseTest {
       "/domains/verification/v1/sinchevents/VerificationStartEventResponseWhatsAppDto.json")
   String jsonResponseWhatsApp;
 
+  @GivenTextResource(
+      "/domains/verification/v1/sinchevents/VerificationStartEventResponseEmailDto.json")
+  String jsonResponseEmail;
+
   SinchEventsService sinchEventsService;
 
   @Test
@@ -97,6 +101,16 @@ public class SinchEventsServiceTest extends VerificationBaseTest {
         sinchEventsService.serializeResponse(
             VerificationResponseEventDtoTest.expectedWhatsAppRequestEventResponseDto),
         jsonResponseWhatsApp,
+        true);
+  }
+
+  @Test
+  void checkSerializeResponseEmail() throws JSONException {
+
+    JSONAssert.assertEquals(
+        sinchEventsService.serializeResponse(
+            VerificationResponseEventDtoTest.expectedEmailRequestEventResponseDto),
+        jsonResponseEmail,
         true);
   }
 

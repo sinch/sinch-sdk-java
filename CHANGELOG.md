@@ -22,6 +22,12 @@ All notable changes to the **Sinch Java SDK** are documented in this file.
 - **[feature]** `EventDestinationTrigger`: new `MESSAGE_OBSERVED` value
 - **[feature]** `MessageObservedEvent`: new Sinch Event, for business messages sent outside Conversation API
 
+### Verification
+- **[feature]** `VerificationMethod`: new `EMAIL` value, for Email verification (Private Preview)
+- **[feature]** `VerificationStatusReason`: new values for Email delivery, Mailgun validation and sender errors
+- **[feature]** `VerificationStatusResponseEmail`: new status response, returned for Email verifications
+- **[feature]** `VerificationStartEventResponseEmail`: new response to a Verification Request Event (Email)
+
 ## v2.5.0 - 2026-11-19
 
 ### SDK

@@ -4,9 +4,11 @@ import com.adelean.inject.resources.junit.jupiter.GivenTextResource;
 import com.adelean.inject.resources.junit.jupiter.TestWithResources;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.sinch.sdk.domains.verification.adapters.VerificationBaseTest;
+import com.sinch.sdk.domains.verification.models.v1.EmailCodeType;
 import com.sinch.sdk.domains.verification.models.v1.SmsCodeType;
 import com.sinch.sdk.domains.verification.models.v1.WhatsAppCodeType;
 import com.sinch.sdk.domains.verification.models.v1.sinchevents.VerificationStartEventAction;
+import com.sinch.sdk.domains.verification.models.v1.sinchevents.VerificationStartEventResponseEmail;
 import com.sinch.sdk.domains.verification.models.v1.sinchevents.VerificationStartEventResponseFlashCall;
 import com.sinch.sdk.domains.verification.models.v1.sinchevents.VerificationStartEventResponsePhoneCall;
 import com.sinch.sdk.domains.verification.models.v1.sinchevents.VerificationStartEventResponseSms;
@@ -52,6 +54,22 @@ public class VerificationResponseEventDtoTest extends VerificationBaseTest {
           .setAcceptLanguage(Collections.singletonList("a language"))
           .putExtraOption("my key", "my value")
           .build();
+
+  public static VerificationStartEventResponseEmail expectedEmailRequestEventResponseDto =
+      VerificationStartEventResponseEmail.builder()
+          .setAction(VerificationStartEventAction.ALLOW)
+          .setCode("123456")
+          .setCodeType(EmailCodeType.ALPHANUMERIC)
+          .putExtraOption("my key", "my value")
+          .build();
+
+  @GivenTextResource(
+      "/domains/verification/v1/sinchevents/VerificationStartEventResponseEmailDto.json")
+  String verificationStartEventResponseEmailDto;
+
+  @GivenTextResource(
+      "/domains/verification/v1/sinchevents/VerificationStartEventResponseEmailEmptyEmailDto.json")
+  String verificationStartEventResponseEmailEmptyEmailDto;
 
   @GivenTextResource(
       "/domains/verification/v1/sinchevents/VerificationStartEventResponseSmsDto.json")
@@ -173,5 +191,27 @@ public class VerificationResponseEventDtoTest extends VerificationBaseTest {
 
     JSONAssert.assertEquals(
         verificationStartEventResponseWhatsAppEmptyWhatsAppDto, serializedString, true);
+  }
+
+  @Test
+  void serializeEmailResponse() throws JsonProcessingException, JSONException {
+
+    String serializedString = objectMapper.writeValueAsString(expectedEmailRequestEventResponseDto);
+
+    JSONAssert.assertEquals(verificationStartEventResponseEmailDto, serializedString, true);
+  }
+
+  @Test
+  void serializeEmailResponseEmptyEmail() throws JsonProcessingException, JSONException {
+
+    VerificationStartEventResponseEmail value =
+        VerificationStartEventResponseEmail.builder()
+            .setAction(VerificationStartEventAction.ALLOW)
+            .build();
+
+    String serializedString = objectMapper.writeValueAsString(value);
+
+    JSONAssert.assertEquals(
+        verificationStartEventResponseEmailEmptyEmailDto, serializedString, true);
   }
 }
