@@ -22,6 +22,10 @@ All notable changes to the **Sinch Java SDK** are documented in this file.
 - **[feature]** `EventDestinationTrigger`: new `MESSAGE_OBSERVED` value
 - **[feature]** `MessageObservedEvent`: new Sinch Event, for business messages sent outside Conversation API
 
+### Voice
+- **[feature]** V2 `CallResult`: new `NOT_ANSWERED` and `CANCELLED` values, now returned by the API
+- **[deprecation notice]** V2 `CallResult`: `NO_ANSWER` and `CANCEL` are deprecated, no longer returned
+
 ## v2.5.0 - 2026-11-19
 
 ### SDK

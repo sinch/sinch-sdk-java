@@ -25,19 +25,33 @@ public class CallResult extends EnumDynamic<String, CallResult> {
   /** The call was answered and is ended. Final state. */
   public static final CallResult COMPLETED = new CallResult("COMPLETED");
 
-  /** The call was rejected by the recipient. */
+  /** The call was rejected by the recipient. Final state. */
   public static final CallResult REJECTED = new CallResult("REJECTED");
 
-  /** The call was not answered by the recipient. */
-  public static final CallResult NO_ANSWER = new CallResult("NO_ANSWER");
+  /** The call was not answered by the recipient. Final state. */
+  public static final CallResult NOT_ANSWERED = new CallResult("NOT_ANSWERED");
 
-  /** The call was cancelled. */
-  public static final CallResult CANCEL = new CallResult("CANCEL");
+  /** The call was cancelled. Final state. */
+  public static final CallResult CANCELLED = new CallResult("CANCELLED");
 
-  /** The call was not answered because the recipient was busy. */
+  /**
+   * The call was not answered by the recipient.
+   *
+   * @deprecated The API now returns {@link #NOT_ANSWERED} instead.
+   */
+  @Deprecated public static final CallResult NO_ANSWER = new CallResult("NO_ANSWER");
+
+  /**
+   * The call was cancelled.
+   *
+   * @deprecated The API now returns {@link #CANCELLED} instead.
+   */
+  @Deprecated public static final CallResult CANCEL = new CallResult("CANCEL");
+
+  /** The call was not answered because the recipient was busy. Final state. */
   public static final CallResult BUSY = new CallResult("BUSY");
 
-  /** The call could not be completed. */
+  /** The call could not be completed. Final state. */
   public static final CallResult FAILED = new CallResult("FAILED");
 
   private static final EnumSupportDynamic<String, CallResult> ENUM_SUPPORT =
@@ -50,6 +64,8 @@ public class CallResult extends EnumDynamic<String, CallResult> {
               IN_PROGRESS,
               COMPLETED,
               REJECTED,
+              NOT_ANSWERED,
+              CANCELLED,
               NO_ANSWER,
               CANCEL,
               BUSY,
