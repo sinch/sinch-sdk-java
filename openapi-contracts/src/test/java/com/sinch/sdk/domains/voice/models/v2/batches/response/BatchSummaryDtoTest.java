@@ -20,6 +20,7 @@ public class BatchSummaryDtoTest extends BaseTest {
           .setInProgress(1)
           .setCompleted(1)
           .setExpired(0)
+          .setFailed(0)
           .setTtlSeconds(3600)
           .setRequestedCps(10)
           .build();

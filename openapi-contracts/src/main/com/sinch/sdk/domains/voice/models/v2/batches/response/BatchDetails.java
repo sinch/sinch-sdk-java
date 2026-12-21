@@ -13,7 +13,8 @@ public interface BatchDetails {
   /**
    * Per-session details for the batch.
    *
-   * <p><code>EXPIRED</code> sessions are never returned because they were never initiated.
+   * <p>Every session in the batch is returned, including <code>EXPIRED</code> and <code>FAILED
+   * </code> sessions.
    *
    * <p>Field is required
    *
