@@ -5,6 +5,7 @@ import com.adelean.inject.resources.junit.jupiter.TestWithResources;
 import com.sinch.sdk.core.TestHelpers;
 import com.sinch.sdk.core.utils.DateUtil;
 import com.sinch.sdk.domains.verification.adapters.VerificationBaseTest;
+import com.sinch.sdk.domains.verification.models.v1.EmailIdentity;
 import com.sinch.sdk.domains.verification.models.v1.NumberIdentity;
 import com.sinch.sdk.domains.verification.models.v1.Price;
 import com.sinch.sdk.domains.verification.models.v1.VerificationStatus;
@@ -125,6 +126,7 @@ public class VerificationStatusResponseTest extends VerificationBaseTest {
       VerificationStatusResponseEmail.builder()
           .setId("the id")
           .setReference("my reference")
+          .setIdentity(EmailIdentity.valueOf("user@example.com"))
           .setStatus(VerificationStatus.FAIL)
           .setReason(VerificationStatusReason.EMAIL_MESSAGE_DELIVERY_FAILED)
           .setPrice(

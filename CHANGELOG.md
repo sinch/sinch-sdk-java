@@ -30,6 +30,10 @@ All notable changes to the **Sinch Java SDK** are documented in this file.
 - **[feature]** `VerificationStatusReason`: new values for Email delivery, Mailgun validation and sender errors
 - **[feature]** `VerificationStatusResponseEmail`: new status response, returned for Email verifications
 - **[feature]** `VerificationStartEventResponseEmail`: new response to a Verification Request Event (Email)
+- **[feature]** `verifications`: new `startEmail`, `reportEmailById` and `reportEmailByIdentity` functions
+- **[feature]** `EmailIdentity`: new identity for an email address
+- **[feature]** `verificationStatus.getByIdentity`: new overload for an `EmailIdentity`
+- **[fix]** Identities of type `email` are no longer read as an empty `NumberIdentity`
 
 ## v2.5.0 - 2026-11-19
 

@@ -7,6 +7,7 @@ import com.sinch.sdk.domains.verification.api.v1.adapters.VerificationBaseTest;
 import com.sinch.sdk.domains.verification.models.v1.VerificationStatus;
 import com.sinch.sdk.domains.verification.models.v1.VerificationStatusReason;
 import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponse;
+import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponseEmail;
 import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponseFlashCall;
 import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponsePhoneCall;
 import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponseSms;
@@ -58,6 +59,16 @@ public class VerificationReportResponseDtoTest extends VerificationBaseTest {
           .setReason(VerificationStatusReason.EXPIRED)
           .build();
 
+  @GivenJsonResource("/domains/verification/v1/report/VerificationReportResponseEmailDto.json")
+  VerificationReportResponse expectedVerificationReportEmail;
+
+  public static VerificationReportResponseEmail verificationReportEmailDto =
+      VerificationReportResponseEmail.builder()
+          .setId("the id")
+          .setStatus(VerificationStatus.FAIL)
+          .setReason(VerificationStatusReason.EMAIL_MESSAGE_DELIVERY_FAILED)
+          .build();
+
   @Test
   void deserializePhoneCall() {
     TestHelpers.recursiveEquals(
@@ -78,5 +89,10 @@ public class VerificationReportResponseDtoTest extends VerificationBaseTest {
   @Test
   void deserializeWhatsApp() {
     TestHelpers.recursiveEquals(verificationReportWhatsAppDto, expectedVerificationReportWhatsApp);
+  }
+
+  @Test
+  void deserializeEmail() {
+    TestHelpers.recursiveEquals(verificationReportEmailDto, expectedVerificationReportEmail);
   }
 }
