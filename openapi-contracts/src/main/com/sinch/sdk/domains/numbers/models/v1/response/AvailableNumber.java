@@ -25,8 +25,9 @@ import java.util.List;
 public interface AvailableNumber {
 
   /**
-   * The phone number in <a href="https://community.sinch.com/t5/Glossary/E-164/ta-p/7537">E.164</a>
-   * format with leading <code>+</code>. Example <code>+12025550134</code>.
+   * The phone number in <a
+   * href="https://support.sinch.com/hc/en-us/articles/52299961578771-E-164">E.164</a> format with
+   * leading <code>+</code>. Example <code>+12025550134</code>.
    *
    * @return phoneNumber
    */

@@ -62,7 +62,7 @@ public interface IncomingCallEvent extends VoiceSinchEvent, VoiceCallSinchEvent 
    * The number that will be displayed to the recipient of the call. To set your own CLI, you may
    * use your verified number or your Dashboard virtual number and add it to the <code>connectPSTN
    * </code> SVAML response to the Incoming Call Event request. It must be in <a
-   * href="https://community.sinch.com/t5/Glossary/E-164/ta-p/7537">E.164</a> format.
+   * href="https://support.sinch.com/hc/en-us/articles/52299961578771-E-164">E.164</a> format.
    *
    * @return cli
    */
