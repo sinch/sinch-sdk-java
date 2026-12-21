@@ -18,7 +18,7 @@ public interface GroupAutoUpdate {
 
   /**
    * Short code or long number addressed in <a
-   * href="https://community.sinch.com/t5/Glossary/MO-Mobile-Originated/ta-p/7618">MO</a>.
+   * href="https://support.sinch.com/hc/en-us/articles/52307687024659-MO-Mobile-Originated">MO</a>.
    * Constraints: Must be valid phone number or short code which has been <strong>provisioned by
    * your account manager</strong>.
    *
