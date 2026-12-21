@@ -11,6 +11,7 @@ import com.sinch.sdk.domains.conversation.models.v1.sinchevents.internal.Convers
 import com.sinch.sdk.domains.conversation.models.v1.sinchevents.internal.ConversationSinchEventInternalImpl;
 import java.time.Instant;
 import java.util.Arrays;
+import java.util.Collections;
 import org.junit.jupiter.api.Test;
 
 @TestWithResources
@@ -29,6 +30,8 @@ public class CapabilityEventDtoTest extends ConversationBaseTest {
                   .setMessageMetadata("metadata value")
                   .setProjectId("project id value")
                   .setCorrelationId("correlation id value")
+                  .setChannelMetadata(
+                      Collections.singletonMap("channel_metadata_key", "channel metadata value"))
                   .setNotification(
                       CapabilityEventNotification.builder()
                           .setContactId("contact id value")

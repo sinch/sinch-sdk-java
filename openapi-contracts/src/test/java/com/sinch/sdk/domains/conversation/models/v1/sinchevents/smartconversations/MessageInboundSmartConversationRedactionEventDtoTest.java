@@ -12,6 +12,7 @@ import com.sinch.sdk.domains.conversation.models.v1.messages.ContactMessageDtoTe
 import com.sinch.sdk.domains.conversation.models.v1.sinchevents.message.MessageInboundEventMessage;
 import com.sinch.sdk.domains.conversation.models.v1.sinchevents.message.MessageInboundEventMessage.DirectionEnum;
 import java.time.Instant;
+import java.util.Collections;
 import org.json.JSONException;
 import org.junit.jupiter.api.Test;
 import org.skyscreamer.jsonassert.JSONAssert;
@@ -42,6 +43,8 @@ public class MessageInboundSmartConversationRedactionEventDtoTest extends Conver
               .setMessageMetadata("metadata value")
               .setProjectId("project id value")
               .setCorrelationId("correlation id value")
+              .setChannelMetadata(
+                  Collections.singletonMap("channel_metadata_key", "channel metadata value"))
               .setMessage(message)
               .build();
 

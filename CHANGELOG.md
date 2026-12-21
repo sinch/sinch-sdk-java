@@ -15,7 +15,14 @@ All notable changes to the **Sinch Java SDK** are documented in this file.
 > - `[tech]` — technical improvement
 
 ---
-## v2.5.0 - Unreleased
+## v2.6.0 - Unreleased
+
+### Conversation
+- **[feature]** Sinch Events: new `channelMetadata` field with additional metadata provided by the channel
+- **[feature]** `EventDestinationTrigger`: new `MESSAGE_OBSERVED` value
+- **[feature]** `MessageObservedEvent`: new Sinch Event, for business messages sent outside Conversation API
+
+## v2.5.0 - 2026-11-19
 
 ### SDK
 - **[feature]** `SinchClient.http()`: low-level HTTP client to call any Sinch API with raw requests

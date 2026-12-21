@@ -17,6 +17,7 @@ import java.util.Objects;
   ContactCreateEventImpl.JSON_PROPERTY_PROJECT_ID,
   ContactCreateEventImpl.JSON_PROPERTY_MESSAGE_METADATA,
   ContactCreateEventImpl.JSON_PROPERTY_CORRELATION_ID,
+  ContactCreateEventImpl.JSON_PROPERTY_CHANNEL_METADATA,
   ContactCreateEventImpl.JSON_PROPERTY_CONTACT_CREATE_NOTIFICATION
 })
 @JsonFilter("uninitializedFilter")
@@ -50,6 +51,10 @@ public class ContactCreateEventImpl
 
   private OptionalValue<String> correlationId;
 
+  public static final String JSON_PROPERTY_CHANNEL_METADATA = "channel_metadata";
+
+  private OptionalValue<Object> channelMetadata;
+
   public static final String JSON_PROPERTY_CONTACT_CREATE_NOTIFICATION =
       "contact_create_notification";
 
@@ -64,6 +69,7 @@ public class ContactCreateEventImpl
       OptionalValue<String> projectId,
       OptionalValue<String> messageMetadata,
       OptionalValue<String> correlationId,
+      OptionalValue<Object> channelMetadata,
       OptionalValue<ContactNotification> notification) {
     this.appId = appId;
     this.acceptedTime = acceptedTime;
@@ -71,6 +77,7 @@ public class ContactCreateEventImpl
     this.projectId = projectId;
     this.messageMetadata = messageMetadata;
     this.correlationId = correlationId;
+    this.channelMetadata = channelMetadata;
     this.notification = notification;
   }
 
@@ -141,6 +148,17 @@ public class ContactCreateEventImpl
   }
 
   @JsonIgnore
+  public Object getChannelMetadata() {
+    return channelMetadata.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_CHANNEL_METADATA)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OptionalValue<Object> channelMetadata() {
+    return channelMetadata;
+  }
+
+  @JsonIgnore
   public ContactNotification getNotification() {
     return notification.orElse(null);
   }
@@ -167,13 +185,21 @@ public class ContactCreateEventImpl
         && Objects.equals(this.projectId, contactCreateEvent.projectId)
         && Objects.equals(this.messageMetadata, contactCreateEvent.messageMetadata)
         && Objects.equals(this.correlationId, contactCreateEvent.correlationId)
+        && Objects.equals(this.channelMetadata, contactCreateEvent.channelMetadata)
         && Objects.equals(this.notification, contactCreateEvent.notification);
   }
 
   @Override
   public int hashCode() {
     return Objects.hash(
-        appId, acceptedTime, eventTime, projectId, messageMetadata, correlationId, notification);
+        appId,
+        acceptedTime,
+        eventTime,
+        projectId,
+        messageMetadata,
+        correlationId,
+        channelMetadata,
+        notification);
   }
 
   @Override
@@ -186,6 +212,7 @@ public class ContactCreateEventImpl
     sb.append("    projectId: ").append(toIndentedString(projectId)).append("\n");
     sb.append("    messageMetadata: ").append(toIndentedString(messageMetadata)).append("\n");
     sb.append("    correlationId: ").append(toIndentedString(correlationId)).append("\n");
+    sb.append("    channelMetadata: ").append(toIndentedString(channelMetadata)).append("\n");
     sb.append("    notification: ").append(toIndentedString(notification)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -209,6 +236,7 @@ public class ContactCreateEventImpl
     OptionalValue<String> projectId = OptionalValue.empty();
     OptionalValue<String> messageMetadata = OptionalValue.empty();
     OptionalValue<String> correlationId = OptionalValue.empty();
+    OptionalValue<Object> channelMetadata = OptionalValue.empty();
     OptionalValue<ContactNotification> notification = OptionalValue.empty();
 
     @JsonProperty(value = JSON_PROPERTY_APP_ID, required = true)
@@ -247,6 +275,12 @@ public class ContactCreateEventImpl
       return this;
     }
 
+    @JsonProperty(JSON_PROPERTY_CHANNEL_METADATA)
+    public Builder setChannelMetadata(Object channelMetadata) {
+      this.channelMetadata = OptionalValue.of(channelMetadata);
+      return this;
+    }
+
     @JsonProperty(value = JSON_PROPERTY_CONTACT_CREATE_NOTIFICATION, required = true)
     public Builder setNotification(ContactNotification notification) {
       this.notification = OptionalValue.of(notification);
@@ -255,7 +289,14 @@ public class ContactCreateEventImpl
 
     public ContactCreateEvent build() {
       return new ContactCreateEventImpl(
-          appId, acceptedTime, eventTime, projectId, messageMetadata, correlationId, notification);
+          appId,
+          acceptedTime,
+          eventTime,
+          projectId,
+          messageMetadata,
+          correlationId,
+          channelMetadata,
+          notification);
     }
   }
 }

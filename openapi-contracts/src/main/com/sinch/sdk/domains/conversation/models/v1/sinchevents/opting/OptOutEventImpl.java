@@ -17,6 +17,7 @@ import java.util.Objects;
   OptOutEventImpl.JSON_PROPERTY_PROJECT_ID,
   OptOutEventImpl.JSON_PROPERTY_MESSAGE_METADATA,
   OptOutEventImpl.JSON_PROPERTY_CORRELATION_ID,
+  OptOutEventImpl.JSON_PROPERTY_CHANNEL_METADATA,
   OptOutEventImpl.JSON_PROPERTY_OPT_OUT_NOTIFICATION
 })
 @JsonFilter("uninitializedFilter")
@@ -50,6 +51,10 @@ public class OptOutEventImpl
 
   private OptionalValue<String> correlationId;
 
+  public static final String JSON_PROPERTY_CHANNEL_METADATA = "channel_metadata";
+
+  private OptionalValue<Object> channelMetadata;
+
   public static final String JSON_PROPERTY_OPT_OUT_NOTIFICATION = "opt_out_notification";
 
   private OptionalValue<OptOutEventNotification> notification;
@@ -63,6 +68,7 @@ public class OptOutEventImpl
       OptionalValue<String> projectId,
       OptionalValue<String> messageMetadata,
       OptionalValue<String> correlationId,
+      OptionalValue<Object> channelMetadata,
       OptionalValue<OptOutEventNotification> notification) {
     this.appId = appId;
     this.acceptedTime = acceptedTime;
@@ -70,6 +76,7 @@ public class OptOutEventImpl
     this.projectId = projectId;
     this.messageMetadata = messageMetadata;
     this.correlationId = correlationId;
+    this.channelMetadata = channelMetadata;
     this.notification = notification;
   }
 
@@ -140,6 +147,17 @@ public class OptOutEventImpl
   }
 
   @JsonIgnore
+  public Object getChannelMetadata() {
+    return channelMetadata.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_CHANNEL_METADATA)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OptionalValue<Object> channelMetadata() {
+    return channelMetadata;
+  }
+
+  @JsonIgnore
   public OptOutEventNotification getNotification() {
     return notification.orElse(null);
   }
@@ -166,13 +184,21 @@ public class OptOutEventImpl
         && Objects.equals(this.projectId, optOutEvent.projectId)
         && Objects.equals(this.messageMetadata, optOutEvent.messageMetadata)
         && Objects.equals(this.correlationId, optOutEvent.correlationId)
+        && Objects.equals(this.channelMetadata, optOutEvent.channelMetadata)
         && Objects.equals(this.notification, optOutEvent.notification);
   }
 
   @Override
   public int hashCode() {
     return Objects.hash(
-        appId, acceptedTime, eventTime, projectId, messageMetadata, correlationId, notification);
+        appId,
+        acceptedTime,
+        eventTime,
+        projectId,
+        messageMetadata,
+        correlationId,
+        channelMetadata,
+        notification);
   }
 
   @Override
@@ -185,6 +211,7 @@ public class OptOutEventImpl
     sb.append("    projectId: ").append(toIndentedString(projectId)).append("\n");
     sb.append("    messageMetadata: ").append(toIndentedString(messageMetadata)).append("\n");
     sb.append("    correlationId: ").append(toIndentedString(correlationId)).append("\n");
+    sb.append("    channelMetadata: ").append(toIndentedString(channelMetadata)).append("\n");
     sb.append("    notification: ").append(toIndentedString(notification)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -208,6 +235,7 @@ public class OptOutEventImpl
     OptionalValue<String> projectId = OptionalValue.empty();
     OptionalValue<String> messageMetadata = OptionalValue.empty();
     OptionalValue<String> correlationId = OptionalValue.empty();
+    OptionalValue<Object> channelMetadata = OptionalValue.empty();
     OptionalValue<OptOutEventNotification> notification = OptionalValue.empty();
 
     @JsonProperty(value = JSON_PROPERTY_APP_ID, required = true)
@@ -246,6 +274,12 @@ public class OptOutEventImpl
       return this;
     }
 
+    @JsonProperty(JSON_PROPERTY_CHANNEL_METADATA)
+    public Builder setChannelMetadata(Object channelMetadata) {
+      this.channelMetadata = OptionalValue.of(channelMetadata);
+      return this;
+    }
+
     @JsonProperty(value = JSON_PROPERTY_OPT_OUT_NOTIFICATION, required = true)
     public Builder setNotification(OptOutEventNotification notification) {
       this.notification = OptionalValue.of(notification);
@@ -254,7 +288,14 @@ public class OptOutEventImpl
 
     public OptOutEvent build() {
       return new OptOutEventImpl(
-          appId, acceptedTime, eventTime, projectId, messageMetadata, correlationId, notification);
+          appId,
+          acceptedTime,
+          eventTime,
+          projectId,
+          messageMetadata,
+          correlationId,
+          channelMetadata,
+          notification);
     }
   }
 }
