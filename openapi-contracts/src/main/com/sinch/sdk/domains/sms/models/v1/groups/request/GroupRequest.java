@@ -59,8 +59,9 @@ public interface GroupRequest {
   Instant getModifiedAt();
 
   /**
-   * Phone numbers <a href="https://community.sinch.com/t5/Glossary/MSISDN/ta-p/7628">MSIDNs</a> of
-   * child group will be included in this group. If present then this group will be auto populated.
+   * Phone numbers <a
+   * href="https://support.sinch.com/hc/en-us/articles/52299915309075-MSISDN">MSIDNs</a> of child
+   * group will be included in this group. If present then this group will be auto populated.
    * Constraints: Elements must be group IDs.
    *
    * @return childGroups
@@ -76,8 +77,9 @@ public interface GroupRequest {
 
   /**
    * Initial list of phone numbers in <a
-   * href="https://community.sinch.com/t5/Glossary/E-164/ta-p/7537">E.164 format</a> <a
-   * href="https://community.sinch.com/t5/Glossary/MSISDN/ta-p/7628">MSISDNs</a> for the group.
+   * href="https://support.sinch.com/hc/en-us/articles/52299961578771-E-164">E.164 format</a> <a
+   * href="https://support.sinch.com/hc/en-us/articles/52299915309075-MSISDN">MSISDNs</a> for the
+   * group.
    *
    * @return members
    */
