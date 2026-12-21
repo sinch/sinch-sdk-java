@@ -15,6 +15,10 @@ import com.sinch.sdk.core.models.AdditionalProperties;
 
 /**
  * The response contains the <code>cliFilter</code> and <code>interceptionTimeout</code> properties.
+ * When the number can be described as a range, it also contains the <code>countryCode</code>,
+ * <code>cliPrefix</code>, <code>cliStartRange</code> and <code>cliEndRange</code> properties, which
+ * map to the Android Incoming Call Retriever API's <code>IncomingCallRetrieverRequest</code>. The
+ * four are either all present or all left out.
  */
 @JsonDeserialize(builder = VerificationStartResponseFlashCallContentImpl.Builder.class)
 public interface VerificationStartResponseFlashCallContent extends AdditionalProperties {
@@ -27,6 +31,38 @@ public interface VerificationStartResponseFlashCallContent extends AdditionalPro
    * @return cliFilter
    */
   String getCliFilter();
+
+  /**
+   * Country calling code of the incoming flashcall number, without the leading <code>+</code>.
+   * Present, together with the other range properties, only when the number can be described as a
+   * range for the Android Incoming Call Retriever API.
+   *
+   * @return countryCode
+   */
+  String getCountryCode();
+
+  /**
+   * Digits of the incoming flashcall number between the country code and the range. Can be empty.
+   *
+   * @return cliPrefix
+   */
+  String getCliPrefix();
+
+  /**
+   * Lowest value (inclusive) of the last digits of the incoming flashcall number, with leading
+   * zeros. Up to 9 digits, the same length as <code>cliEndRange</code>.
+   *
+   * @return cliStartRange
+   */
+  String getCliStartRange();
+
+  /**
+   * Highest value (inclusive) of the last digits of the incoming flashcall number. Up to 9 digits,
+   * the same length as <code>cliStartRange</code>.
+   *
+   * @return cliEndRange
+   */
+  String getCliEndRange();
 
   /**
    * Amount of seconds client should wait for the flash call.
@@ -72,6 +108,42 @@ public interface VerificationStartResponseFlashCallContent extends AdditionalPro
      * @see #getCliFilter
      */
     Builder setCliFilter(String cliFilter);
+
+    /**
+     * see getter
+     *
+     * @param countryCode see getter
+     * @return Current builder
+     * @see #getCountryCode
+     */
+    Builder setCountryCode(String countryCode);
+
+    /**
+     * see getter
+     *
+     * @param cliPrefix see getter
+     * @return Current builder
+     * @see #getCliPrefix
+     */
+    Builder setCliPrefix(String cliPrefix);
+
+    /**
+     * see getter
+     *
+     * @param cliStartRange see getter
+     * @return Current builder
+     * @see #getCliStartRange
+     */
+    Builder setCliStartRange(String cliStartRange);
+
+    /**
+     * see getter
+     *
+     * @param cliEndRange see getter
+     * @return Current builder
+     * @see #getCliEndRange
+     */
+    Builder setCliEndRange(String cliEndRange);
 
     /**
      * see getter

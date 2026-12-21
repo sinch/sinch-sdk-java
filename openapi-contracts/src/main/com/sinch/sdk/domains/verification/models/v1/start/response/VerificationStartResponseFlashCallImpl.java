@@ -124,6 +124,70 @@ public class VerificationStartResponseFlashCallImpl
   }
 
   @JsonIgnore
+  public String getCountryCode() {
+    if (null == flashCall || !flashCall.isPresent() || null == flashCall.get().getCountryCode()) {
+      return null;
+    }
+    return flashCall.get().getCountryCode();
+  }
+
+  public OptionalValue<String> countryCode() {
+    return null != flashCall && flashCall.isPresent()
+        ? flashCall
+            .map(f -> ((VerificationStartResponseFlashCallContentImpl) f).countryCode())
+            .orElse(OptionalValue.empty())
+        : OptionalValue.empty();
+  }
+
+  @JsonIgnore
+  public String getCliPrefix() {
+    if (null == flashCall || !flashCall.isPresent() || null == flashCall.get().getCliPrefix()) {
+      return null;
+    }
+    return flashCall.get().getCliPrefix();
+  }
+
+  public OptionalValue<String> cliPrefix() {
+    return null != flashCall && flashCall.isPresent()
+        ? flashCall
+            .map(f -> ((VerificationStartResponseFlashCallContentImpl) f).cliPrefix())
+            .orElse(OptionalValue.empty())
+        : OptionalValue.empty();
+  }
+
+  @JsonIgnore
+  public String getCliStartRange() {
+    if (null == flashCall || !flashCall.isPresent() || null == flashCall.get().getCliStartRange()) {
+      return null;
+    }
+    return flashCall.get().getCliStartRange();
+  }
+
+  public OptionalValue<String> cliStartRange() {
+    return null != flashCall && flashCall.isPresent()
+        ? flashCall
+            .map(f -> ((VerificationStartResponseFlashCallContentImpl) f).cliStartRange())
+            .orElse(OptionalValue.empty())
+        : OptionalValue.empty();
+  }
+
+  @JsonIgnore
+  public String getCliEndRange() {
+    if (null == flashCall || !flashCall.isPresent() || null == flashCall.get().getCliEndRange()) {
+      return null;
+    }
+    return flashCall.get().getCliEndRange();
+  }
+
+  public OptionalValue<String> cliEndRange() {
+    return null != flashCall && flashCall.isPresent()
+        ? flashCall
+            .map(f -> ((VerificationStartResponseFlashCallContentImpl) f).cliEndRange())
+            .orElse(OptionalValue.empty())
+        : OptionalValue.empty();
+  }
+
+  @JsonIgnore
   public Integer getInterceptionTimeout() {
     if (null == flashCall
         || !flashCall.isPresent()
@@ -263,6 +327,30 @@ public class VerificationStartResponseFlashCallImpl
     @JsonIgnore
     public Builder setCliFilter(String cliFilter) {
       getDelegatedBuilder().setCliFilter(cliFilter);
+      return this;
+    }
+
+    @JsonIgnore
+    public Builder setCountryCode(String countryCode) {
+      getDelegatedBuilder().setCountryCode(countryCode);
+      return this;
+    }
+
+    @JsonIgnore
+    public Builder setCliPrefix(String cliPrefix) {
+      getDelegatedBuilder().setCliPrefix(cliPrefix);
+      return this;
+    }
+
+    @JsonIgnore
+    public Builder setCliStartRange(String cliStartRange) {
+      getDelegatedBuilder().setCliStartRange(cliStartRange);
+      return this;
+    }
+
+    @JsonIgnore
+    public Builder setCliEndRange(String cliEndRange) {
+      getDelegatedBuilder().setCliEndRange(cliEndRange);
       return this;
     }
 

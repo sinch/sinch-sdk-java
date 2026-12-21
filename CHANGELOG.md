@@ -22,6 +22,9 @@ All notable changes to the **Sinch Java SDK** are documented in this file.
 - **[feature]** `EventDestinationTrigger`: new `MESSAGE_OBSERVED` value
 - **[feature]** `MessageObservedEvent`: new Sinch Event, for business messages sent outside Conversation API
 
+### Verification
+- **[feature]** `VerificationStartResponseFlashCall`: new `countryCode`, `cliPrefix`, `cliStartRange`, `cliEndRange`
+
 ## v2.5.0 - 2026-11-19
 
 ### SDK
