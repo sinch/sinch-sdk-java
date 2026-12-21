@@ -21,6 +21,8 @@ import com.sinch.sdk.domains.conversation.models.v1.events.types.GenericEventDto
 import com.sinch.sdk.domains.conversation.models.v1.events.types.GenericEventImpl;
 import com.sinch.sdk.domains.conversation.models.v1.events.types.ReadMessageEventDtoTest;
 import com.sinch.sdk.domains.conversation.models.v1.events.types.ReadMessageEventImpl;
+import com.sinch.sdk.domains.conversation.models.v1.events.types.ThreadControlEventDtoTest;
+import com.sinch.sdk.domains.conversation.models.v1.events.types.ThreadControlEventImpl;
 import org.json.JSONException;
 import org.junit.jupiter.api.Test;
 import org.skyscreamer.jsonassert.JSONAssert;
@@ -70,6 +72,12 @@ public class AppEventDtoTest extends ConversationBaseTest {
   @GivenTextResource("domains/conversation/v1/events/types/GenericEventDto.json")
   String jsonGenericEvent;
 
+  @GivenJsonResource("domains/conversation/v1/events/types/ThreadControlEventDto.json")
+  AppEventInternalImpl dtoThreadControlEvent;
+
+  @GivenTextResource("domains/conversation/v1/events/types/ThreadControlEventDto.json")
+  String jsonThreadControlEvent;
+
   public static AppEventInternalImpl expectedComposingEventDto =
       new AppEventInternalImpl((ComposingEventImpl) ComposingEventDtoTest.expectedDto);
 
@@ -90,6 +98,9 @@ public class AppEventDtoTest extends ConversationBaseTest {
 
   public static AppEventInternalImpl expectedGenericEventDto =
       new AppEventInternalImpl((GenericEventImpl) GenericEventDtoTest.expectedDto);
+
+  public static AppEventInternalImpl expectedThreadControlEventDto =
+      new AppEventInternalImpl((ThreadControlEventImpl) ThreadControlEventDtoTest.expectedDto);
 
   @Test
   void serializeComposingEventDto() throws JsonProcessingException, JSONException {
@@ -166,5 +177,16 @@ public class AppEventDtoTest extends ConversationBaseTest {
   @Test
   void deserializeGenericEventDto() {
     TestHelpers.recursiveEquals(dtoGenericEvent, expectedGenericEventDto);
+  }
+
+  @Test
+  void serializeThreadControlEventDto() throws JsonProcessingException, JSONException {
+    String serializedString = objectMapper.writeValueAsString(expectedThreadControlEventDto);
+    JSONAssert.assertEquals(jsonThreadControlEvent, serializedString, true);
+  }
+
+  @Test
+  void deserializeThreadControlEventDto() {
+    TestHelpers.recursiveEquals(dtoThreadControlEvent, expectedThreadControlEventDto);
   }
 }

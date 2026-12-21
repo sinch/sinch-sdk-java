@@ -1,0 +1,7 @@
+{
+  "thread_control_event": {
+    "action": "THREAD_CONTROL_ACTION_PASS",
+    "target_role": "THREAD_CONTROL_ROLE_ESCALATION",
+    "metadata": "handover to a human agent"
+  }
+}
