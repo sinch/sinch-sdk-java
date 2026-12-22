@@ -285,4 +285,20 @@ class RecordingTest extends HelpersBaseTest {
     Assertions.assertThatThrownBy(() -> Recording.options(awsDestination(), null))
         .isInstanceOf(NullPointerException.class);
   }
+
+  @Test
+  @SuppressWarnings("deprecation")
+  void rejectsMixedDestinationForms() {
+    Assertions.assertThatThrownBy(
+            () -> Recording.options(awsDestination(), o -> o.setDestinationUrl("s3://b")))
+        .isInstanceOf(IllegalArgumentException.class);
+    Assertions.assertThatThrownBy(
+            () -> Recording.options(awsDestination(), o -> o.setCredentials("c")))
+        .isInstanceOf(IllegalArgumentException.class);
+    Assertions.assertThatThrownBy(
+            () ->
+                Recording.options(
+                    awsDestination(), o -> o.setDestination(RecordingDestinationType.AWS)))
+        .isInstanceOf(IllegalArgumentException.class);
+  }
 }

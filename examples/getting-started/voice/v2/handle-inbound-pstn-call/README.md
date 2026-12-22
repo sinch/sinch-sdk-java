@@ -4,7 +4,7 @@ This code is related to [Handle Inbound PSTN Calls](https://developers.sinch.com
 
 It uses the Voice API v2 through the [Sinch Java SDK](https://github.com/sinch/sinch-sdk-java):
 
-- [Validate.java](src/main/java/Validate.java) checks the SVAML you intend to return with `POST /svaml/validate`,
+- [Validate.java](src/main/java/Validate.java) checks the SVAML you intend to return with `POST /svaml/validate/calls`,
   using the same rules as a live call (no phone needed).
 - The [server](src/main/java/com/mycompany/app/voice) is a Spring Boot webhook server that, on `call.incoming`, answers
   the call, plays a greeting, and bridges the caller to an agent phone number (`DESTINATION_NUMBER`).

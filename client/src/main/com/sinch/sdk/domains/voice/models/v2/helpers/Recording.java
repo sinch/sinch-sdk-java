@@ -41,14 +41,26 @@ public final class Recording {
    * @param options Lambda setting the optional fields (format, recording type, transcription) on
    *     the model builder, which already holds the destination
    * @return The recording options
+   * @throws IllegalArgumentException if the lambda sets the deprecated <code>destinationUrl</code>
+   *     or <code>credentials</code>, or replaces the destination with a string one: the API rejects
+   *     the two forms mixed
    * @since 2.6
    */
+  @SuppressWarnings("deprecation")
   public static RecordingOptions options(
       RecordingDestination destination, Consumer<RecordingOptions.Builder> options) {
     Objects.requireNonNull(destination, "destination must not be null");
     RecordingOptions.Builder builder = RecordingOptions.builder().setDestination(destination);
     Objects.requireNonNull(options, "options must not be null").accept(builder);
-    return builder.build();
+    RecordingOptions built = builder.build();
+    if (null != built.getDestinationUrl()
+        || null != built.getCredentials()
+        || null == built.getDestination()) {
+      throw new IllegalArgumentException(
+          "destinationUrl, credentials and a string destination cannot be mixed with a"
+              + " RecordingDestination");
+    }
+    return built;
   }
 
   /**
