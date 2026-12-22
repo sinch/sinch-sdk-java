@@ -24,6 +24,8 @@ public interface StartCallRequest {
    * </code>, <code>messages.events.onFinish</code>) form independent sequences and execute in their
    * own context — they are not continuations of the parent sequence.
    *
+   * <p>The list starts the call session and contains at least one command.
+   *
    * <p>Field is required
    *
    * @return commands

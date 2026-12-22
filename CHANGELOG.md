@@ -42,6 +42,8 @@ All notable changes to the **Sinch Java SDK** are documented in this file.
 - **[feature]** V2 helpers: `sendDtmf`, `bridgeCall(name, callName)`, AMD `onNoBeep`/`onFailure`, recording `RecordingDestination` overloads
 - **[doc]** New `voice/v2/calls/logs/List`, `voice/v2/svaml/ValidateCall` and `voice/v2/svaml/ValidateBatch` snippets
 - **[doc]** Getting-started: `validateCall` in place of `validate`; recording tutorial uses `RecordingDestination`
+- **[feature]** V2 `CallResult`: new `NOT_ANSWERED` and `CANCELLED` values, now returned by the API
+- **[deprecation notice]** V2 `CallResult`: `NO_ANSWER` and `CANCEL` are deprecated, no longer returned
 
 ## v2.5.0 - 2026-11-19
 
