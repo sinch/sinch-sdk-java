@@ -4,17 +4,22 @@ import com.adelean.inject.resources.junit.jupiter.GivenTextResource;
 import com.adelean.inject.resources.junit.jupiter.TestWithResources;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.sinch.sdk.domains.verification.adapters.VerificationBaseTest;
+import com.sinch.sdk.domains.verification.models.v1.EmailCodeType;
+import com.sinch.sdk.domains.verification.models.v1.EmailIdentity;
 import com.sinch.sdk.domains.verification.models.v1.NumberIdentity;
 import com.sinch.sdk.domains.verification.models.v1.SmsCodeType;
 import com.sinch.sdk.domains.verification.models.v1.WhatsAppCodeType;
 import com.sinch.sdk.domains.verification.models.v1.start.request.PhoneCallSpeech;
 import com.sinch.sdk.domains.verification.models.v1.start.request.VerificationStartRequestData;
+import com.sinch.sdk.domains.verification.models.v1.start.request.VerificationStartRequestEmail;
+import com.sinch.sdk.domains.verification.models.v1.start.request.VerificationStartRequestEmailImpl;
 import com.sinch.sdk.domains.verification.models.v1.start.request.VerificationStartRequestFlashCall;
 import com.sinch.sdk.domains.verification.models.v1.start.request.VerificationStartRequestPhoneCall;
 import com.sinch.sdk.domains.verification.models.v1.start.request.VerificationStartRequestSms;
 import com.sinch.sdk.domains.verification.models.v1.start.request.VerificationStartRequestWhatsApp;
 import com.sinch.sdk.domains.verification.models.v1.start.request.VerificationStartRequestWhatsAppImpl;
 import com.sinch.sdk.domains.verification.models.v1.start.request.internal.VerificationStartRequestInternalImpl;
+import java.util.Collections;
 import org.json.JSONException;
 import org.junit.jupiter.api.Test;
 import org.skyscreamer.jsonassert.JSONAssert;
@@ -78,6 +83,23 @@ public class VerificationStartRequestTest extends VerificationBaseTest {
                   .putExtraOption("my key", "my value")
                   .build());
 
+  public static VerificationStartRequestInternalImpl startVerificationEmailDto =
+      new VerificationStartRequestInternalImpl(
+          (VerificationStartRequestEmailImpl)
+              VerificationStartRequestEmail.builder()
+                  .setCustom("a custom")
+                  .setReference("a reference")
+                  .setIdentity(EmailIdentity.valueOf("user@example.com"))
+                  .setTemplateName("verification_en-us")
+                  .setTemplateParameters(Collections.singletonMap("APP_NAME", "Example App"))
+                  .setFrom("no-reply@example.com")
+                  .setCodeType(EmailCodeType.ALPHANUMERIC)
+                  .putExtraOption("my key", "my value")
+                  .build());
+
+  @GivenTextResource("/domains/verification/v1/start/request/VerificationStartRequestEmailDto.json")
+  String jsonStartVerificationEmail;
+
   @GivenTextResource(
       "/domains/verification/v1/start/request/VerificationStartRequestPhoneCallDto.json")
   String jsonStartVerificationPhoneCall;
@@ -137,5 +159,12 @@ public class VerificationStartRequestTest extends VerificationBaseTest {
     String serializedString = objectMapper.writeValueAsString(startVerificationWhatsAppDto);
 
     JSONAssert.assertEquals(jsonStartVerificationWhatsApp, serializedString, true);
+  }
+
+  @Test
+  void serializeStartEmail() throws JsonProcessingException, JSONException {
+    String serializedString = objectMapper.writeValueAsString(startVerificationEmailDto);
+
+    JSONAssert.assertEquals(jsonStartVerificationEmail, serializedString, true);
   }
 }

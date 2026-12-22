@@ -5,6 +5,7 @@ import com.adelean.inject.resources.junit.jupiter.TestWithResources;
 import com.sinch.sdk.core.TestHelpers;
 import com.sinch.sdk.core.utils.DateUtil;
 import com.sinch.sdk.domains.verification.adapters.VerificationBaseTest;
+import com.sinch.sdk.domains.verification.models.v1.EmailIdentity;
 import com.sinch.sdk.domains.verification.models.v1.NumberIdentity;
 import com.sinch.sdk.domains.verification.models.v1.Price;
 import com.sinch.sdk.domains.verification.models.v1.VerificationStatus;
@@ -13,6 +14,7 @@ import com.sinch.sdk.domains.verification.models.v1.status.StatusCallResult;
 import com.sinch.sdk.domains.verification.models.v1.status.StatusPrice;
 import com.sinch.sdk.domains.verification.models.v1.status.StatusSource;
 import com.sinch.sdk.domains.verification.models.v1.status.response.VerificationStatusResponse;
+import com.sinch.sdk.domains.verification.models.v1.status.response.VerificationStatusResponseEmail;
 import com.sinch.sdk.domains.verification.models.v1.status.response.VerificationStatusResponseFlashCall;
 import com.sinch.sdk.domains.verification.models.v1.status.response.VerificationStatusResponsePhoneCall;
 import com.sinch.sdk.domains.verification.models.v1.status.response.VerificationStatusResponseSms;
@@ -120,6 +122,26 @@ public class VerificationStatusResponseTest extends VerificationBaseTest {
               DateUtil.failSafeTimeStampToInstant("2024-05-22T09:38:59.5590437"))
           .build();
 
+  public static VerificationStatusResponse expectedVerificationEmailDto =
+      VerificationStatusResponseEmail.builder()
+          .setId("the id")
+          .setReference("my reference")
+          .setIdentity(EmailIdentity.valueOf("user@example.com"))
+          .setStatus(VerificationStatus.FAIL)
+          .setReason(VerificationStatusReason.EMAIL_MESSAGE_DELIVERY_FAILED)
+          .setPrice(
+              VerificationStatusResponseSmsPrice.builder()
+                  .setVerificationPrice(
+                      Price.builder()
+                          .setCurrencyId("verificationPrice currency id")
+                          .setAmount(3.141516F)
+                          .build())
+                  .build())
+          .setCountryId("ES")
+          .setVerificationTimestamp(
+              DateUtil.failSafeTimeStampToInstant("2024-05-22T09:38:59.5590437"))
+          .build();
+
   @GivenJsonResource("/domains/verification/v1/status/VerificationStatusResponsePhoneCallDto.json")
   VerificationStatusResponse loadedVerificationPhoneCallDto;
 
@@ -131,6 +153,9 @@ public class VerificationStatusResponseTest extends VerificationBaseTest {
 
   @GivenJsonResource("/domains/verification/v1/status/VerificationStatusResponseWhatsAppDto.json")
   VerificationStatusResponse loadedVerificationWhatsAppDto;
+
+  @GivenJsonResource("/domains/verification/v1/status/VerificationStatusResponseEmailDto.json")
+  VerificationStatusResponse loadedVerificationEmailDto;
 
   @Test
   void deserializePhoneCall() {
@@ -150,5 +175,10 @@ public class VerificationStatusResponseTest extends VerificationBaseTest {
   @Test
   void deserializeWhatsApp() {
     TestHelpers.recursiveEquals(loadedVerificationWhatsAppDto, expectedVerificationWhatsAppDto);
+  }
+
+  @Test
+  void deserializeEmail() {
+    TestHelpers.recursiveEquals(loadedVerificationEmailDto, expectedVerificationEmailDto);
   }
 }

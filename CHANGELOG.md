@@ -25,6 +25,16 @@ All notable changes to the **Sinch Java SDK** are documented in this file.
 - **[feature]** `EventDestinationTrigger`: new `MESSAGE_OBSERVED` value
 - **[feature]** `MessageObservedEvent`: new Sinch Event, for business messages sent outside Conversation API
 
+### Verification
+- **[feature]** `VerificationMethod`: new `EMAIL` value, for Email verification (Private Preview)
+- **[feature]** `VerificationStatusReason`: new values for Email delivery, Mailgun validation and sender errors
+- **[feature]** `VerificationStatusResponseEmail`: new status response, returned for Email verifications
+- **[feature]** `VerificationStartEventResponseEmail`: new response to a Verification Request Event (Email)
+- **[feature]** `verifications`: new `startEmail`, `reportEmailById` and `reportEmailByIdentity` functions
+- **[feature]** `EmailIdentity`: new identity for an email address
+- **[feature]** `verificationStatus.getByIdentity`: new overload for an `EmailIdentity`
+- **[fix]** Identities of type `email` are no longer read as an empty `NumberIdentity`
+
 ### Voice
 - **[feature]** V2 `CallResult`: new `NOT_ANSWERED` and `CANCELLED` values, now returned by the API
 - **[deprecation notice]** V2 `CallResult`: `NO_ANSWER` and `CANCEL` are deprecated, no longer returned

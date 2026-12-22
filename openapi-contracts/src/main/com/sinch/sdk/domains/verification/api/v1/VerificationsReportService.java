@@ -10,11 +10,14 @@
 
 package com.sinch.sdk.domains.verification.api.v1;
 
+import com.sinch.sdk.domains.verification.models.v1.EmailIdentity;
 import com.sinch.sdk.domains.verification.models.v1.NumberIdentity;
+import com.sinch.sdk.domains.verification.models.v1.report.request.VerificationReportRequestEmail;
 import com.sinch.sdk.domains.verification.models.v1.report.request.VerificationReportRequestFlashCall;
 import com.sinch.sdk.domains.verification.models.v1.report.request.VerificationReportRequestPhoneCall;
 import com.sinch.sdk.domains.verification.models.v1.report.request.VerificationReportRequestSms;
 import com.sinch.sdk.domains.verification.models.v1.report.request.VerificationReportRequestWhatsApp;
+import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponseEmail;
 import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponseFlashCall;
 import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponsePhoneCall;
 import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponseSms;
@@ -85,6 +88,22 @@ public interface VerificationsReportService {
       NumberIdentity identity, VerificationReportRequestWhatsApp parameters);
 
   /**
+   * Report a verification using {@link
+   * com.sinch.sdk.domains.verification.models.v1.VerificationMethod#EMAIL} &amp; Identity
+   *
+   * <p>Report the received verification code to verify it, using the identity of the user
+   *
+   * @param identity Email identity used to start the verification
+   * @param parameters Parameters to be used to get report
+   * @return Verification report response
+   * @apiNote Email verification is in Private Preview. If you want to use email verification,
+   *     please contact your account manager.
+   * @since 2.6
+   */
+  VerificationReportResponseEmail reportEmailByIdentity(
+      EmailIdentity identity, VerificationReportRequestEmail parameters);
+
+  /**
    * Report the received verification code to verify it, using the Verification ID of the {@link
    * com.sinch.sdk.domains.verification.models.v1.VerificationMethod#SMS} Verification request
    *
@@ -133,4 +152,18 @@ public interface VerificationsReportService {
    */
   VerificationReportResponseWhatsApp reportWhatsAppById(
       String id, VerificationReportRequestWhatsApp parameters);
+
+  /**
+   * Report the received verification code to verify it, using the Verification ID of the {@link
+   * com.sinch.sdk.domains.verification.models.v1.VerificationMethod#EMAIL} Verification request
+   *
+   * @param id ID returned from start verification
+   * @param parameters Parameters to be used to get report
+   * @return Verification report response
+   * @apiNote Email verification is in Private Preview. If you want to use email verification,
+   *     please contact your account manager.
+   * @since 2.6
+   */
+  VerificationReportResponseEmail reportEmailById(
+      String id, VerificationReportRequestEmail parameters);
 }
