@@ -22,6 +22,7 @@ import com.sinch.sdk.domains.verification.api.v1.VerificationsStartService;
 import com.sinch.sdk.domains.verification.models.dto.v1.start.request.VerificationStartRequestTest;
 import com.sinch.sdk.domains.verification.models.dto.v1.start.response.VerificationStartResponseTest;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponseData;
+import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponseEmail;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponseFlashCall;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponsePhoneCall;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponseSms;
@@ -73,6 +74,13 @@ public class VerificationStartServiceTest extends VerificationBaseTest {
   @GivenTextResource(
       "/domains/verification/v1/start/response/VerificationStartResponseWhatsAppDto.json")
   public String startVerificationWhatsAppResponseDto;
+
+  @GivenTextResource("/domains/verification/v1/start/request/VerificationStartRequestEmailDto.json")
+  public String startVerificationEmailRequestDto;
+
+  @GivenTextResource(
+      "/domains/verification/v1/start/response/VerificationStartResponseEmailDto.json")
+  public String startVerificationEmailResponseDto;
 
   static final Collection<String> AUTH_NAMES = Arrays.asList("Basic", "Application");
 
@@ -271,5 +279,37 @@ public class VerificationStartServiceTest extends VerificationBaseTest {
 
     TestHelpers.recursiveEquals(
         response, VerificationStartResponseTest.expectedStartVerificationWhatsAppDto);
+  }
+
+  @Test
+  void startEmail() throws ApiException {
+
+    HttpRequest httpRequest =
+        new HttpRequest(
+            "/verification/v1/verifications",
+            HttpMethod.POST,
+            Collections.emptyList(),
+            startVerificationEmailRequestDto,
+            Collections.emptyMap(),
+            Collections.singletonList(HttpContentType.APPLICATION_JSON),
+            Collections.singletonList(HttpContentType.APPLICATION_JSON),
+            AUTH_NAMES);
+    HttpResponse httpResponse =
+        new HttpResponse(
+            200, null, Collections.emptyMap(), startVerificationEmailResponseDto.getBytes());
+
+    when(httpClient.invokeAPI(
+            eq(serverConfiguration),
+            eq(authManagers),
+            argThat(new HttpRequestMatcher(httpRequest))))
+        .thenReturn(httpResponse);
+
+    VerificationStartResponseEmail response =
+        service.startEmail(
+            VerificationStartRequestTest.startVerificationEmailDto
+                .getVerificationStartRequestEmailImpl());
+
+    TestHelpers.recursiveEquals(
+        response, VerificationStartResponseTest.expectedStartVerificationEmailDto);
   }
 }

@@ -21,6 +21,7 @@ import com.sinch.sdk.core.models.ServerConfiguration;
 import com.sinch.sdk.domains.verification.adapters.VerificationBaseTest;
 import com.sinch.sdk.domains.verification.api.v1.VerificationsStatusService;
 import com.sinch.sdk.domains.verification.models.dto.v1.status.VerificationStatusResponseTest;
+import com.sinch.sdk.domains.verification.models.v1.EmailIdentity;
 import com.sinch.sdk.domains.verification.models.v1.NumberIdentity;
 import com.sinch.sdk.domains.verification.models.v1.VerificationMethod;
 import com.sinch.sdk.domains.verification.models.v1.status.response.VerificationStatusResponse;
@@ -43,6 +44,9 @@ public class VerificationStatusServiceTest extends VerificationBaseTest {
 
   @GivenTextResource("/domains/verification/v1/status/VerificationStatusResponseFlashCallDto.json")
   String verificationStatusResponseFlashCallDto;
+
+  @GivenTextResource("/domains/verification/v1/status/VerificationStatusResponseEmailDto.json")
+  String verificationStatusResponseEmailDto;
 
   static final Collection<String> AUTH_NAMES = Arrays.asList("Basic", "Application");
 
@@ -91,6 +95,39 @@ public class VerificationStatusServiceTest extends VerificationBaseTest {
 
     TestHelpers.recursiveEquals(
         response, VerificationStatusResponseTest.expectedVerificationSmsDto);
+  }
+
+  @Test
+  void getByEmailIdentity() throws ApiException {
+
+    HttpRequest httpRequest =
+        new HttpRequest(
+            "/verification/v1/verifications/"
+                + URLPathUtils.encodePathSegment(VerificationMethod.EMAIL.toString())
+                + "/email/"
+                + URLPathUtils.encodePathSegment("user@example.com"),
+            HttpMethod.GET,
+            Collections.emptyList(),
+            (String) null,
+            Collections.emptyMap(),
+            Collections.singletonList(HttpContentType.APPLICATION_JSON),
+            Collections.emptyList(),
+            AUTH_NAMES);
+    HttpResponse httpResponse =
+        new HttpResponse(
+            200, null, Collections.emptyMap(), verificationStatusResponseEmailDto.getBytes());
+
+    when(httpClient.invokeAPI(
+            eq(serverConfiguration),
+            eq(authManagers),
+            argThat(new HttpRequestMatcher(httpRequest))))
+        .thenReturn(httpResponse);
+
+    VerificationStatusResponse response =
+        service.getByIdentity(EmailIdentity.valueOf("user@example.com"), VerificationMethod.EMAIL);
+
+    TestHelpers.recursiveEquals(
+        response, VerificationStatusResponseTest.expectedVerificationEmailDto);
   }
 
   @Test

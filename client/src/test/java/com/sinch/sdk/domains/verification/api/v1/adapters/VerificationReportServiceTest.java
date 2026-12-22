@@ -22,7 +22,9 @@ import com.sinch.sdk.domains.verification.adapters.VerificationBaseTest;
 import com.sinch.sdk.domains.verification.api.v1.VerificationsReportService;
 import com.sinch.sdk.domains.verification.models.dto.v1.report.VerificationReportRequestDtoTest;
 import com.sinch.sdk.domains.verification.models.dto.v1.report.VerificationReportResponseDtoTest;
+import com.sinch.sdk.domains.verification.models.v1.EmailIdentity;
 import com.sinch.sdk.domains.verification.models.v1.NumberIdentity;
+import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponseEmail;
 import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponseFlashCall;
 import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponsePhoneCall;
 import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponseSms;
@@ -61,6 +63,12 @@ public class VerificationReportServiceTest extends VerificationBaseTest {
 
   @GivenTextResource("/domains/verification/v1/report/VerificationReportResponseWhatsAppDto.json")
   public String verificationReportWhatsAppResponseDto;
+
+  @GivenTextResource("/domains/verification/v1/report/VerificationReportRequestEmailDto.json")
+  public String verificationReportEmailRequestDto;
+
+  @GivenTextResource("/domains/verification/v1/report/VerificationReportResponseEmailDto.json")
+  public String verificationReportEmailResponseDto;
 
   static final Collection<String> AUTH_NAMES = Arrays.asList("Basic", "Application");
 
@@ -329,5 +337,69 @@ public class VerificationReportServiceTest extends VerificationBaseTest {
 
     TestHelpers.recursiveEquals(
         response, VerificationReportResponseDtoTest.verificationReportWhatsAppDto);
+  }
+
+  @Test
+  void reportEmailByIdentity() throws ApiException {
+
+    HttpRequest httpRequest =
+        new HttpRequest(
+            "/verification/v1/verifications/email/"
+                + URLPathUtils.encodePathSegment("user@example.com"),
+            HttpMethod.PUT,
+            Collections.emptyList(),
+            verificationReportEmailRequestDto,
+            Collections.emptyMap(),
+            Collections.singletonList(HttpContentType.APPLICATION_JSON),
+            Collections.singletonList(HttpContentType.APPLICATION_JSON),
+            AUTH_NAMES);
+    HttpResponse httpResponse =
+        new HttpResponse(
+            200, null, Collections.emptyMap(), verificationReportEmailResponseDto.getBytes());
+
+    when(httpClient.invokeAPI(
+            eq(serverConfiguration),
+            eq(authManagers),
+            argThat(new HttpRequestMatcher(httpRequest))))
+        .thenReturn(httpResponse);
+
+    VerificationReportResponseEmail response =
+        service.reportEmailByIdentity(
+            EmailIdentity.valueOf("user@example.com"),
+            VerificationReportRequestDtoTest.verificationReportEmailDto);
+
+    TestHelpers.recursiveEquals(
+        response, VerificationReportResponseDtoTest.verificationReportEmailDto);
+  }
+
+  @Test
+  void reportEmailById() throws ApiException {
+
+    HttpRequest httpRequest =
+        new HttpRequest(
+            "/verification/v1/verifications/id/" + URLPathUtils.encodePathSegment("the id"),
+            HttpMethod.PUT,
+            Collections.emptyList(),
+            verificationReportEmailRequestDto,
+            Collections.emptyMap(),
+            Collections.singletonList(HttpContentType.APPLICATION_JSON),
+            Collections.singletonList(HttpContentType.APPLICATION_JSON),
+            AUTH_NAMES);
+    HttpResponse httpResponse =
+        new HttpResponse(
+            200, null, Collections.emptyMap(), verificationReportEmailResponseDto.getBytes());
+
+    when(httpClient.invokeAPI(
+            eq(serverConfiguration),
+            eq(authManagers),
+            argThat(new HttpRequestMatcher(httpRequest))))
+        .thenReturn(httpResponse);
+
+    VerificationReportResponseEmail response =
+        service.reportEmailById(
+            "the id", VerificationReportRequestDtoTest.verificationReportEmailDto);
+
+    TestHelpers.recursiveEquals(
+        response, VerificationReportResponseDtoTest.verificationReportEmailDto);
   }
 }

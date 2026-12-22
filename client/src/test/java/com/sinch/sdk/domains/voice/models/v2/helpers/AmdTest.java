@@ -39,4 +39,32 @@ class AmdTest extends HelpersBaseTest {
             + HANGUP_JSON
             + "]}}");
   }
+
+  @Test
+  void onNoBeepAndOnFailure() throws JsonProcessingException, JSONException {
+    assertJson(
+        Amd.activate()
+            .onNoBeep(Calls.hangup())
+            .onFailure(sequence -> sequence.hangup("origin"))
+            .build(),
+        "{\"command\":\"amd\",\"events\":{"
+            + "\"onNoBeep\":["
+            + HANGUP_JSON
+            + "],"
+            + "\"onFailure\":[{\"command\":\"hangup\",\"callName\":\"origin\"}]}}");
+  }
+
+  @Test
+  void onNoBeepAndOnFailureAcceptACollection() throws JsonProcessingException, JSONException {
+    assertJson(
+        Amd.activate()
+            .onNoBeep(Collections.singletonList(Calls.pause(500)))
+            .onFailure(Collections.singletonList(Calls.hangup()))
+            .build(),
+        "{\"command\":\"amd\",\"events\":{"
+            + "\"onNoBeep\":[{\"command\":\"pause\",\"durationMilliseconds\":500}],"
+            + "\"onFailure\":["
+            + HANGUP_JSON
+            + "]}}");
+  }
 }

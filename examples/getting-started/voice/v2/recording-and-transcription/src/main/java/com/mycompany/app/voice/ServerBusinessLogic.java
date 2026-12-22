@@ -4,8 +4,16 @@ import com.sinch.sdk.domains.voice.models.v2.helpers.Calls;
 import com.sinch.sdk.domains.voice.models.v2.helpers.SinchEventResponses;
 import com.sinch.sdk.domains.voice.models.v2.sinchevents.VoiceSinchEvent;
 import com.sinch.sdk.domains.voice.models.v2.sinchevents.VoiceSinchEventResponse;
-import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingDestinationType;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingAccessKeyPair;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingAccountKey;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingAwsCredentials;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingAwsDestination;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingAzureCredentials;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingAzureDestination;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingDestination;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingFormatType;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingGcpCredentials;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingGcpDestination;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingType;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.TranscriptionOptions;
 import java.util.logging.Logger;
@@ -31,9 +39,7 @@ public class ServerBusinessLogic {
                 commands
                     .answer()
                     .recording(
-                        storageDestination(),
-                        storageDestinationUrl,
-                        storageCredentials,
+                        storageDestination(storageDestinationUrl, storageCredentials),
                         recording ->
                             recording
                                 .name("main-recording")
@@ -62,14 +68,48 @@ public class ServerBusinessLogic {
     return SinchEventResponses.response();
   }
 
-  // Infer the storage provider from the destination URL scheme
-  private RecordingDestinationType storageDestination() {
-    if (storageDestinationUrl.startsWith("s3://")) {
-      return RecordingDestinationType.AWS;
+  // Build the recording destination, inferring the storage from the URL scheme
+  private static RecordingDestination storageDestination(String url, String credentials) {
+    String[] parts = credentials.split(":");
+    if (url.startsWith("s3://")) {
+      return RecordingDestination.builder()
+          .setAws(
+              RecordingAwsDestination.builder()
+                  .setUrl(url)
+                  .setCredentials(
+                      RecordingAwsCredentials.builder()
+                          .setAccessKeyPair(accessKeyPair(parts[0], parts[1]))
+                          .build())
+                  .setRegion(parts[2])
+                  .build())
+          .build();
     }
-    if (storageDestinationUrl.startsWith("gs://")) {
-      return RecordingDestinationType.GCP;
+    if (url.startsWith("gs://")) {
+      return RecordingDestination.builder()
+          .setGcp(
+              RecordingGcpDestination.builder()
+                  .setUrl(url)
+                  .setCredentials(
+                      RecordingGcpCredentials.builder()
+                          .setAccessKeyPair(accessKeyPair(parts[0], parts[1]))
+                          .build())
+                  .build())
+          .build();
     }
-    return RecordingDestinationType.AZURE;
+    return RecordingDestination.builder()
+        .setAzure(
+            RecordingAzureDestination.builder()
+                .setUrl(url)
+                .setCredentials(
+                    RecordingAzureCredentials.builder()
+                        .setAccountKey(
+                            RecordingAccountKey.builder().setSecretKey(credentials).build())
+                        .build())
+                .build())
+        .build();
+  }
+
+  private static RecordingAccessKeyPair accessKeyPair(String accessKey, String secretKey) {
+    return RecordingAccessKeyPair.builder().setAccessKey(accessKey).setSecretKey(secretKey).build();
   }
 }

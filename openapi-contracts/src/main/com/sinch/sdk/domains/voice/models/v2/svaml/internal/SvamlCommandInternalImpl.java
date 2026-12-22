@@ -19,6 +19,7 @@ import com.sinch.sdk.domains.voice.models.v2.svaml.calls.BridgeCallCommandImpl;
 import com.sinch.sdk.domains.voice.models.v2.svaml.calls.DialCommandImpl;
 import com.sinch.sdk.domains.voice.models.v2.svaml.calls.HangupCommandImpl;
 import com.sinch.sdk.domains.voice.models.v2.svaml.calls.PauseCommandImpl;
+import com.sinch.sdk.domains.voice.models.v2.svaml.calls.SendDtmfCommandImpl;
 import com.sinch.sdk.domains.voice.models.v2.svaml.customevents.CustomEventCommandImpl;
 import com.sinch.sdk.domains.voice.models.v2.svaml.menu.GotoMenuCommandImpl;
 import com.sinch.sdk.domains.voice.models.v2.svaml.menu.MenuCommandImpl;
@@ -121,6 +122,7 @@ public class SvamlCommandInternalImpl extends AbstractOpenApiSchema
     schemas.put("MenuCommandImpl", MenuCommandImpl.class);
     schemas.put("MessagesCommandImpl", MessagesCommandImpl.class);
     schemas.put("PauseCommandImpl", PauseCommandImpl.class);
+    schemas.put("SendDtmfCommandImpl", SendDtmfCommandImpl.class);
     schemas.put("StartRecordingCommandImpl", StartRecordingCommandImpl.class);
     schemas.put("StopMessagesCommandImpl", StopMessagesCommandImpl.class);
     schemas.put("StopRecordingCommandImpl", StopRecordingCommandImpl.class);
@@ -137,6 +139,7 @@ public class SvamlCommandInternalImpl extends AbstractOpenApiSchema
     mappings.put("menu", MenuCommandImpl.class);
     mappings.put("messages", MessagesCommandImpl.class);
     mappings.put("pause", PauseCommandImpl.class);
+    mappings.put("sendDtmf", SendDtmfCommandImpl.class);
     mappings.put("startRecording", StartRecordingCommandImpl.class);
     mappings.put("stopMessages", StopMessagesCommandImpl.class);
     mappings.put("stopRecording", StopRecordingCommandImpl.class);
@@ -153,8 +156,8 @@ public class SvamlCommandInternalImpl extends AbstractOpenApiSchema
    * Set the instance that matches the oneOf child schema, check the instance parameter is valid
    * against the oneOf child schemas: AmdCommandImpl, AnswerCommandImpl, BridgeCallCommandImpl,
    * DialCommandImpl, GotoMenuCommandImpl, HangupCommandImpl, MenuCommandImpl, MessagesCommandImpl,
-   * PauseCommandImpl, StartRecordingCommandImpl, StopMessagesCommandImpl, StopRecordingCommandImpl,
-   * CustomEventCommandImpl
+   * PauseCommandImpl, SendDtmfCommandImpl, StartRecordingCommandImpl, StopMessagesCommandImpl,
+   * StopRecordingCommandImpl, CustomEventCommandImpl
    */
   @Override
   public void setActualInstance(Object instance) {
@@ -167,15 +170,17 @@ public class SvamlCommandInternalImpl extends AbstractOpenApiSchema
     throw new RuntimeException(
         "Invalid instance type. Must be AmdCommandImpl, AnswerCommandImpl, BridgeCallCommandImpl,"
             + " DialCommandImpl, GotoMenuCommandImpl, HangupCommandImpl, MenuCommandImpl,"
-            + " MessagesCommandImpl, PauseCommandImpl, StartRecordingCommandImpl,"
-            + " StopMessagesCommandImpl, StopRecordingCommandImpl, CustomEventCommandImpl");
+            + " MessagesCommandImpl, PauseCommandImpl, SendDtmfCommandImpl,"
+            + " StartRecordingCommandImpl, StopMessagesCommandImpl, StopRecordingCommandImpl,"
+            + " CustomEventCommandImpl");
   }
 
   /**
    * Get the actual instance, which can be the following: AmdCommandImpl, AnswerCommandImpl,
    * BridgeCallCommandImpl, DialCommandImpl, GotoMenuCommandImpl, HangupCommandImpl,
-   * MenuCommandImpl, MessagesCommandImpl, PauseCommandImpl, StartRecordingCommandImpl,
-   * StopMessagesCommandImpl, StopRecordingCommandImpl, CustomEventCommandImpl
+   * MenuCommandImpl, MessagesCommandImpl, PauseCommandImpl, SendDtmfCommandImpl,
+   * StartRecordingCommandImpl, StopMessagesCommandImpl, StopRecordingCommandImpl,
+   * CustomEventCommandImpl
    *
    * @return The actual instance
    */

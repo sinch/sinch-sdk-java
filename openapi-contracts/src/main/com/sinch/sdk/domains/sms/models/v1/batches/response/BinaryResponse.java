@@ -33,7 +33,7 @@ public interface BinaryResponse extends BatchResponse {
 
   /**
    * A list of phone numbers and group IDs that have received the batch. <a
-   * href="https://community.sinch.com/t5/Glossary/MSISDN/ta-p/7628">More info</a>.
+   * href="https://support.sinch.com/hc/en-us/articles/52299915309075-MSISDN">More info</a>.
    *
    * @return to
    */
@@ -62,7 +62,8 @@ public interface BinaryResponse extends BatchResponse {
   String getBody();
 
   /**
-   * The <a href="https://community.sinch.com/t5/Glossary/UDH-User-Data-Header/ta-p/7776">UDH</a>
+   * The <a
+   * href="https://support.sinch.com/hc/en-us/articles/53315962194963-UDH-User-Data-Header">UDH</a>
    * header of a binary message HEX encoded. Max 140 bytes including the <code>body</code>.
    *
    * @return udh
@@ -70,8 +71,8 @@ public interface BinaryResponse extends BatchResponse {
   String getUdh();
 
   /**
-   * SMS in <a href="https://community.sinch.com/t5/Glossary/Binary-SMS/ta-p/7470">binary</a>
-   * format.
+   * SMS in <a
+   * href="https://support.sinch.com/hc/en-us/articles/52088939246995-Binary-SMS">binary</a> format.
    */
   public class TypeEnum extends EnumDynamic<String, TypeEnum> {
     public static final TypeEnum MT_BINARY = new TypeEnum("mt_binary");

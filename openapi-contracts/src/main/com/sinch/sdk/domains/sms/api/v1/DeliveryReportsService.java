@@ -47,7 +47,8 @@ public interface DeliveryReportsService {
    *
    * <p>Delivery reports can be retrieved even if no callback was requested. The difference between
    * a summary and a full report is only that the full report contains the phone numbers in
-   * [E.164](https://community.sinch.com/t5/Glossary/E-164/ta-p/7537) format for each status code.
+   * [E.164](https://support.sinch.com/hc/en-us/articles/52299961578771-E-164) format for each
+   * status code.
    *
    * @param batchId The batch ID you received from sending a message. (required)
    * @return BatchDeliveryReport
@@ -60,7 +61,8 @@ public interface DeliveryReportsService {
    *
    * <p>Delivery reports can be retrieved even if no callback was requested. The difference between
    * a summary and a full report is only that the full report contains the phone numbers in
-   * [E.164](https://community.sinch.com/t5/Glossary/E-164/ta-p/7537) format for each status code.
+   * [E.164](https://support.sinch.com/hc/en-us/articles/52299961578771-E-164) format for each
+   * status code.
    *
    * @param batchId The batch ID you received from sending a message. (required)
    * @param queryParameter (optional)

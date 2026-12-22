@@ -1,10 +1,12 @@
 package com.sinch.sdk.domains.voice.models.v2.helpers;
 
 import com.sinch.sdk.domains.voice.models.v2.svaml.SvamlCommand;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingDestination;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingDestinationType;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingEvents;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingFormatType;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingOptions;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingOptionsImpl;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingType;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.StartRecordingCommand;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.TranscriptionOptions;
@@ -16,7 +18,7 @@ import java.util.function.Consumer;
 /**
  * Fluent creator of a <code>startRecording</code> command
  *
- * <p>Returned by {@link Recording#start(RecordingDestinationType, String, String)}.
+ * <p>Returned by {@link Recording#start(RecordingDestination)}.
  *
  * <p>Also returned by {@link Recording#start(RecordingOptions)}: the optional recording options set
  * here override the ones of the given {@link RecordingOptions}.
@@ -30,7 +32,8 @@ public final class RecordingCreator {
   // Options given as is: sent unchanged unless an optional field is overridden
   private final RecordingOptions options;
   private boolean overridden;
-  private final RecordingDestinationType destination;
+  // A RecordingDestination, or the deprecated RecordingDestinationType
+  private final Object destination;
   private final String url;
   private final String credentials;
   private RecordingFormatType format;
@@ -40,6 +43,14 @@ public final class RecordingCreator {
   private List<SvamlCommand> onFinish;
   private List<SvamlCommand> onFailure;
 
+  RecordingCreator(RecordingDestination destination) {
+    this.options = null;
+    this.destination = Objects.requireNonNull(destination, "destination must not be null");
+    this.url = null;
+    this.credentials = null;
+  }
+
+  @Deprecated
   RecordingCreator(RecordingDestinationType destination, String url, String credentials) {
     this.options = null;
     this.destination = Objects.requireNonNull(destination, "destination must not be null");
@@ -47,9 +58,13 @@ public final class RecordingCreator {
     this.credentials = Objects.requireNonNull(credentials, "credentials must not be null");
   }
 
+  @SuppressWarnings("deprecation")
   RecordingCreator(RecordingOptions options) {
     this.options = Objects.requireNonNull(options, "options must not be null");
-    this.destination = options.getDestination();
+    this.destination =
+        options instanceof RecordingOptionsImpl
+            ? ((RecordingOptionsImpl) options).destination().orElse(null)
+            : options.getDestination();
     this.url = options.getDestinationUrl();
     this.credentials = options.getCredentials();
     this.format = options.getFormat();
@@ -208,13 +223,16 @@ public final class RecordingCreator {
   }
 
   /** Only the fields that have a value are set, so unset ones are left to the API defaults */
+  @SuppressWarnings("deprecation")
   private RecordingOptions buildOptions() {
     if (null != options && !overridden) {
       return options;
     }
     RecordingOptions.Builder builder = RecordingOptions.builder();
-    if (null != destination) {
-      builder.setDestination(destination);
+    if (destination instanceof RecordingDestination) {
+      builder.setDestination((RecordingDestination) destination);
+    } else if (destination instanceof RecordingDestinationType) {
+      builder.setDestination((RecordingDestinationType) destination);
     }
     if (null != url) {
       builder.setDestinationUrl(url);
