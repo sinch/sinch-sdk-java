@@ -23,6 +23,7 @@ import com.sinch.sdk.core.http.HttpStatus;
 import com.sinch.sdk.core.http.URLParameter;
 import com.sinch.sdk.core.http.URLPathUtils;
 import com.sinch.sdk.core.models.ServerConfiguration;
+import com.sinch.sdk.domains.verification.models.v1.EmailIdentity;
 import com.sinch.sdk.domains.verification.models.v1.NumberIdentity;
 import com.sinch.sdk.domains.verification.models.v1.VerificationMethod;
 import com.sinch.sdk.domains.verification.models.v1.status.response.VerificationStatusResponse;
@@ -113,15 +114,32 @@ public class VerificationsStatusServiceImpl
   public VerificationStatusResponse getByIdentity(
       NumberIdentity identity, VerificationMethod method) {
 
-    return getByIdentity(method.value(), identity.getEndpoint());
+    return getByIdentity(method.value(), "number", identity.getEndpoint());
   }
 
-  private VerificationStatusResponse getByIdentity(String method, String endpoint)
-      throws ApiException {
+  @Override
+  public VerificationStatusResponse getByIdentity(
+      EmailIdentity identity, VerificationMethod method) {
 
-    LOGGER.finest("[getByIdentity]" + " " + "method: " + method + ", " + "endpoint: " + endpoint);
+    return getByIdentity(method.value(), "email", identity.getEndpoint());
+  }
 
-    HttpRequest httpRequest = getByIdentityRequestBuilder(method, endpoint);
+  private VerificationStatusResponse getByIdentity(
+      String method, String identityType, String endpoint) throws ApiException {
+
+    LOGGER.finest(
+        "[getByIdentity]"
+            + " "
+            + "method: "
+            + method
+            + ", "
+            + "identityType: "
+            + identityType
+            + ", "
+            + "endpoint: "
+            + endpoint);
+
+    HttpRequest httpRequest = getByIdentityRequestBuilder(method, identityType, endpoint);
     HttpResponse response =
         httpClient.invokeAPI(
             this.serverConfiguration, this.authManagersByOasSecuritySchemes, httpRequest);
@@ -138,12 +156,17 @@ public class VerificationsStatusServiceImpl
         mapper.deserialize(response, new TypeReference<HashMap<String, ?>>() {}));
   }
 
-  private HttpRequest getByIdentityRequestBuilder(String method, String endpoint)
-      throws ApiException {
+  private HttpRequest getByIdentityRequestBuilder(
+      String method, String identityType, String endpoint) throws ApiException {
     // verify the required parameter 'method' is set
     if (method == null) {
       throw new ApiException(
           400, "Missing the required parameter 'method' when calling getByIdentity");
+    }
+    // verify the required parameter 'identityType' is set
+    if (identityType == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'identityType' when calling getByIdentity");
     }
     // verify the required parameter 'endpoint' is set
     if (endpoint == null) {
@@ -152,8 +175,11 @@ public class VerificationsStatusServiceImpl
     }
 
     String localVarPath =
-        "/verification/v1/verifications/{method}/number/{endpoint}"
+        "/verification/v1/verifications/{method}/{identityType}/{endpoint}"
             .replaceAll("\\{" + "method" + "\\}", URLPathUtils.encodePathSegment(method.toString()))
+            .replaceAll(
+                "\\{" + "identityType" + "\\}",
+                URLPathUtils.encodePathSegment(identityType.toString()))
             .replaceAll(
                 "\\{" + "endpoint" + "\\}", URLPathUtils.encodePathSegment(endpoint.toString()));
 

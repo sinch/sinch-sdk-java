@@ -1,0 +1,8 @@
+{
+  "email": {
+    "code": "123456",
+    "codeType": "Alphanumeric",
+    "my key": "my value"
+  },
+  "action": "allow"
+}
