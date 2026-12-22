@@ -48,7 +48,7 @@ public class SessionsSteps {
             .setFrom(Phone.builder().setNumber("+12015555555").build())
             .setTo(Phone.builder().setNumber("+12017777777").build())
             .setDirection(CallDirection.OUTBOUND)
-            .setCallResult(CallResult.NO_ANSWER)
+            .setCallResult(CallResult.NOT_ANSWERED)
             .setCallType(CallType.PHONE)
             .setOriginationType(OriginationType.SERVER)
             .setStartTime(Instant.parse("2026-08-28T12:17:18Z"))

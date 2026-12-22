@@ -35,6 +35,10 @@ All notable changes to the **Sinch Java SDK** are documented in this file.
 - **[feature]** `verificationStatus.getByIdentity`: new overload for an `EmailIdentity`
 - **[fix]** Identities of type `email` are no longer read as an empty `NumberIdentity`
 
+### Voice
+- **[feature]** V2 `CallResult`: new `NOT_ANSWERED` and `CANCELLED` values, now returned by the API
+- **[deprecation notice]** V2 `CallResult`: `NO_ANSWER` and `CANCEL` are deprecated, no longer returned
+
 ## v2.5.0 - 2026-11-19
 
 ### SDK
