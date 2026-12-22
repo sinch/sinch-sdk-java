@@ -31,7 +31,15 @@ All notable changes to the **Sinch Java SDK** are documented in this file.
 - **[feature]** V2 `AmdEvents`: new `onFailure` field, run when answering machine detection fails
 - **[feature]** V2 `SinchEventType`: new `CALL_AMD_FAILED` value
 - **[fix]** V2 `RecordingOptions`: `destination`, `destinationUrl` and `credentials` are no longer required
-- **[deprecation notice]** V2 `svaml().validate()`: deprecated by the API
+- **[feature]** V2 `calls().logs().list(callId)`: new endpoint, returns the log entries of a call
+- **[feature]** V2 `svaml().validateCall()` and `validateBatch()`: new endpoints, validate SVAML of a call or a batch
+- **[deprecation notice]** V2 `svaml().validate()`: deprecated by the API, now calls `validateCall()`
+- **[feature]** V2 `RecordingDestination`: AWS, GCP, Azure or HTTPS destination with structured credentials
+- **[design]** V2 `RecordingOptions.getDestination()`: returns a `RecordingDestination` instead of a `RecordingDestinationType`
+- **[deprecation notice]** V2 `RecordingDestinationType`, `destinationUrl` and `credentials`: use `RecordingDestination`
+- **[feature]** V2 `TranscriptionOptions`: new `destination` field
+- **[feature]** V2 `AmdEvents`: new `onNoBeep` field and `SinchEventType.CALL_AMD_NO_BEEP` value
+- **[feature]** V2 helpers: `sendDtmf`, `bridgeCall(name, callName)`, AMD `onNoBeep`/`onFailure`, recording `RecordingDestination` overloads
 
 ## v2.5.0 - 2026-11-19
 
