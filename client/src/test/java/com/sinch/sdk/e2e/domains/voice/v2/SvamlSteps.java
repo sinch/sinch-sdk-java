@@ -2,7 +2,9 @@ package com.sinch.sdk.e2e.domains.voice.v2;
 
 import com.sinch.sdk.core.TestHelpers;
 import com.sinch.sdk.domains.voice.api.v2.SvamlService;
+import com.sinch.sdk.domains.voice.models.v2.batches.request.BatchOptions;
 import com.sinch.sdk.domains.voice.models.v2.destination.Phone;
+import com.sinch.sdk.domains.voice.models.v2.svaml.SvamlBatchInput;
 import com.sinch.sdk.domains.voice.models.v2.svaml.SvamlInput;
 import com.sinch.sdk.domains.voice.models.v2.svaml.calls.CallEvents;
 import com.sinch.sdk.domains.voice.models.v2.svaml.calls.DialCommand;
@@ -12,6 +14,7 @@ import com.sinch.sdk.domains.voice.models.v2.svaml.playback.MessagesCommand;
 import com.sinch.sdk.domains.voice.models.v2.svaml.playback.PlayMessage;
 import com.sinch.sdk.domains.voice.models.v2.svaml.playback.SayMessage;
 import com.sinch.sdk.domains.voice.models.v2.svaml.request.DescribeSvamlRequest;
+import com.sinch.sdk.domains.voice.models.v2.svaml.request.ValidateSvamlBatchRequest;
 import com.sinch.sdk.domains.voice.models.v2.svaml.request.ValidateSvamlRequest;
 import com.sinch.sdk.domains.voice.models.v2.svaml.response.SvamlDescriptionResponse;
 import com.sinch.sdk.domains.voice.models.v2.svaml.response.ValidateSvamlResponse;
@@ -35,14 +38,28 @@ public class SvamlSteps {
     Assertions.assertNotNull(service, "Voice V2 Svaml service is not available");
   }
 
-  @When("^I send a request to validate a SVAML payload$")
-  public void validate() {
+  @When("^I send a request to validate a SVAML payload of a call$")
+  public void validateCall() {
     validateResponse =
-        service.validate(ValidateSvamlRequest.builder().setSvaml(svamlPayload()).build());
+        service.validateCall(ValidateSvamlRequest.builder().setSvaml(svamlPayload()).build());
   }
 
-  @Then("^the response confirms the SVAML payload is valid$")
-  public void validateResult() {
+  @Then("^the response confirms the SVAML payload of the call is valid$")
+  public void validateCallResult() {
+    ValidateSvamlResponse expected = ValidateSvamlResponse.builder().setIsValid(true).build();
+
+    TestHelpers.recursiveEquals(validateResponse, expected);
+  }
+
+  @When("^I send a request to validate a SVAML payload of a batch$")
+  public void validateBatch() {
+    validateResponse =
+        service.validateBatch(
+            ValidateSvamlBatchRequest.builder().setSvaml(svamlBatchPayload()).build());
+  }
+
+  @Then("^the response confirms the SVAML payload of the batch is valid$")
+  public void validateBatchResult() {
     ValidateSvamlResponse expected = ValidateSvamlResponse.builder().setIsValid(true).build();
 
     TestHelpers.recursiveEquals(validateResponse, expected);
@@ -105,5 +122,44 @@ public class SvamlSteps {
             .build();
 
     return SvamlInput.builder().setCommands(Collections.singletonList(dial)).build();
+  }
+
+  private static SvamlBatchInput svamlBatchPayload() {
+    MessagesCommand reminder =
+        MessagesCommand.builder()
+            .setMessages(
+                Collections.singletonList(
+                    SayMessage.builder()
+                        .setText("Hello, this is an automated reminder from Sinch. Goodbye.")
+                        .setVoiceName("Emma")
+                        .build()))
+            .setEvents(
+                MessageEvents.builder()
+                    .setOnFinish(Collections.singletonList(HangupCommand.builder().build()))
+                    .build())
+            .build();
+
+    DialCommand dial =
+        DialCommand.builder()
+            .setCallName("batch-reminder")
+            .setFrom(Phone.builder().setNumber("+12015555555").build())
+            .setTo(Phone.builder().setNumber("@toNumber").build())
+            .setDialTimeoutDurationSeconds(30)
+            .setMaxCallDurationSeconds(120)
+            .setEvents(
+                CallEvents.builder()
+                    .setOnAnswer(Collections.singletonList(reminder))
+                    .setOnHangup(Collections.singletonList(HangupCommand.builder().build()))
+                    .build())
+            .build();
+
+    return SvamlBatchInput.builder()
+        .setCommands(dial)
+        .setParameters(
+            Arrays.asList(
+                Collections.singletonMap("toNumber", "+12017777777"),
+                Collections.singletonMap("toNumber", "+12018888888")))
+        .setBatchOptions(BatchOptions.builder().setMaxCps(5).setTtlSeconds(600).build())
+        .build();
   }
 }

@@ -503,4 +503,11 @@ public class CallsServiceTest extends BaseTest {
 
     Assertions.assertEquals(400, thrown.getCode());
   }
+
+  @Test
+  void logsServiceIsCreatedOnce() {
+
+    Assertions.assertNotNull(service.logs());
+    Assertions.assertSame(service.logs(), service.logs());
+  }
 }

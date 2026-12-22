@@ -8,14 +8,14 @@ import java.util.Arrays;
 import java.util.stream.Stream;
 
 /**
- * Request payload for validating a SVAML document before using it in a call.
+ * Request payload for validating a SVAML document before using it to place a call.
  *
- * <p>Use <code>validationType</code> to control how strictly the payload is checked.
+ * <p><code>validationType</code> controls how strictly the payload is checked.
  */
 @JsonDeserialize(builder = ValidateSvamlRequestImpl.Builder.class)
 public interface ValidateSvamlRequest {
 
-  /** Controls how strictly the SVAML payload is validated. */
+  /** Controls how strictly the payload is validated. */
   public class ValidationTypeEnum extends EnumDynamic<String, ValidationTypeEnum> {
     public static final ValidationTypeEnum NORMAL = new ValidationTypeEnum("NORMAL");
 
@@ -43,7 +43,8 @@ public interface ValidateSvamlRequest {
   }
 
   /**
-   * The SVAML payload to validate.
+   * The SVAML payload to validate. A payload with an empty <code>commands</code> array is rejected
+   * with <code>400</code>.
    *
    * <p>Field is required
    *
@@ -52,7 +53,7 @@ public interface ValidateSvamlRequest {
   SvamlInput getSvaml();
 
   /**
-   * Controls how strictly the SVAML payload is validated.
+   * Controls how strictly the payload is validated.
    *
    * <p><code>NORMAL</code>: applies the same validation rules used when initiating a call. Unknown
    * or extra properties are ignored.

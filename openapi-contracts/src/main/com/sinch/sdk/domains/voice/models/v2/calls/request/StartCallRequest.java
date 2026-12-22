@@ -17,8 +17,8 @@ public interface StartCallRequest {
    * </code>, <code>webhook</code>, <code>menu</code>, <code>gotoMenu</code>), while others return
    * immediately and run in parallel (<code>dial</code>, <code>messages</code>, <code>amd</code>,
    * <code>answer</code>, <code>hangup</code>, <code>startRecording</code>, <code>stopRecording
-   * </code>, <code>bridgeCall</code>, <code>stopMessages</code>). Each command's description
-   * specifies its behavior.
+   * </code>, <code>bridgeCall</code>, <code>stopMessages</code>, <code>sendDtmf</code>). Each
+   * command's description specifies its behavior.
    *
    * <p>Nesting scope: Commands that appear inside event handlers (e.g., <code>dial.events.onAnswer
    * </code>, <code>messages.events.onFinish</code>) form independent sequences and execute in their
@@ -37,6 +37,11 @@ public interface StartCallRequest {
    * recognize retries of the same request. If a request with the same key is received within 10
    * minutes, the server returns the cached response from the original request. Using a random UUID
    * (v4) is strongly recommended.
+   *
+   * <p>If the original request is still being processed, the retry returns <code>409</code> with
+   * the <code>idempotency-conflict</code> error; retry it again later. Keys are kept in the region
+   * that handled the request, so a retry is recognized when it reaches the same region. During a
+   * regional failover, keys are copied to the region that takes over.
    *
    * <p>Sent as the <code>Idempotency-Key</code> header. If not set, the SDK generates one for the
    * call and sends it again on the retries of that call. Set your own key if you need to retry the

@@ -36,6 +36,22 @@ All notable changes to the **Sinch Java SDK** are documented in this file.
 - **[fix]** Identities of type `email` are no longer read as an empty `NumberIdentity`
 
 ### Voice
+- **[feature]** V2 `SendDtmfCommand`: new SVAML command, sends DTMF tones on a call leg
+- **[feature]** V2 `BridgeCallCommand`: new `callName` field, to add another call leg to the bridge
+- **[feature]** V2 `AmdEvents`: new `onFailure` field, run when answering machine detection fails
+- **[feature]** V2 `SinchEventType`: new `CALL_AMD_FAILED` value
+- **[fix]** V2 `RecordingOptions`: `destination`, `destinationUrl` and `credentials` are no longer required
+- **[feature]** V2 `calls().logs().list(callId)`: new endpoint, returns the log entries of a call
+- **[feature]** V2 `svaml().validateCall()` and `validateBatch()`: new endpoints, validate SVAML of a call or a batch
+- **[deprecation notice]** V2 `svaml().validate()`: deprecated by the API, now calls `validateCall()`
+- **[feature]** V2 `RecordingDestination`: AWS, GCP, Azure or HTTPS destination with structured credentials
+- **[design]** V2 `RecordingOptions.getDestination()`: returns a `RecordingDestination` instead of a `RecordingDestinationType`
+- **[deprecation notice]** V2 `RecordingDestinationType`, `destinationUrl` and `credentials`: use `RecordingDestination`
+- **[feature]** V2 `TranscriptionOptions`: new `destination` field
+- **[feature]** V2 `AmdEvents`: new `onNoBeep` field and `SinchEventType.CALL_AMD_NO_BEEP` value
+- **[feature]** V2 helpers: `sendDtmf`, `bridgeCall(name, callName)`, AMD `onNoBeep`/`onFailure`, recording `RecordingDestination` overloads
+- **[doc]** New `voice/v2/calls/logs/List`, `voice/v2/svaml/ValidateCall` and `voice/v2/svaml/ValidateBatch` snippets
+- **[doc]** Getting-started: `validateCall` in place of `validate`; recording tutorial uses `RecordingDestination`
 - **[feature]** V2 `CallResult`: new `NOT_ANSWERED` and `CANCELLED` values, now returned by the API
 - **[deprecation notice]** V2 `CallResult`: `NO_ANSWER` and `CANCEL` are deprecated, no longer returned
 

@@ -1,0 +1,25 @@
+{
+  "svaml": {
+    "commands": [
+      {
+        "command": "hangup",
+        "callName": "origin"
+      }
+    ],
+    "parameters": [
+      {
+        "numberB": "+15559876543",
+        "name": "Alice"
+      },
+      {
+        "numberB": "+15559876544",
+        "name": "Bob"
+      }
+    ],
+    "batchOptions": {
+      "maxCps": 10,
+      "ttlSeconds": 3600
+    }
+  },
+  "validationType": "STRICT"
+}

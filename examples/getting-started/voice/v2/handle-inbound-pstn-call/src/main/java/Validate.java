@@ -26,7 +26,7 @@ public class Validate {
                     .build())
             .build();
 
-    ValidateSvamlResponse response = sinchClient.voice().v2().svaml().validate(request);
+    ValidateSvamlResponse response = sinchClient.voice().v2().svaml().validateCall(request);
 
     LOGGER.info("isValid=" + response.getIsValid() + " errors=" + response.getErrors());
   }

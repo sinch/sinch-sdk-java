@@ -15,7 +15,8 @@ import java.util.Objects;
 
 @JsonPropertyOrder({
   BridgeCallCommandImpl.JSON_PROPERTY_COMMAND,
-  BridgeCallCommandImpl.JSON_PROPERTY_BRIDGE_NAME
+  BridgeCallCommandImpl.JSON_PROPERTY_BRIDGE_NAME,
+  BridgeCallCommandImpl.JSON_PROPERTY_CALL_NAME
 })
 @JsonFilter("uninitializedFilter")
 @JsonInclude(value = JsonInclude.Include.CUSTOM)
@@ -55,12 +56,19 @@ public class BridgeCallCommandImpl implements BridgeCallCommand, SvamlCommand {
 
   private OptionalValue<String> bridgeName;
 
+  public static final String JSON_PROPERTY_CALL_NAME = "callName";
+
+  private OptionalValue<String> callName;
+
   public BridgeCallCommandImpl() {}
 
   protected BridgeCallCommandImpl(
-      OptionalValue<CommandEnum> command, OptionalValue<String> bridgeName) {
+      OptionalValue<CommandEnum> command,
+      OptionalValue<String> bridgeName,
+      OptionalValue<String> callName) {
     this.command = command;
     this.bridgeName = bridgeName;
+    this.callName = callName;
   }
 
   @JsonIgnore
@@ -85,6 +93,17 @@ public class BridgeCallCommandImpl implements BridgeCallCommand, SvamlCommand {
     return bridgeName;
   }
 
+  @JsonIgnore
+  public String getCallName() {
+    return callName.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_CALL_NAME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OptionalValue<String> callName() {
+    return callName;
+  }
+
   /** Return true if this BridgeCallCommand object is equal to o. */
   @Override
   public boolean equals(Object o) {
@@ -96,12 +115,13 @@ public class BridgeCallCommandImpl implements BridgeCallCommand, SvamlCommand {
     }
     BridgeCallCommandImpl bridgeCallCommand = (BridgeCallCommandImpl) o;
     return Objects.equals(this.command, bridgeCallCommand.command)
-        && Objects.equals(this.bridgeName, bridgeCallCommand.bridgeName);
+        && Objects.equals(this.bridgeName, bridgeCallCommand.bridgeName)
+        && Objects.equals(this.callName, bridgeCallCommand.callName);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(command, bridgeName);
+    return Objects.hash(command, bridgeName, callName);
   }
 
   @Override
@@ -110,6 +130,7 @@ public class BridgeCallCommandImpl implements BridgeCallCommand, SvamlCommand {
     sb.append("class BridgeCallCommandImpl {\n");
     sb.append("    command: ").append(toIndentedString(command)).append("\n");
     sb.append("    bridgeName: ").append(toIndentedString(bridgeName)).append("\n");
+    sb.append("    callName: ").append(toIndentedString(callName)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -128,6 +149,7 @@ public class BridgeCallCommandImpl implements BridgeCallCommand, SvamlCommand {
   static class Builder implements BridgeCallCommand.Builder {
     OptionalValue<CommandEnum> command = OptionalValue.of(CommandEnum.BRIDGE_CALL);
     OptionalValue<String> bridgeName = OptionalValue.empty();
+    OptionalValue<String> callName = OptionalValue.empty();
 
     @JsonProperty(value = JSON_PROPERTY_COMMAND, required = true)
     Builder setCommand(CommandEnum command) {
@@ -144,8 +166,14 @@ public class BridgeCallCommandImpl implements BridgeCallCommand, SvamlCommand {
       return this;
     }
 
+    @JsonProperty(JSON_PROPERTY_CALL_NAME)
+    public Builder setCallName(String callName) {
+      this.callName = OptionalValue.of(callName);
+      return this;
+    }
+
     public BridgeCallCommand build() {
-      return new BridgeCallCommandImpl(command, bridgeName);
+      return new BridgeCallCommandImpl(command, bridgeName, callName);
     }
   }
 }

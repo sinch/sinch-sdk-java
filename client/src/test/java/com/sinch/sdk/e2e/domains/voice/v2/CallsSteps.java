@@ -9,6 +9,17 @@ import com.sinch.sdk.domains.voice.models.v2.CallResult;
 import com.sinch.sdk.domains.voice.models.v2.CallType;
 import com.sinch.sdk.domains.voice.models.v2.Money;
 import com.sinch.sdk.domains.voice.models.v2.OriginationType;
+import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogCallEndResult;
+import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogCallEndedPayload;
+import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogCallInitiatedPayload;
+import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogCallType;
+import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogCalloutApiResponsePayload;
+import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryCallAnswered;
+import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryCallEnded;
+import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryCallInitiated;
+import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryCalloutApiResponse;
+import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogLevel;
+import com.sinch.sdk.domains.voice.models.v2.calls.logs.response.ListCallLogsResponse;
 import com.sinch.sdk.domains.voice.models.v2.calls.request.CallPatchRequest;
 import com.sinch.sdk.domains.voice.models.v2.calls.request.ListCallsQueryParameters;
 import com.sinch.sdk.domains.voice.models.v2.calls.request.StartCallRequest;
@@ -39,6 +50,7 @@ public class CallsSteps {
   Call getResponse;
   CallsListResponse listOnePageResponse;
   boolean interactionAccepted;
+  ListCallLogsResponse listLogsResponse;
 
   @Given("^the Voice-V2 service \"Calls\" is available$")
   public void serviceAvailable() {
@@ -130,6 +142,77 @@ public class CallsSteps {
             .build();
 
     TestHelpers.recursiveEquals(getResponse, expected);
+  }
+
+  @When("^I send a request to list the logs of a call$")
+  public void listLogs() {
+    listLogsResponse = service.logs().list("01HZXK8FQNPMR8VD3JW9YF2C5A");
+  }
+
+  @Then("^the response contains the call log entries$")
+  public void listLogsResult() {
+    String callId = "01HZXK8FQNPMR8VD3JW9YF2C5A";
+    String serviceId = "f9e8d7c6-b5a4-4321-9876-c5d4e3f2a1b0";
+    String sessionId = "01HZXK7QNPMR8VD3JW9YF2C4TB";
+
+    ListCallLogsResponse expected =
+        ListCallLogsResponse.builder()
+            .setLogs(
+                Arrays.asList(
+                    CallLogEntryCalloutApiResponse.builder()
+                        .setCallId(callId)
+                        .setServiceId(serviceId)
+                        .setSessionId(sessionId)
+                        .setEventTime(Instant.parse("2026-09-14T10:24:34.012Z"))
+                        .setLogLevel(CallLogLevel.INFO)
+                        .setMessage("Callout API response")
+                        .setPayload(
+                            CallLogCalloutApiResponsePayload.builder()
+                                .setBody("{\"callId\":\"01HZXK8FQNPMR8VD3JW9YF2C5A\"}")
+                                .setResponseCode(200)
+                                .setResponseTimeMs(42)
+                                .build())
+                        .build(),
+                    CallLogEntryCallInitiated.builder()
+                        .setCallId(callId)
+                        .setServiceId(serviceId)
+                        .setSessionId(sessionId)
+                        .setEventTime(Instant.parse("2026-09-14T10:24:34.110Z"))
+                        .setLogLevel(CallLogLevel.INFO)
+                        .setMessage("Call initiated")
+                        .setPayload(
+                            CallLogCallInitiatedPayload.builder()
+                                .setCallType(CallLogCallType.PHONE)
+                                .setFrom("+12015555555")
+                                .setTo("+12017777777")
+                                .setCallName("audio-notification")
+                                .build())
+                        .build(),
+                    CallLogEntryCallAnswered.builder()
+                        .setCallId(callId)
+                        .setServiceId(serviceId)
+                        .setSessionId(sessionId)
+                        .setEventTime(Instant.parse("2026-09-14T10:24:39Z"))
+                        .setLogLevel(CallLogLevel.INFO)
+                        .setMessage("Call answered")
+                        .setPayload(Collections.emptyMap())
+                        .build(),
+                    CallLogEntryCallEnded.builder()
+                        .setCallId(callId)
+                        .setServiceId(serviceId)
+                        .setSessionId(sessionId)
+                        .setEventTime(Instant.parse("2026-09-14T10:24:49Z"))
+                        .setLogLevel(CallLogLevel.INFO)
+                        .setMessage("Call ended")
+                        .setPayload(
+                            CallLogCallEndedPayload.builder()
+                                .setResult(CallLogCallEndResult.COMPLETED)
+                                .setReason(CallReason.CALLEE_HANGUP)
+                                .build())
+                        .build()))
+            .build();
+
+    TestHelpers.recursiveEquals(listLogsResponse, expected);
   }
 
   @When("^I send a request to list calls$")

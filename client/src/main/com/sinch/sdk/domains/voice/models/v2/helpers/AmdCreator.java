@@ -19,7 +19,9 @@ public final class AmdCreator {
   private List<SvamlCommand> onHuman;
   private List<SvamlCommand> onMachine;
   private List<SvamlCommand> onBeep;
+  private List<SvamlCommand> onNoBeep;
   private List<SvamlCommand> onUnknown;
+  private List<SvamlCommand> onFailure;
 
   AmdCreator() {}
 
@@ -132,6 +134,45 @@ public final class AmdCreator {
   }
 
   /**
+   * Add commands to run when a machine is detected but no beep is detected. It follows <code>
+   * onMachine</code> and is mutually exclusive with <code>onBeep</code>
+   *
+   * @param commands Commands to append
+   * @return This creator
+   * @since 2.6
+   */
+  public AmdCreator onNoBeep(SvamlCommand... commands) {
+    onNoBeep = Commands.append(onNoBeep, commands);
+    return this;
+  }
+
+  /**
+   * Add commands to run when a machine is detected but no beep is detected. It follows <code>
+   * onMachine</code> and is mutually exclusive with <code>onBeep</code>
+   *
+   * @param commands Commands to append
+   * @return This creator
+   * @since 2.6
+   */
+  public AmdCreator onNoBeep(Collection<? extends SvamlCommand> commands) {
+    onNoBeep = Commands.append(onNoBeep, commands);
+    return this;
+  }
+
+  /**
+   * Add commands to run when a machine is detected but no beep is detected. It follows <code>
+   * onMachine</code> and is mutually exclusive with <code>onBeep</code>
+   *
+   * @param sequence Lambda adding the commands to append
+   * @return This creator
+   * @since 2.6
+   */
+  public AmdCreator onNoBeep(Consumer<CommandsSequenceCreator> sequence) {
+    onNoBeep = Commands.append(onNoBeep, sequence);
+    return this;
+  }
+
+  /**
    * Add commands to run when the result is unknown
    *
    * @param commands Commands to append
@@ -168,6 +209,42 @@ public final class AmdCreator {
   }
 
   /**
+   * Add commands to run when answering machine detection fails
+   *
+   * @param commands Commands to append
+   * @return This creator
+   * @since 2.6
+   */
+  public AmdCreator onFailure(SvamlCommand... commands) {
+    onFailure = Commands.append(onFailure, commands);
+    return this;
+  }
+
+  /**
+   * Add commands to run when answering machine detection fails
+   *
+   * @param commands Commands to append
+   * @return This creator
+   * @since 2.6
+   */
+  public AmdCreator onFailure(Collection<? extends SvamlCommand> commands) {
+    onFailure = Commands.append(onFailure, commands);
+    return this;
+  }
+
+  /**
+   * Add commands to run when answering machine detection fails
+   *
+   * @param sequence Lambda adding the commands to append
+   * @return This creator
+   * @since 2.6
+   */
+  public AmdCreator onFailure(Consumer<CommandsSequenceCreator> sequence) {
+    onFailure = Commands.append(onFailure, sequence);
+    return this;
+  }
+
+  /**
    * Build the <code>amd</code> command
    *
    * @return The command. Its <code>events</code> are only set when a handler was given
@@ -175,7 +252,12 @@ public final class AmdCreator {
    */
   public AmdCommand build() {
     AmdCommand.Builder builder = AmdCommand.builder();
-    if (null != onHuman || null != onMachine || null != onBeep || null != onUnknown) {
+    if (null != onHuman
+        || null != onMachine
+        || null != onBeep
+        || null != onNoBeep
+        || null != onUnknown
+        || null != onFailure) {
       builder.setEvents(buildEvents());
     }
     return builder.build();
@@ -192,8 +274,14 @@ public final class AmdCreator {
     if (null != onBeep) {
       builder.setOnBeep(Commands.copy(onBeep));
     }
+    if (null != onNoBeep) {
+      builder.setOnNoBeep(Commands.copy(onNoBeep));
+    }
     if (null != onUnknown) {
       builder.setOnUnknown(Commands.copy(onUnknown));
+    }
+    if (null != onFailure) {
+      builder.setOnFailure(Commands.copy(onFailure));
     }
     return builder.build();
   }

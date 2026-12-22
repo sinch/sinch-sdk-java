@@ -2,8 +2,16 @@ import com.sinch.sdk.SinchClient;
 import com.sinch.sdk.domains.voice.models.v2.calls.request.StartCallRequest;
 import com.sinch.sdk.domains.voice.models.v2.calls.response.StartCallResponse;
 import com.sinch.sdk.domains.voice.models.v2.helpers.CommandsSequenceCreator;
-import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingDestinationType;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingAccessKeyPair;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingAccountKey;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingAwsCredentials;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingAwsDestination;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingAzureCredentials;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingAzureDestination;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingDestination;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingFormatType;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingGcpCredentials;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingGcpDestination;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingType;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.TranscriptionOptions;
 import java.util.logging.Logger;
@@ -20,15 +28,8 @@ public class TriggerCall {
         Settings.get("STORAGE_DESTINATION_URL", "MY_STORAGE_DESTINATION_URL");
     String storageCredentials = Settings.get("STORAGE_CREDENTIALS", "MY_STORAGE_CREDENTIALS");
 
-    // Infer the storage provider from the destination URL scheme
-    RecordingDestinationType storageDestination;
-    if (storageDestinationUrl.startsWith("s3://")) {
-      storageDestination = RecordingDestinationType.AWS;
-    } else if (storageDestinationUrl.startsWith("gs://")) {
-      storageDestination = RecordingDestinationType.GCP;
-    } else {
-      storageDestination = RecordingDestinationType.AZURE;
-    }
+    RecordingDestination storageDestination =
+        storageDestination(storageDestinationUrl, storageCredentials);
 
     SinchClient sinchClient = Settings.sinchClient();
 
@@ -50,8 +51,6 @@ public class TriggerCall {
                                         answered
                                             .recording(
                                                 storageDestination,
-                                                storageDestinationUrl,
-                                                storageCredentials,
                                                 recording ->
                                                     recording
                                                         .name("main-recording")
@@ -70,13 +69,56 @@ public class TriggerCall {
                     .build())
             .build();
 
-    LOGGER.info(
-        String.format(
-            "Calling %s with recording enabled (%s) ...", destinationNumber, storageDestination));
+    LOGGER.info(String.format("Calling %s with recording enabled ...", destinationNumber));
 
     StartCallResponse response = sinchClient.voice().v2().calls().start(request);
 
     LOGGER.info("Call created with recording: " + response);
     LOGGER.info("Recording will be uploaded to: " + storageDestinationUrl);
+  }
+
+  // Build the recording destination, inferring the storage from the URL scheme
+  private static RecordingDestination storageDestination(String url, String credentials) {
+    String[] parts = credentials.split(":");
+    if (url.startsWith("s3://")) {
+      return RecordingDestination.builder()
+          .setAws(
+              RecordingAwsDestination.builder()
+                  .setUrl(url)
+                  .setCredentials(
+                      RecordingAwsCredentials.builder()
+                          .setAccessKeyPair(accessKeyPair(parts[0], parts[1]))
+                          .build())
+                  .setRegion(parts[2])
+                  .build())
+          .build();
+    }
+    if (url.startsWith("gs://")) {
+      return RecordingDestination.builder()
+          .setGcp(
+              RecordingGcpDestination.builder()
+                  .setUrl(url)
+                  .setCredentials(
+                      RecordingGcpCredentials.builder()
+                          .setAccessKeyPair(accessKeyPair(parts[0], parts[1]))
+                          .build())
+                  .build())
+          .build();
+    }
+    return RecordingDestination.builder()
+        .setAzure(
+            RecordingAzureDestination.builder()
+                .setUrl(url)
+                .setCredentials(
+                    RecordingAzureCredentials.builder()
+                        .setAccountKey(
+                            RecordingAccountKey.builder().setSecretKey(credentials).build())
+                        .build())
+                .build())
+        .build();
+  }
+
+  private static RecordingAccessKeyPair accessKeyPair(String accessKey, String secretKey) {
+    return RecordingAccessKeyPair.builder().setAccessKey(accessKey).setSecretKey(secretKey).build();
   }
 }

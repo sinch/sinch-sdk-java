@@ -15,6 +15,9 @@ public interface ServicesService {
    *
    * <p>Creates a new voice service in the specified project.
    *
+   * <p>Service names are unique within a project. Creating a service with a name that's already
+   * used fails with a <code>409</code> Already Exists error.
+   *
    * @param createServiceRequest The service to create (required)
    * @return ServiceResponse
    * @throws ApiException if fails to make API call
@@ -29,7 +32,8 @@ public interface ServicesService {
    *
    * <p><strong>Important:</strong> The default service cannot be deleted. To delete the current
    * default service, a different service must first be designated as the default using the PATCH
-   * endpoint.
+   * endpoint. Deleting the default service fails with a <code>409</code> Default Resource Not
+   * Deletable error.
    *
    * @param serviceId The ID of the service. (required)
    * @throws ApiException if fails to make API call
@@ -89,13 +93,21 @@ public interface ServicesService {
   /**
    * Update a voice service
    *
-   * <p>Updates an existing service resource with the provided properties. Only the fields included
-   * in the request body will be modified; omitted fields remain unchanged.
+   * <p>Updates an existing service resource with the provided properties. Only properties that are
+   * set in the request are updated. Properties that are omitted or set to <code>null</code> are not
+   * modified and keep their current values.
+   *
+   * <p>When <code>callBehavior</code> is set, it replaces the current call behavior as a whole.
+   * Nested properties that are omitted or set to <code>null</code>, such as <code>
+   * webhook.fallbackUrl</code>, are not present in the updated call behavior.
    *
    * <p>To set a service as the default for the project, set <code>isDefault</code> to <code>true
    * </code>. Each project can have only one default service: setting a new default automatically
    * removes the default status from the previously designated service. <code>isDefault</code> set
    * to <code>false</code> is invalid and will not be accepted by the API.
+   *
+   * <p>Service names are unique within a project. Renaming a service to a name that's already used
+   * fails with a <code>409</code> Already Exists error.
    *
    * @param serviceId The ID of the service. (required)
    * @param updateServiceRequest The properties to update (required)
