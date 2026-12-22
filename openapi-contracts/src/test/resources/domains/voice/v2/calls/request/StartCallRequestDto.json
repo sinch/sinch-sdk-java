@@ -67,6 +67,12 @@
                   "durationMilliseconds": 1500
                 }
               ],
+              "onNoBeep": [
+                {
+                  "command": "hangup",
+                  "callName": "origin"
+                }
+              ],
               "onUnknown": [
                 {
                   "command": "hangup",

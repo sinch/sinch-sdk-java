@@ -17,6 +17,7 @@ import com.sinch.sdk.core.http.URLPathUtils;
 import com.sinch.sdk.core.models.ServerConfiguration;
 import com.sinch.sdk.core.models.pagination.Page;
 import com.sinch.sdk.core.models.pagination.PageNavigator;
+import com.sinch.sdk.domains.voice.api.v2.CallLogsService;
 import com.sinch.sdk.domains.voice.models.v2.Call;
 import com.sinch.sdk.domains.voice.models.v2.calls.request.CallPatchRequest;
 import com.sinch.sdk.domains.voice.models.v2.calls.request.ListCallsQueryParameters;
@@ -43,6 +44,8 @@ public class CallsServiceImpl implements com.sinch.sdk.domains.voice.api.v2.Call
 
   private final String projectId;
 
+  private volatile CallLogsService logs;
+
   public CallsServiceImpl(
       HttpClient httpClient,
       ServerConfiguration serverConfiguration,
@@ -54,6 +57,24 @@ public class CallsServiceImpl implements com.sinch.sdk.domains.voice.api.v2.Call
     this.authManagersByOasSecuritySchemes = authManagersByOasSecuritySchemes;
     this.mapper = mapper;
     this.projectId = projectId;
+  }
+
+  @Override
+  public CallLogsService logs() {
+    if (null == this.logs) {
+      synchronized (this) {
+        if (null == this.logs) {
+          this.logs =
+              new CallLogsServiceImpl(
+                  httpClient,
+                  serverConfiguration,
+                  authManagersByOasSecuritySchemes,
+                  mapper,
+                  projectId);
+        }
+      }
+    }
+    return this.logs;
   }
 
   @Override

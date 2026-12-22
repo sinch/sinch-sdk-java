@@ -21,6 +21,7 @@ public class AmdEventsDtoTest extends BaseTest {
           .setOnHuman(Arrays.asList(MessagesCommandDtoTest.expectedMessagesCommand))
           .setOnMachine(Arrays.asList(HangupCommandDtoTest.expectedHangupCommand))
           .setOnBeep(Arrays.asList(PauseCommandDtoTest.expectedPauseCommand))
+          .setOnNoBeep(Arrays.asList(HangupCommandDtoTest.expectedHangupCommand))
           .setOnUnknown(Arrays.asList(HangupCommandDtoTest.expectedHangupCommand))
           .build();
 

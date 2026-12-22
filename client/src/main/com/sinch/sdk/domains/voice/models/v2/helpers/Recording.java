@@ -1,5 +1,6 @@
 package com.sinch.sdk.domains.voice.models.v2.helpers;
 
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingDestination;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingDestinationType;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingOptions;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.StopRecordingCommand;
@@ -16,11 +17,45 @@ public final class Recording {
   private Recording() {}
 
   /**
+   * Create the options to store a recording in a storage
+   *
+   * <p>Only the destination is set. To set the format, the recording type or the transcription, use
+   * {@link #options(RecordingDestination, Consumer)}, or the creator returned by {@link
+   * #start(RecordingDestination)}.
+   *
+   * @param destination The storage the recording is delivered to. The credentials are set inside
+   *     the selected storage
+   * @return The recording options
+   * @since 2.6
+   */
+  public static RecordingOptions options(RecordingDestination destination) {
+    return options(destination, options -> {});
+  }
+
+  /**
+   * Create the options to store a recording in a storage, with optional fields, e.g. to share them
+   * between several recordings
+   *
+   * @param destination The storage the recording is delivered to. The credentials are set inside
+   *     the selected storage
+   * @param options Lambda setting the optional fields (format, recording type, transcription) on
+   *     the model builder, which already holds the destination
+   * @return The recording options
+   * @since 2.6
+   */
+  public static RecordingOptions options(
+      RecordingDestination destination, Consumer<RecordingOptions.Builder> options) {
+    Objects.requireNonNull(destination, "destination must not be null");
+    RecordingOptions.Builder builder = RecordingOptions.builder().setDestination(destination);
+    Objects.requireNonNull(options, "options must not be null").accept(builder);
+    return builder.build();
+  }
+
+  /**
    * Create the options to store a recording in a third party storage
    *
    * <p>Only the required fields are set. To set the format, the recording type or the
-   * transcription, use {@link #options(RecordingDestinationType, String, String, Consumer)}, or the
-   * creator returned by {@link #start(RecordingDestinationType, String, String)}.
+   * transcription, use {@link #options(RecordingDestinationType, String, String, Consumer)}.
    *
    * @param destination Third party storage the recording is delivered to
    * @param url Destination URL, sent as <code>destinationUrl</code>. Its scheme depends on the
@@ -28,7 +63,10 @@ public final class Recording {
    * @param credentials Credentials to the third party storage
    * @return The recording options
    * @since 2.4
+   * @deprecated The API no longer accepts a string <code>destination</code>: use {@link
+   *     #options(RecordingDestination)} instead.
    */
+  @Deprecated
   public static RecordingOptions options(
       RecordingDestinationType destination, String url, String credentials) {
     return options(destination, url, credentials, options -> {});
@@ -46,7 +84,10 @@ public final class Recording {
    *     the model builder, which already holds the required ones
    * @return The recording options
    * @since 2.4
+   * @deprecated The API no longer accepts a string <code>destination</code>: use {@link
+   *     #options(RecordingDestination)} instead.
    */
+  @Deprecated
   public static RecordingOptions options(
       RecordingDestinationType destination,
       String url,
@@ -76,17 +117,34 @@ public final class Recording {
    * @param credentials Credentials to the third party storage
    * @return The creator of the <code>startRecording</code> command
    * @since 2.4
+   * @deprecated The API no longer accepts a string <code>destination</code>: use {@link
+   *     #start(RecordingDestination)} instead.
    */
+  @Deprecated
   public static RecordingCreator start(
       RecordingDestinationType destination, String url, String credentials) {
     return new RecordingCreator(destination, url, credentials);
   }
 
   /**
+   * Start recording the call, stored in a storage
+   *
+   * <p>Set the optional recording options (format, recording type, transcription) on the returned
+   * creator.
+   *
+   * @param destination The storage the recording is delivered to. The credentials are set inside
+   *     the selected storage
+   * @return The creator of the <code>startRecording</code> command
+   * @since 2.6
+   */
+  public static RecordingCreator start(RecordingDestination destination) {
+    return new RecordingCreator(destination);
+  }
+
+  /**
    * Start recording the call with existing recording options, e.g. shared by several recordings
    *
-   * @param options Recording options, see {@link #options(RecordingDestinationType, String,
-   *     String)}
+   * @param options Recording options, see {@link #options(RecordingDestination)}
    * @return The creator of the <code>startRecording</code> command
    * @since 2.4
    */

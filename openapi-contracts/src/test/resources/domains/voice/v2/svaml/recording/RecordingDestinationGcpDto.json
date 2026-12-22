@@ -1,0 +1,12 @@
+{
+  "gcp": {
+    "url": "gs://voice-recordings-prod/calls",
+    "credentials": {
+      "type": "ACCESS_KEY_PAIR",
+      "accessKeyPair": {
+        "accessKey": "GOOG1EXAMPLEACCESSID",
+        "secretKey": "bGoa+V7g/yqDXvKRqq+JTFn4uQZbPiQJo4pf9RzJ"
+      }
+    }
+  }
+}

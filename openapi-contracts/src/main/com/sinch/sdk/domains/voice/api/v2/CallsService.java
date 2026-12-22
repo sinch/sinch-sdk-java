@@ -114,4 +114,12 @@ public interface CallsService {
    */
   void interactByCallName(String sessionId, String callName, CallPatchRequest callPatchRequest)
       throws ApiException;
+
+  /**
+   * Call Logs Service instance
+   *
+   * @return service instance for the call logs
+   * @since 2.6
+   */
+  CallLogsService logs();
 }

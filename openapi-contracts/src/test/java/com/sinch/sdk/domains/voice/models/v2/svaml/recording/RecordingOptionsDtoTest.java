@@ -29,6 +29,18 @@ public class RecordingOptionsDtoTest extends BaseTest {
           .setCredentials("access-key:secret-key:eu-central-1")
           .build();
 
+  public static final RecordingOptions expectedRecordingOptionsDestination =
+      RecordingOptions.builder()
+          .setFormat(RecordingFormatType.WAV)
+          .setRecordingType(RecordingType.INBOUND)
+          .setDestination(RecordingDestinationDtoTest.expectedAws)
+          .setTranscriptionOptions(
+              TranscriptionOptionsDtoTest.expectedTranscriptionOptionsWithDestination)
+          .build();
+
+  @GivenTextResource("/domains/voice/v2/svaml/recording/RecordingOptionsDestinationDto.json")
+  String jsonRecordingOptionsDestination;
+
   @GivenTextResource("/domains/voice/v2/svaml/recording/RecordingOptionsDto.json")
   String jsonRecordingOptions;
 
@@ -72,5 +84,30 @@ public class RecordingOptionsDtoTest extends BaseTest {
         objectMapper.readValue(jsonRecordingOptionsDestinationUrlOnly, RecordingOptions.class);
 
     TestHelpers.recursiveEquals(deserialized, expectedRecordingOptionsDestinationUrlOnly);
+  }
+
+  @Test
+  void serializeDestination() throws JsonProcessingException, JSONException {
+    String serializedString = objectMapper.writeValueAsString(expectedRecordingOptionsDestination);
+
+    JSONAssert.assertEquals(jsonRecordingOptionsDestination, serializedString, true);
+  }
+
+  @Test
+  void deserializeDestination() throws JsonProcessingException {
+    RecordingOptions deserialized =
+        objectMapper.readValue(jsonRecordingOptionsDestination, RecordingOptions.class);
+
+    TestHelpers.recursiveEquals(deserialized, expectedRecordingOptionsDestination);
+    TestHelpers.recursiveEquals(
+        deserialized.getDestination(), RecordingDestinationDtoTest.expectedAws);
+  }
+
+  @Test
+  void deprecatedStringDestinationIsNotReturnedByGetter() throws JsonProcessingException {
+    RecordingOptions deserialized =
+        objectMapper.readValue(jsonRecordingOptions, RecordingOptions.class);
+
+    Assertions.assertNull(deserialized.getDestination());
   }
 }

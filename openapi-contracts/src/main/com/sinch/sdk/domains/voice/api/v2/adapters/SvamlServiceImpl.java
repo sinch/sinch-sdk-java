@@ -14,6 +14,7 @@ import com.sinch.sdk.core.http.URLParameter;
 import com.sinch.sdk.core.http.URLPathUtils;
 import com.sinch.sdk.core.models.ServerConfiguration;
 import com.sinch.sdk.domains.voice.models.v2.svaml.request.DescribeSvamlRequest;
+import com.sinch.sdk.domains.voice.models.v2.svaml.request.ValidateSvamlBatchRequest;
 import com.sinch.sdk.domains.voice.models.v2.svaml.request.ValidateSvamlRequest;
 import com.sinch.sdk.domains.voice.models.v2.svaml.response.SvamlDescriptionResponse;
 import com.sinch.sdk.domains.voice.models.v2.svaml.response.ValidateSvamlResponse;
@@ -114,12 +115,19 @@ public class SvamlServiceImpl implements com.sinch.sdk.domains.voice.api.v2.Svam
   }
 
   @Override
+  @Deprecated
   public ValidateSvamlResponse validate(ValidateSvamlRequest validateSvamlRequest)
       throws ApiException {
+    return validateCall(validateSvamlRequest);
+  }
 
-    LOGGER.finest("[validate]" + " " + "validateSvamlRequest: " + validateSvamlRequest);
+  @Override
+  public ValidateSvamlResponse validateCall(ValidateSvamlRequest validateSvamlRequest)
+      throws ApiException {
 
-    HttpRequest httpRequest = validateRequestBuilder(validateSvamlRequest);
+    LOGGER.finest("[validateCall]" + " " + "validateSvamlRequest: " + validateSvamlRequest);
+
+    HttpRequest httpRequest = validateCallRequestBuilder(validateSvamlRequest);
     HttpResponse response =
         httpClient.invokeAPI(
             this.serverConfiguration, this.authManagersByOasSecuritySchemes, httpRequest);
@@ -136,21 +144,21 @@ public class SvamlServiceImpl implements com.sinch.sdk.domains.voice.api.v2.Svam
         mapper.deserialize(response, new TypeReference<HashMap<String, ?>>() {}));
   }
 
-  private HttpRequest validateRequestBuilder(ValidateSvamlRequest validateSvamlRequest)
+  private HttpRequest validateCallRequestBuilder(ValidateSvamlRequest validateSvamlRequest)
       throws ApiException {
     // verify the required parameter 'this.projectId' is set
     if (this.projectId == null) {
       throw new ApiException(
-          400, "Missing the required parameter 'this.projectId' when calling validate");
+          400, "Missing the required parameter 'this.projectId' when calling validateCall");
     }
     // verify the required parameter 'validateSvamlRequest' is set
     if (validateSvamlRequest == null) {
       throw new ApiException(
-          400, "Missing the required parameter 'validateSvamlRequest' when calling validate");
+          400, "Missing the required parameter 'validateSvamlRequest' when calling validateCall");
     }
 
     String localVarPath =
-        "/v2/projects/{projectId}/svaml/validate"
+        "/v2/projects/{projectId}/svaml/validate/calls"
             .replaceAll(
                 "\\{" + "projectId" + "\\}",
                 URLPathUtils.encodePathSegment(this.projectId.toString()));
@@ -166,6 +174,73 @@ public class SvamlServiceImpl implements com.sinch.sdk.domains.voice.api.v2.Svam
 
     final Collection<String> localVarAuthNames = Arrays.asList("BasicAuth", "SinchOAuth2");
     final String serializedBody = mapper.serialize(localVarContentTypes, validateSvamlRequest);
+
+    return new HttpRequest(
+        localVarPath,
+        HttpMethod.POST,
+        localVarQueryParams,
+        serializedBody,
+        localVarHeaderParams,
+        localVarAccepts,
+        localVarContentTypes,
+        localVarAuthNames);
+  }
+
+  @Override
+  public ValidateSvamlResponse validateBatch(ValidateSvamlBatchRequest validateSvamlBatchRequest)
+      throws ApiException {
+
+    LOGGER.finest(
+        "[validateBatch]" + " " + "validateSvamlBatchRequest: " + validateSvamlBatchRequest);
+
+    HttpRequest httpRequest = validateBatchRequestBuilder(validateSvamlBatchRequest);
+    HttpResponse response =
+        httpClient.invokeAPI(
+            this.serverConfiguration, this.authManagersByOasSecuritySchemes, httpRequest);
+
+    if (HttpStatus.isSuccessfulStatus(response.getCode())) {
+      return mapper.deserialize(response, new TypeReference<ValidateSvamlResponse>() {});
+    }
+    // fallback to default errors handling:
+    // all error cases definition are not required from specs: will try some "hardcoded" content
+    // parsing
+    throw ApiExceptionBuilder.build(
+        response.getMessage(),
+        response.getCode(),
+        mapper.deserialize(response, new TypeReference<HashMap<String, ?>>() {}));
+  }
+
+  private HttpRequest validateBatchRequestBuilder(
+      ValidateSvamlBatchRequest validateSvamlBatchRequest) throws ApiException {
+    // verify the required parameter 'this.projectId' is set
+    if (this.projectId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'this.projectId' when calling validateBatch");
+    }
+    // verify the required parameter 'validateSvamlBatchRequest' is set
+    if (validateSvamlBatchRequest == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'validateSvamlBatchRequest' when calling validateBatch");
+    }
+
+    String localVarPath =
+        "/v2/projects/{projectId}/svaml/validate/batches"
+            .replaceAll(
+                "\\{" + "projectId" + "\\}",
+                URLPathUtils.encodePathSegment(this.projectId.toString()));
+
+    List<URLParameter> localVarQueryParams = new ArrayList<>();
+
+    Map<String, String> localVarHeaderParams = new HashMap<>();
+
+    final Collection<String> localVarAccepts =
+        Arrays.asList("application/json", "application/problem+json");
+
+    final Collection<String> localVarContentTypes = Arrays.asList("application/json");
+
+    final Collection<String> localVarAuthNames = Arrays.asList("BasicAuth", "SinchOAuth2");
+    final String serializedBody = mapper.serialize(localVarContentTypes, validateSvamlBatchRequest);
 
     return new HttpRequest(
         localVarPath,

@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * SVAML commands to execute based on the answering machine detection result. These events define
  * different call flows depending on whether a human, machine, beep, or unknown entity answers the
- * call, or whether the detection failed.
+ * call, whether a machine answered without a beep being detected, or whether the detection failed.
  */
 @JsonDeserialize(builder = AmdEventsImpl.Builder.class)
 public interface AmdEvents {
@@ -32,6 +32,14 @@ public interface AmdEvents {
    * @return onBeep
    */
   List<SvamlCommand> getOnBeep();
+
+  /**
+   * SVAML commands to be executed when a machine is detected, but no beep is detected. This event
+   * follows <code>onMachine</code> and is mutually exclusive with <code>onBeep</code>.
+   *
+   * @return onNoBeep
+   */
+  List<SvamlCommand> getOnNoBeep();
 
   /**
    * SVAML commands to be executed when an unknown event is detected
@@ -85,6 +93,15 @@ public interface AmdEvents {
      * @see #getOnBeep
      */
     Builder setOnBeep(List<SvamlCommand> onBeep);
+
+    /**
+     * see getter
+     *
+     * @param onNoBeep see getter
+     * @return Current builder
+     * @see #getOnNoBeep
+     */
+    Builder setOnNoBeep(List<SvamlCommand> onNoBeep);
 
     /**
      * see getter
