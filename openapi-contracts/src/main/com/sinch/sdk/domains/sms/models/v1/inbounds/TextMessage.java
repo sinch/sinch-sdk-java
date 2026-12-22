@@ -34,7 +34,7 @@ public interface TextMessage extends InboundMessage {
 
   /**
    * The phone number that sent the message. <a
-   * href="https://community.sinch.com/t5/Glossary/MSISDN/ta-p/7628">More info</a>
+   * href="https://support.sinch.com/hc/en-us/articles/52299915309075-MSISDN">More info</a>
    *
    * <p>Field is required
    *

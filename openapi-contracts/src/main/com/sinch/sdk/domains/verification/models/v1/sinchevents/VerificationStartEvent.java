@@ -110,7 +110,7 @@ public interface VerificationStartEvent
    * language. Only used with the SMS verification method. The content language specified in the API
    * request or in the callback can be overridden by carrier provider specific templates, due to
    * compliance and legal requirements, such as <a
-   * href="https://community.sinch.com/t5/SMS/Sinch-US-Short-Code-Onboarding-Overview/ta-p/7085">US
+   * href="https://support.sinch.com/hc/en-us/articles/56026965024019-Sinch-US-Short-Code-Onboarding-Overview">US
    * shortcode requirements (pdf)</a>.
    *
    * @return acceptLanguage

@@ -58,8 +58,9 @@ public interface Group {
   Instant getModifiedAt();
 
   /**
-   * Phone numbers <a href="https://community.sinch.com/t5/Glossary/MSISDN/ta-p/7628">MSIDNs</a> of
-   * child group will be included in this group. If present then this group will be auto populated.
+   * Phone numbers <a
+   * href="https://support.sinch.com/hc/en-us/articles/52299915309075-MSISDN">MSIDNs</a> of child
+   * group will be included in this group. If present then this group will be auto populated.
    * Constraints: Elements must be group IDs.
    *
    * @return childGroups

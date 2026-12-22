@@ -17,6 +17,9 @@ All notable changes to the **Sinch Java SDK** are documented in this file.
 ---
 ## v2.6.0 - Unreleased
 
+### SDK
+- **[doc]** Replace the community.sinch.com links in the code documentation with their support.sinch.com equivalents
+
 ### Conversation
 - **[feature]** Sinch Events: new `channelMetadata` field with additional metadata provided by the channel
 - **[feature]** `EventDestinationTrigger`: new `MESSAGE_OBSERVED` value
