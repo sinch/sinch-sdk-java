@@ -17,6 +17,7 @@ import java.util.Objects;
   InboundEventImpl.JSON_PROPERTY_PROJECT_ID,
   InboundEventImpl.JSON_PROPERTY_MESSAGE_METADATA,
   InboundEventImpl.JSON_PROPERTY_CORRELATION_ID,
+  InboundEventImpl.JSON_PROPERTY_CHANNEL_METADATA,
   InboundEventImpl.JSON_PROPERTY_EVENT
 })
 @JsonFilter("uninitializedFilter")
@@ -50,6 +51,10 @@ public class InboundEventImpl
 
   private OptionalValue<String> correlationId;
 
+  public static final String JSON_PROPERTY_CHANNEL_METADATA = "channel_metadata";
+
+  private OptionalValue<Object> channelMetadata;
+
   public static final String JSON_PROPERTY_EVENT = "event";
 
   private OptionalValue<Event> event;
@@ -63,6 +68,7 @@ public class InboundEventImpl
       OptionalValue<String> projectId,
       OptionalValue<String> messageMetadata,
       OptionalValue<String> correlationId,
+      OptionalValue<Object> channelMetadata,
       OptionalValue<Event> event) {
     this.appId = appId;
     this.acceptedTime = acceptedTime;
@@ -70,6 +76,7 @@ public class InboundEventImpl
     this.projectId = projectId;
     this.messageMetadata = messageMetadata;
     this.correlationId = correlationId;
+    this.channelMetadata = channelMetadata;
     this.event = event;
   }
 
@@ -140,6 +147,17 @@ public class InboundEventImpl
   }
 
   @JsonIgnore
+  public Object getChannelMetadata() {
+    return channelMetadata.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_CHANNEL_METADATA)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OptionalValue<Object> channelMetadata() {
+    return channelMetadata;
+  }
+
+  @JsonIgnore
   public Event getEvent() {
     return event.orElse(null);
   }
@@ -166,13 +184,21 @@ public class InboundEventImpl
         && Objects.equals(this.projectId, eventInbound.projectId)
         && Objects.equals(this.messageMetadata, eventInbound.messageMetadata)
         && Objects.equals(this.correlationId, eventInbound.correlationId)
+        && Objects.equals(this.channelMetadata, eventInbound.channelMetadata)
         && Objects.equals(this.event, eventInbound.event);
   }
 
   @Override
   public int hashCode() {
     return Objects.hash(
-        appId, acceptedTime, eventTime, projectId, messageMetadata, correlationId, event);
+        appId,
+        acceptedTime,
+        eventTime,
+        projectId,
+        messageMetadata,
+        correlationId,
+        channelMetadata,
+        event);
   }
 
   @Override
@@ -185,6 +211,7 @@ public class InboundEventImpl
     sb.append("    projectId: ").append(toIndentedString(projectId)).append("\n");
     sb.append("    messageMetadata: ").append(toIndentedString(messageMetadata)).append("\n");
     sb.append("    correlationId: ").append(toIndentedString(correlationId)).append("\n");
+    sb.append("    channelMetadata: ").append(toIndentedString(channelMetadata)).append("\n");
     sb.append("    event: ").append(toIndentedString(event)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -208,6 +235,7 @@ public class InboundEventImpl
     OptionalValue<String> projectId = OptionalValue.empty();
     OptionalValue<String> messageMetadata = OptionalValue.empty();
     OptionalValue<String> correlationId = OptionalValue.empty();
+    OptionalValue<Object> channelMetadata = OptionalValue.empty();
     OptionalValue<Event> event = OptionalValue.empty();
 
     @JsonProperty(value = JSON_PROPERTY_APP_ID, required = true)
@@ -246,6 +274,12 @@ public class InboundEventImpl
       return this;
     }
 
+    @JsonProperty(JSON_PROPERTY_CHANNEL_METADATA)
+    public Builder setChannelMetadata(Object channelMetadata) {
+      this.channelMetadata = OptionalValue.of(channelMetadata);
+      return this;
+    }
+
     @JsonProperty(value = JSON_PROPERTY_EVENT, required = true)
     public Builder setEvent(Event event) {
       this.event = OptionalValue.of(event);
@@ -254,7 +288,14 @@ public class InboundEventImpl
 
     public InboundEvent build() {
       return new InboundEventImpl(
-          appId, acceptedTime, eventTime, projectId, messageMetadata, correlationId, event);
+          appId,
+          acceptedTime,
+          eventTime,
+          projectId,
+          messageMetadata,
+          correlationId,
+          channelMetadata,
+          event);
     }
   }
 }

@@ -18,6 +18,7 @@ import java.util.Objects;
   MessageInboundSmartConversationRedactionEventImpl.JSON_PROPERTY_PROJECT_ID,
   MessageInboundSmartConversationRedactionEventImpl.JSON_PROPERTY_MESSAGE_METADATA,
   MessageInboundSmartConversationRedactionEventImpl.JSON_PROPERTY_CORRELATION_ID,
+  MessageInboundSmartConversationRedactionEventImpl.JSON_PROPERTY_CHANNEL_METADATA,
   MessageInboundSmartConversationRedactionEventImpl.JSON_PROPERTY_MESSAGE_REDACTION
 })
 @JsonFilter("uninitializedFilter")
@@ -51,6 +52,10 @@ public class MessageInboundSmartConversationRedactionEventImpl
 
   private OptionalValue<String> correlationId;
 
+  public static final String JSON_PROPERTY_CHANNEL_METADATA = "channel_metadata";
+
+  private OptionalValue<Object> channelMetadata;
+
   public static final String JSON_PROPERTY_MESSAGE_REDACTION = "message_redaction";
 
   private OptionalValue<MessageInboundEventMessage> message;
@@ -64,6 +69,7 @@ public class MessageInboundSmartConversationRedactionEventImpl
       OptionalValue<String> projectId,
       OptionalValue<String> messageMetadata,
       OptionalValue<String> correlationId,
+      OptionalValue<Object> channelMetadata,
       OptionalValue<MessageInboundEventMessage> message) {
     this.appId = appId;
     this.acceptedTime = acceptedTime;
@@ -71,6 +77,7 @@ public class MessageInboundSmartConversationRedactionEventImpl
     this.projectId = projectId;
     this.messageMetadata = messageMetadata;
     this.correlationId = correlationId;
+    this.channelMetadata = channelMetadata;
     this.message = message;
   }
 
@@ -141,6 +148,17 @@ public class MessageInboundSmartConversationRedactionEventImpl
   }
 
   @JsonIgnore
+  public Object getChannelMetadata() {
+    return channelMetadata.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_CHANNEL_METADATA)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OptionalValue<Object> channelMetadata() {
+    return channelMetadata;
+  }
+
+  @JsonIgnore
   public MessageInboundEventMessage getMessage() {
     return message.orElse(null);
   }
@@ -172,13 +190,22 @@ public class MessageInboundSmartConversationRedactionEventImpl
             this.messageMetadata, messageInboundSmartConversationRedactionEvent.messageMetadata)
         && Objects.equals(
             this.correlationId, messageInboundSmartConversationRedactionEvent.correlationId)
+        && Objects.equals(
+            this.channelMetadata, messageInboundSmartConversationRedactionEvent.channelMetadata)
         && Objects.equals(this.message, messageInboundSmartConversationRedactionEvent.message);
   }
 
   @Override
   public int hashCode() {
     return Objects.hash(
-        appId, acceptedTime, eventTime, projectId, messageMetadata, correlationId, message);
+        appId,
+        acceptedTime,
+        eventTime,
+        projectId,
+        messageMetadata,
+        correlationId,
+        channelMetadata,
+        message);
   }
 
   @Override
@@ -191,6 +218,7 @@ public class MessageInboundSmartConversationRedactionEventImpl
     sb.append("    projectId: ").append(toIndentedString(projectId)).append("\n");
     sb.append("    messageMetadata: ").append(toIndentedString(messageMetadata)).append("\n");
     sb.append("    correlationId: ").append(toIndentedString(correlationId)).append("\n");
+    sb.append("    channelMetadata: ").append(toIndentedString(channelMetadata)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -214,6 +242,7 @@ public class MessageInboundSmartConversationRedactionEventImpl
     OptionalValue<String> projectId = OptionalValue.empty();
     OptionalValue<String> messageMetadata = OptionalValue.empty();
     OptionalValue<String> correlationId = OptionalValue.empty();
+    OptionalValue<Object> channelMetadata = OptionalValue.empty();
     OptionalValue<MessageInboundEventMessage> message = OptionalValue.empty();
 
     @JsonProperty(value = JSON_PROPERTY_APP_ID, required = true)
@@ -252,6 +281,12 @@ public class MessageInboundSmartConversationRedactionEventImpl
       return this;
     }
 
+    @JsonProperty(JSON_PROPERTY_CHANNEL_METADATA)
+    public Builder setChannelMetadata(Object channelMetadata) {
+      this.channelMetadata = OptionalValue.of(channelMetadata);
+      return this;
+    }
+
     @JsonProperty(value = JSON_PROPERTY_MESSAGE_REDACTION, required = true)
     public Builder setMessage(MessageInboundEventMessage message) {
       this.message = OptionalValue.of(message);
@@ -260,7 +295,14 @@ public class MessageInboundSmartConversationRedactionEventImpl
 
     public MessageInboundSmartConversationRedactionEvent build() {
       return new MessageInboundSmartConversationRedactionEventImpl(
-          appId, acceptedTime, eventTime, projectId, messageMetadata, correlationId, message);
+          appId,
+          acceptedTime,
+          eventTime,
+          projectId,
+          messageMetadata,
+          correlationId,
+          channelMetadata,
+          message);
     }
   }
 }

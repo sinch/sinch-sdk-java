@@ -17,6 +17,7 @@ import java.util.Objects;
   MessageDeliveryReceiptEventImpl.JSON_PROPERTY_PROJECT_ID,
   MessageDeliveryReceiptEventImpl.JSON_PROPERTY_MESSAGE_METADATA,
   MessageDeliveryReceiptEventImpl.JSON_PROPERTY_CORRELATION_ID,
+  MessageDeliveryReceiptEventImpl.JSON_PROPERTY_CHANNEL_METADATA,
   MessageDeliveryReceiptEventImpl.JSON_PROPERTY_MESSAGE_DELIVERY_REPORT
 })
 @JsonFilter("uninitializedFilter")
@@ -50,6 +51,10 @@ public class MessageDeliveryReceiptEventImpl
 
   private OptionalValue<String> correlationId;
 
+  public static final String JSON_PROPERTY_CHANNEL_METADATA = "channel_metadata";
+
+  private OptionalValue<Object> channelMetadata;
+
   public static final String JSON_PROPERTY_MESSAGE_DELIVERY_REPORT = "message_delivery_report";
 
   private OptionalValue<MessageDeliveryReport> report;
@@ -63,6 +68,7 @@ public class MessageDeliveryReceiptEventImpl
       OptionalValue<String> projectId,
       OptionalValue<String> messageMetadata,
       OptionalValue<String> correlationId,
+      OptionalValue<Object> channelMetadata,
       OptionalValue<MessageDeliveryReport> report) {
     this.appId = appId;
     this.acceptedTime = acceptedTime;
@@ -70,6 +76,7 @@ public class MessageDeliveryReceiptEventImpl
     this.projectId = projectId;
     this.messageMetadata = messageMetadata;
     this.correlationId = correlationId;
+    this.channelMetadata = channelMetadata;
     this.report = report;
   }
 
@@ -140,6 +147,17 @@ public class MessageDeliveryReceiptEventImpl
   }
 
   @JsonIgnore
+  public Object getChannelMetadata() {
+    return channelMetadata.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_CHANNEL_METADATA)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OptionalValue<Object> channelMetadata() {
+    return channelMetadata;
+  }
+
+  @JsonIgnore
   public MessageDeliveryReport getReport() {
     return report.orElse(null);
   }
@@ -167,13 +185,21 @@ public class MessageDeliveryReceiptEventImpl
         && Objects.equals(this.projectId, messageDeliveryReceiptEvent.projectId)
         && Objects.equals(this.messageMetadata, messageDeliveryReceiptEvent.messageMetadata)
         && Objects.equals(this.correlationId, messageDeliveryReceiptEvent.correlationId)
+        && Objects.equals(this.channelMetadata, messageDeliveryReceiptEvent.channelMetadata)
         && Objects.equals(this.report, messageDeliveryReceiptEvent.report);
   }
 
   @Override
   public int hashCode() {
     return Objects.hash(
-        appId, acceptedTime, eventTime, projectId, messageMetadata, correlationId, report);
+        appId,
+        acceptedTime,
+        eventTime,
+        projectId,
+        messageMetadata,
+        correlationId,
+        channelMetadata,
+        report);
   }
 
   @Override
@@ -186,6 +212,7 @@ public class MessageDeliveryReceiptEventImpl
     sb.append("    projectId: ").append(toIndentedString(projectId)).append("\n");
     sb.append("    messageMetadata: ").append(toIndentedString(messageMetadata)).append("\n");
     sb.append("    correlationId: ").append(toIndentedString(correlationId)).append("\n");
+    sb.append("    channelMetadata: ").append(toIndentedString(channelMetadata)).append("\n");
     sb.append("    report: ").append(toIndentedString(report)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -209,6 +236,7 @@ public class MessageDeliveryReceiptEventImpl
     OptionalValue<String> projectId = OptionalValue.empty();
     OptionalValue<String> messageMetadata = OptionalValue.empty();
     OptionalValue<String> correlationId = OptionalValue.empty();
+    OptionalValue<Object> channelMetadata = OptionalValue.empty();
     OptionalValue<MessageDeliveryReport> report = OptionalValue.empty();
 
     @JsonProperty(value = JSON_PROPERTY_APP_ID, required = true)
@@ -247,6 +275,12 @@ public class MessageDeliveryReceiptEventImpl
       return this;
     }
 
+    @JsonProperty(JSON_PROPERTY_CHANNEL_METADATA)
+    public Builder setChannelMetadata(Object channelMetadata) {
+      this.channelMetadata = OptionalValue.of(channelMetadata);
+      return this;
+    }
+
     @JsonProperty(value = JSON_PROPERTY_MESSAGE_DELIVERY_REPORT, required = true)
     public Builder setReport(MessageDeliveryReport report) {
       this.report = OptionalValue.of(report);
@@ -255,7 +289,14 @@ public class MessageDeliveryReceiptEventImpl
 
     public MessageDeliveryReceiptEvent build() {
       return new MessageDeliveryReceiptEventImpl(
-          appId, acceptedTime, eventTime, projectId, messageMetadata, correlationId, report);
+          appId,
+          acceptedTime,
+          eventTime,
+          projectId,
+          messageMetadata,
+          correlationId,
+          channelMetadata,
+          report);
     }
   }
 }

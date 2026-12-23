@@ -17,6 +17,7 @@ import java.util.Objects;
   MessageInboundEventImpl.JSON_PROPERTY_PROJECT_ID,
   MessageInboundEventImpl.JSON_PROPERTY_MESSAGE_METADATA,
   MessageInboundEventImpl.JSON_PROPERTY_CORRELATION_ID,
+  MessageInboundEventImpl.JSON_PROPERTY_CHANNEL_METADATA,
   MessageInboundEventImpl.JSON_PROPERTY_MESSAGE
 })
 @JsonFilter("uninitializedFilter")
@@ -50,6 +51,10 @@ public class MessageInboundEventImpl
 
   private OptionalValue<String> correlationId;
 
+  public static final String JSON_PROPERTY_CHANNEL_METADATA = "channel_metadata";
+
+  private OptionalValue<Object> channelMetadata;
+
   public static final String JSON_PROPERTY_MESSAGE = "message";
 
   private OptionalValue<MessageInboundEventMessage> message;
@@ -63,6 +68,7 @@ public class MessageInboundEventImpl
       OptionalValue<String> projectId,
       OptionalValue<String> messageMetadata,
       OptionalValue<String> correlationId,
+      OptionalValue<Object> channelMetadata,
       OptionalValue<MessageInboundEventMessage> message) {
     this.appId = appId;
     this.acceptedTime = acceptedTime;
@@ -70,6 +76,7 @@ public class MessageInboundEventImpl
     this.projectId = projectId;
     this.messageMetadata = messageMetadata;
     this.correlationId = correlationId;
+    this.channelMetadata = channelMetadata;
     this.message = message;
   }
 
@@ -140,6 +147,17 @@ public class MessageInboundEventImpl
   }
 
   @JsonIgnore
+  public Object getChannelMetadata() {
+    return channelMetadata.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_CHANNEL_METADATA)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OptionalValue<Object> channelMetadata() {
+    return channelMetadata;
+  }
+
+  @JsonIgnore
   public MessageInboundEventMessage getMessage() {
     return message.orElse(null);
   }
@@ -166,13 +184,21 @@ public class MessageInboundEventImpl
         && Objects.equals(this.projectId, messageInboundEvent.projectId)
         && Objects.equals(this.messageMetadata, messageInboundEvent.messageMetadata)
         && Objects.equals(this.correlationId, messageInboundEvent.correlationId)
+        && Objects.equals(this.channelMetadata, messageInboundEvent.channelMetadata)
         && Objects.equals(this.message, messageInboundEvent.message);
   }
 
   @Override
   public int hashCode() {
     return Objects.hash(
-        appId, acceptedTime, eventTime, projectId, messageMetadata, correlationId, message);
+        appId,
+        acceptedTime,
+        eventTime,
+        projectId,
+        messageMetadata,
+        correlationId,
+        channelMetadata,
+        message);
   }
 
   @Override
@@ -185,6 +211,7 @@ public class MessageInboundEventImpl
     sb.append("    projectId: ").append(toIndentedString(projectId)).append("\n");
     sb.append("    messageMetadata: ").append(toIndentedString(messageMetadata)).append("\n");
     sb.append("    correlationId: ").append(toIndentedString(correlationId)).append("\n");
+    sb.append("    channelMetadata: ").append(toIndentedString(channelMetadata)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -208,6 +235,7 @@ public class MessageInboundEventImpl
     OptionalValue<String> projectId = OptionalValue.empty();
     OptionalValue<String> messageMetadata = OptionalValue.empty();
     OptionalValue<String> correlationId = OptionalValue.empty();
+    OptionalValue<Object> channelMetadata = OptionalValue.empty();
     OptionalValue<MessageInboundEventMessage> message = OptionalValue.empty();
 
     @JsonProperty(value = JSON_PROPERTY_APP_ID, required = true)
@@ -246,6 +274,12 @@ public class MessageInboundEventImpl
       return this;
     }
 
+    @JsonProperty(JSON_PROPERTY_CHANNEL_METADATA)
+    public Builder setChannelMetadata(Object channelMetadata) {
+      this.channelMetadata = OptionalValue.of(channelMetadata);
+      return this;
+    }
+
     @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true)
     public Builder setMessage(MessageInboundEventMessage message) {
       this.message = OptionalValue.of(message);
@@ -254,7 +288,14 @@ public class MessageInboundEventImpl
 
     public MessageInboundEvent build() {
       return new MessageInboundEventImpl(
-          appId, acceptedTime, eventTime, projectId, messageMetadata, correlationId, message);
+          appId,
+          acceptedTime,
+          eventTime,
+          projectId,
+          messageMetadata,
+          correlationId,
+          channelMetadata,
+          message);
     }
   }
 }

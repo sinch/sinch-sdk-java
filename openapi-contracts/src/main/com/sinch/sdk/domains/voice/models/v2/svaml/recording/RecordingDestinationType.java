@@ -5,7 +5,13 @@ import com.sinch.sdk.core.utils.EnumSupportDynamic;
 import java.util.Arrays;
 import java.util.stream.Stream;
 
-/** Select target service to receive recorded and transcribed files */
+/**
+ * Select target service to receive recorded and transcribed files
+ *
+ * @deprecated The API no longer accepts a string <code>destination</code>: use {@link
+ *     RecordingDestination} instead.
+ */
+@Deprecated
 public class RecordingDestinationType extends EnumDynamic<String, RecordingDestinationType> {
   /**
    * Store recordings in Amazon Web Services S3 bucket. Use <code>s3</code> as schema for the URL.

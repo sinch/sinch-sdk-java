@@ -8,6 +8,7 @@ import com.sinch.sdk.core.TestHelpers;
 import com.sinch.sdk.domains.voice.models.v2.destination.PhoneDtoTest;
 import com.sinch.sdk.domains.voice.models.v2.destination.SipFromDtoTest;
 import java.time.Instant;
+import java.util.Arrays;
 import org.junit.jupiter.api.Test;
 
 @TestWithResources
@@ -35,6 +36,10 @@ public class CallDtoTest extends BaseTest {
           .setCallReason(CallReason.CALLEE_HANGUP)
           .setOriginationType(OriginationType.SIP)
           .setCallRate(MoneyDtoTest.expectedMoney)
+          .setCallHeaders(
+              Arrays.asList(
+                  ReceivedCallHeader.builder().setKey("X-Correlation-Id").setValue("12345").build(),
+                  ReceivedCallHeader.builder().setKey("X-Customer-Tier").setValue("gold").build()))
           .setCallResourceUrl(
               "https://voice.api.sinch.com/v2/projects/5c5bf2b1-35ae-4825-ab89-457e07bb60e6/calls/01ARZ3NDEKTSV4RRFFQ69G5FAA")
           .build();

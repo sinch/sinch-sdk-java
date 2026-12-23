@@ -68,6 +68,14 @@ public interface ConversationDeleteEvent
   String getCorrelationId();
 
   /**
+   * Additional metadata that might be provided by a channel. See specific channel's documentation
+   * for details.
+   *
+   * @return channelMetadata
+   */
+  Object getChannelMetadata();
+
+  /**
    * Get notification
    *
    * @return notification
@@ -139,6 +147,15 @@ public interface ConversationDeleteEvent
      * @see #getCorrelationId
      */
     Builder setCorrelationId(String correlationId);
+
+    /**
+     * see getter
+     *
+     * @param channelMetadata see getter
+     * @return Current builder
+     * @see #getChannelMetadata
+     */
+    Builder setChannelMetadata(Object channelMetadata);
 
     /**
      * see getter

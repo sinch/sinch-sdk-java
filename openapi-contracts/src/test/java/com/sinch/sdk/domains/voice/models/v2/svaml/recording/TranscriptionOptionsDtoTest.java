@@ -15,6 +15,13 @@ public class TranscriptionOptionsDtoTest extends BaseTest {
   public static final TranscriptionOptions expectedTranscriptionOptions =
       TranscriptionOptions.builder().setIsEnabled(true).setLocale("en-US").build();
 
+  public static final TranscriptionOptions expectedTranscriptionOptionsWithDestination =
+      TranscriptionOptions.builder()
+          .setIsEnabled(true)
+          .setLocale("en-US")
+          .setDestination(RecordingDestinationDtoTest.expectedHttps)
+          .build();
+
   @GivenTextResource("/domains/voice/v2/svaml/recording/TranscriptionOptionsDto.json")
   String jsonTranscriptionOptions;
 

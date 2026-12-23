@@ -1,0 +1,8 @@
+{
+  "onFailure": [
+    {
+      "command": "hangup",
+      "callName": "origin"
+    }
+  ]
+}

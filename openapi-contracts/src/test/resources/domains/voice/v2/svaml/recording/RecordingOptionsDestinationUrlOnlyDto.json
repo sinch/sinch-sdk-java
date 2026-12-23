@@ -1,0 +1,4 @@
+{
+  "destinationUrl": "s3://my-bucket/recordings",
+  "credentials": "access-key:secret-key:eu-central-1"
+}

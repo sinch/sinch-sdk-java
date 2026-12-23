@@ -51,7 +51,7 @@ public class Validate {
             .setValidationType(ValidateSvamlRequest.ValidationTypeEnum.STRICT)
             .build();
 
-    ValidateSvamlResponse response = sinchClient.voice().v2().svaml().validate(request);
+    ValidateSvamlResponse response = sinchClient.voice().v2().svaml().validateCall(request);
 
     LOGGER.info("isValid=" + response.getIsValid() + " errors=" + response.getErrors());
   }

@@ -28,6 +28,7 @@ import java.util.Optional;
   ContactIdentitiesDuplicationEventImpl.JSON_PROPERTY_PROJECT_ID,
   ContactIdentitiesDuplicationEventImpl.JSON_PROPERTY_MESSAGE_METADATA,
   ContactIdentitiesDuplicationEventImpl.JSON_PROPERTY_CORRELATION_ID,
+  ContactIdentitiesDuplicationEventImpl.JSON_PROPERTY_CHANNEL_METADATA,
   ContactIdentitiesDuplicationEventImpl.JSON_PROPERTY_DUPLICATED_CONTACT_IDENTITIES_NOTIFICATION
 })
 @JsonFilter("uninitializedFilter")
@@ -61,6 +62,10 @@ public class ContactIdentitiesDuplicationEventImpl
 
   private OptionalValue<String> correlationId;
 
+  public static final String JSON_PROPERTY_CHANNEL_METADATA = "channel_metadata";
+
+  private OptionalValue<Object> channelMetadata;
+
   public static final String JSON_PROPERTY_DUPLICATED_CONTACT_IDENTITIES_NOTIFICATION =
       "duplicated_contact_identities_notification";
 
@@ -76,6 +81,7 @@ public class ContactIdentitiesDuplicationEventImpl
       OptionalValue<String> projectId,
       OptionalValue<String> messageMetadata,
       OptionalValue<String> correlationId,
+      OptionalValue<Object> channelMetadata,
       OptionalValue<DuplicatedContactIdentitiesNotificationInternal>
           duplicatedContactIdentitiesNotification) {
     this.appId = appId;
@@ -84,6 +90,7 @@ public class ContactIdentitiesDuplicationEventImpl
     this.projectId = projectId;
     this.messageMetadata = messageMetadata;
     this.correlationId = correlationId;
+    this.channelMetadata = channelMetadata;
     this.duplicatedContactIdentitiesNotification = duplicatedContactIdentitiesNotification;
   }
 
@@ -154,6 +161,17 @@ public class ContactIdentitiesDuplicationEventImpl
   }
 
   @JsonIgnore
+  public Object getChannelMetadata() {
+    return channelMetadata.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_CHANNEL_METADATA)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OptionalValue<Object> channelMetadata() {
+    return channelMetadata;
+  }
+
+  @JsonIgnore
   public DuplicatedContactIdentitiesNotificationInternal
       getDuplicatedContactIdentitiesNotification() {
     return duplicatedContactIdentitiesNotification.orElse(null);
@@ -205,6 +223,7 @@ public class ContactIdentitiesDuplicationEventImpl
         && Objects.equals(this.projectId, contactIdentitiesDuplicationEvent.projectId)
         && Objects.equals(this.messageMetadata, contactIdentitiesDuplicationEvent.messageMetadata)
         && Objects.equals(this.correlationId, contactIdentitiesDuplicationEvent.correlationId)
+        && Objects.equals(this.channelMetadata, contactIdentitiesDuplicationEvent.channelMetadata)
         && Objects.equals(
             this.duplicatedContactIdentitiesNotification,
             contactIdentitiesDuplicationEvent.duplicatedContactIdentitiesNotification);
@@ -219,6 +238,7 @@ public class ContactIdentitiesDuplicationEventImpl
         projectId,
         messageMetadata,
         correlationId,
+        channelMetadata,
         duplicatedContactIdentitiesNotification);
   }
 
@@ -232,6 +252,7 @@ public class ContactIdentitiesDuplicationEventImpl
     sb.append("    projectId: ").append(toIndentedString(projectId)).append("\n");
     sb.append("    messageMetadata: ").append(toIndentedString(messageMetadata)).append("\n");
     sb.append("    correlationId: ").append(toIndentedString(correlationId)).append("\n");
+    sb.append("    channelMetadata: ").append(toIndentedString(channelMetadata)).append("\n");
     sb.append("    duplicatedContactIdentitiesNotification: ")
         .append(toIndentedString(duplicatedContactIdentitiesNotification))
         .append("\n");
@@ -257,6 +278,7 @@ public class ContactIdentitiesDuplicationEventImpl
     OptionalValue<String> projectId = OptionalValue.empty();
     OptionalValue<String> messageMetadata = OptionalValue.empty();
     OptionalValue<String> correlationId = OptionalValue.empty();
+    OptionalValue<Object> channelMetadata = OptionalValue.empty();
     OptionalValue<DuplicatedContactIdentitiesNotificationInternal>
         duplicatedContactIdentitiesNotification = OptionalValue.empty();
 
@@ -298,6 +320,12 @@ public class ContactIdentitiesDuplicationEventImpl
       return this;
     }
 
+    @JsonProperty(JSON_PROPERTY_CHANNEL_METADATA)
+    public Builder setChannelMetadata(Object channelMetadata) {
+      this.channelMetadata = OptionalValue.of(channelMetadata);
+      return this;
+    }
+
     @JsonProperty(value = JSON_PROPERTY_DUPLICATED_CONTACT_IDENTITIES_NOTIFICATION, required = true)
     public Builder setDuplicatedContactIdentitiesNotification(
         DuplicatedContactIdentitiesNotificationInternal duplicatedContactIdentitiesNotification) {
@@ -332,6 +360,7 @@ public class ContactIdentitiesDuplicationEventImpl
           projectId,
           messageMetadata,
           correlationId,
+          channelMetadata,
           duplicatedContactIdentitiesNotification);
     }
   }

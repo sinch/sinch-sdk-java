@@ -6,7 +6,7 @@ It connects two parties through your Sinch number so neither sees the other's re
 v2 through the [Sinch Java SDK](https://github.com/sinch/sinch-sdk-java):
 
 - [Validate.java](src/main/java/Validate.java) checks the masking SVAML that the server returns with
-  `POST /svaml/validate` in `STRICT` mode, using the same rules as a live call (no phone needed).
+  `POST /svaml/validate/calls` in `STRICT` mode, using the same rules as a live call (no phone needed).
 - The [server](src/main/java/com/mycompany/app/voice) is a Spring Boot webhook server that, on `call.incoming`, answers
   Party A, plays a hold greeting, adds Party A to a bridge and dials `DESTINATION_NUMBER` (Party B) from the Sinch
   number.

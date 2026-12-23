@@ -103,6 +103,13 @@ public class EventDestinationTrigger extends EnumDynamic<String, EventDestinatio
   public static final EventDestinationTrigger MESSAGE_SUBMIT =
       new EventDestinationTrigger("MESSAGE_SUBMIT");
 
+  /**
+   * Subscribe to messages the business sent to contacts outside Conversation API, for example from
+   * the WhatsApp Business App, that Conversation API observed and stored.
+   */
+  public static final EventDestinationTrigger MESSAGE_OBSERVED =
+      new EventDestinationTrigger("MESSAGE_OBSERVED");
+
   private static final EnumSupportDynamic<String, EventDestinationTrigger> ENUM_SUPPORT =
       new EnumSupportDynamic<>(
           EventDestinationTrigger.class,
@@ -129,7 +136,8 @@ public class EventDestinationTrigger extends EnumDynamic<String, EventDestinatio
               SMART_CONVERSATION,
               MESSAGE_INBOUND_SMART_CONVERSATION_REDACTION,
               RECORD_NOTIFICATION,
-              MESSAGE_SUBMIT));
+              MESSAGE_SUBMIT,
+              MESSAGE_OBSERVED));
 
   private EventDestinationTrigger(String value) {
     super(value);

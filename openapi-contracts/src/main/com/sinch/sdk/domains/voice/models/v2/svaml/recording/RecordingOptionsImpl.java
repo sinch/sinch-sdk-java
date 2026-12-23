@@ -5,8 +5,14 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder;
+import com.fasterxml.jackson.databind.deser.std.StdDeserializer;
 import com.sinch.sdk.core.models.OptionalValue;
+import java.io.IOException;
 import java.util.Objects;
 
 @JsonPropertyOrder({
@@ -32,7 +38,11 @@ public class RecordingOptionsImpl implements RecordingOptions {
 
   public static final String JSON_PROPERTY_DESTINATION = "destination";
 
-  private OptionalValue<RecordingDestinationType> destination;
+  /**
+   * Holds a {@link RecordingDestination}, or the deprecated {@link RecordingDestinationType} set by
+   * {@link Builder#setDestination(RecordingDestinationType)} or received from the API.
+   */
+  private OptionalValue<Object> destination;
 
   public static final String JSON_PROPERTY_DESTINATION_URL = "destinationUrl";
 
@@ -51,7 +61,7 @@ public class RecordingOptionsImpl implements RecordingOptions {
   protected RecordingOptionsImpl(
       OptionalValue<RecordingFormatType> format,
       OptionalValue<RecordingType> recordingType,
-      OptionalValue<RecordingDestinationType> destination,
+      OptionalValue<Object> destination,
       OptionalValue<String> destinationUrl,
       OptionalValue<String> credentials,
       OptionalValue<TranscriptionOptions> transcriptionOptions) {
@@ -86,34 +96,37 @@ public class RecordingOptionsImpl implements RecordingOptions {
   }
 
   @JsonIgnore
-  public RecordingDestinationType getDestination() {
-    return destination.orElse(null);
+  public RecordingDestination getDestination() {
+    Object value = destination.orElse(null);
+    return value instanceof RecordingDestination ? (RecordingDestination) value : null;
   }
 
   @JsonProperty(JSON_PROPERTY_DESTINATION)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public OptionalValue<RecordingDestinationType> destination() {
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OptionalValue<Object> destination() {
     return destination;
   }
 
+  @Deprecated
   @JsonIgnore
   public String getDestinationUrl() {
     return destinationUrl.orElse(null);
   }
 
   @JsonProperty(JSON_PROPERTY_DESTINATION_URL)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public OptionalValue<String> destinationUrl() {
     return destinationUrl;
   }
 
+  @Deprecated
   @JsonIgnore
   public String getCredentials() {
     return credentials.orElse(null);
   }
 
   @JsonProperty(JSON_PROPERTY_CREDENTIALS)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public OptionalValue<String> credentials() {
     return credentials;
   }
@@ -183,7 +196,7 @@ public class RecordingOptionsImpl implements RecordingOptions {
   static class Builder implements RecordingOptions.Builder {
     OptionalValue<RecordingFormatType> format = OptionalValue.empty();
     OptionalValue<RecordingType> recordingType = OptionalValue.empty();
-    OptionalValue<RecordingDestinationType> destination = OptionalValue.empty();
+    OptionalValue<Object> destination = OptionalValue.empty();
     OptionalValue<String> destinationUrl = OptionalValue.empty();
     OptionalValue<String> credentials = OptionalValue.empty();
     OptionalValue<TranscriptionOptions> transcriptionOptions = OptionalValue.empty();
@@ -200,19 +213,35 @@ public class RecordingOptionsImpl implements RecordingOptions {
       return this;
     }
 
-    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = true)
+    @JsonIgnore
+    public Builder setDestination(RecordingDestination destination) {
+      this.destination = OptionalValue.of(destination);
+      return this;
+    }
+
+    @JsonIgnore
+    @Deprecated
     public Builder setDestination(RecordingDestinationType destination) {
       this.destination = OptionalValue.of(destination);
       return this;
     }
 
-    @JsonProperty(value = JSON_PROPERTY_DESTINATION_URL, required = true)
+    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonDeserialize(using = DestinationDeserializer.class)
+    Builder setDestinationFromJson(Object destination) {
+      this.destination = OptionalValue.of(destination);
+      return this;
+    }
+
+    @Deprecated
+    @JsonProperty(JSON_PROPERTY_DESTINATION_URL)
     public Builder setDestinationUrl(String destinationUrl) {
       this.destinationUrl = OptionalValue.of(destinationUrl);
       return this;
     }
 
-    @JsonProperty(value = JSON_PROPERTY_CREDENTIALS, required = true)
+    @Deprecated
+    @JsonProperty(JSON_PROPERTY_CREDENTIALS)
     public Builder setCredentials(String credentials) {
       this.credentials = OptionalValue.of(credentials);
       return this;
@@ -227,6 +256,30 @@ public class RecordingOptionsImpl implements RecordingOptions {
     public RecordingOptions build() {
       return new RecordingOptionsImpl(
           format, recordingType, destination, destinationUrl, credentials, transcriptionOptions);
+    }
+  }
+
+  /**
+   * Reads <code>destination</code> in both forms: the {@link RecordingDestination} object, or the
+   * deprecated {@link RecordingDestinationType} string.
+   */
+  static class DestinationDeserializer extends StdDeserializer<Object> {
+    private static final long serialVersionUID = 1L;
+
+    DestinationDeserializer() {
+      super(Object.class);
+    }
+
+    @Override
+    public Object deserialize(JsonParser jp, DeserializationContext ctxt) throws IOException {
+      JsonNode node = jp.readValueAsTree();
+      if (null == node || node.isNull()) {
+        return null;
+      }
+      if (node.isTextual()) {
+        return RecordingDestinationType.from(node.asText());
+      }
+      return jp.getCodec().treeToValue(node, RecordingDestination.class);
     }
   }
 }

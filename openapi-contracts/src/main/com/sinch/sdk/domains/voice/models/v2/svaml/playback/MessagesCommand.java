@@ -10,7 +10,8 @@ import java.util.List;
  *
  * <p>This is a non-blocking command — the next command in the sequence executes immediately while
  * messages play in parallel. Playback outcomes are handled via the <code>events</code> property.
- * The <code>onFinish</code> event can be used to run a command after all messages complete.
+ * The <code>onFinish</code> event can be used to run commands when playback of the sequence ends,
+ * including when it is interrupted by <code>stopMessages</code>.
  */
 @JsonDeserialize(builder = MessagesCommandImpl.Builder.class)
 public interface MessagesCommand extends SvamlCommand {

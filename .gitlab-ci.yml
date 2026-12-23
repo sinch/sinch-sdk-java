@@ -4,13 +4,12 @@
 # repository sinch/sinch-sdk-java.
 #
 # CI/CD variables (set on the sdks group unless noted):
-#   MOCKSERVER_REPO_TOKEN        Read-only GitHub token for sinch/sinch-sdk-mockserver   (masked, hidden; not protected). Only used by e2e-tests, which is disabled for now
 #   GITHUB_SYNC_APP_CLIENT_ID    Client ID of the sinch-internal-repo-sync-bot GitHub App (protected)
 #   GITHUB_SYNC_APP_PRIVATE_KEY  Private key of that App                                 (File, protected)
 #   GITLAB_SYNC_TOKEN            Project variable. Project access token, Maintainer, write_repository (masked, hidden, protected)
 #
 # Pipelines:
-#   push to any branch          build (Java 21) and examples (Java 21 and 25)
+#   push to any branch          build (Java 21), e2e-tests (Java 8 to 25) and examples (Java 21 and 25)
 #   push to a protected branch  also sync-to-public if the commit is an MR merge.
 #                               Protected: main, V*, release-*, feat/*-next, feat/*-patch
 #   SYNC_FROM_PUBLIC == "true"  sync-from-public only. Set by the nightly schedule and
@@ -61,8 +60,8 @@ build:
     - mvn -B -DskipITs $MAVEN_ARGS --file pom.xml
 
 # Replaces the "e2e-tests" job of .github/workflows/build.yml.
-# DEVEXP-1592 (temporary workaround): E2E tests are disabled for every Java version.
-# TODO: remove the first rule to re-enable them.
+# Runs against the mock on the E&M staging cluster (DEVEXP-1693), which serves the
+# image built from the same mock main as the features cloned below.
 e2e-tests:
   stage: build
   extends: .maven
@@ -70,12 +69,17 @@ e2e-tests:
   parallel:
     matrix:
       - JAVA_VERSION: ["8", "11", "17", "21", "25"]
-  rules:
-    - when: never
+  variables:
+    SINCH_MOCKSERVER_BASE_URL: https://mock.eu1tst.sdk-mockserver.staging.sinch.com
   script:
-    - ': "${MOCKSERVER_REPO_TOKEN:?Set MOCKSERVER_REPO_TOKEN in Settings > CI/CD > Variables}"'
-    - git clone "https://x-access-token:${MOCKSERVER_REPO_TOKEN}@github.com/sinch/sinch-sdk-mockserver.git" sinch-sdk-mockserver
+    # The mock lives next to this project on GitLab. CI_JOB_TOKEN can read it because
+    # this project is on the mock's job token allowlist (mock project > Settings >
+    # CI/CD > Job token permissions).
+    - git clone "https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/sinch/sinch-projects/enterprise-and-messaging/documentation/developer-experience/sdks/sinch-sdk-mockserver.git" sinch-sdk-mockserver
     - ln -s "$CI_PROJECT_DIR/sinch-sdk-mockserver/features" client/src/test/resources
+    # Log the mock the tests target and fail fast if it is down.
+    - echo "Mock server $SINCH_MOCKSERVER_BASE_URL"
+    - curl -sSf --max-time 10 --retry 3 --retry-delay 5 -o /dev/null "$SINCH_MOCKSERVER_BASE_URL/health"
     - mvn -B -DskipUTs -Dspotless.check.skip=true verify --file pom.xml
 
 # Replaces .github/workflows/samples-compilation.yaml.

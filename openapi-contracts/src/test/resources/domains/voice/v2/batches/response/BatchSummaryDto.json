@@ -6,6 +6,7 @@
   "inProgress": 1,
   "completed": 1,
   "expired": 0,
+  "failed": 0,
   "ttlSeconds": 3600,
   "requestedCps": 10
 }

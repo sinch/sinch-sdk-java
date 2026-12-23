@@ -9,6 +9,7 @@ import com.sinch.sdk.domains.verification.models.v1.SmsCodeType;
 import com.sinch.sdk.domains.verification.models.v1.WhatsAppCodeType;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponse;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponseData;
+import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponseEmail;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponseFlashCall;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponsePhoneCall;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponseSms;
@@ -37,6 +38,10 @@ public class VerificationStartResponseTest extends VerificationBaseTest {
           .setId("the id")
           .setLinks(LinkTest.expectedLinks)
           .setCliFilter("(.*)5312(.*)")
+          .setCountryCode("46")
+          .setCliPrefix("70123")
+          .setCliStartRange("000")
+          .setCliEndRange("999")
           .setInterceptionTimeout(45)
           .setReportTimeout(75)
           .setDenyCallAfter(0)
@@ -79,6 +84,16 @@ public class VerificationStartResponseTest extends VerificationBaseTest {
           .putExtraOption("my key", "my value")
           .build();
 
+  @GivenJsonResource(
+      "/domains/verification/v1/start/response/VerificationStartResponseEmailDto.json")
+  VerificationStartResponse loadedStartVerificationEmailDto;
+
+  public static VerificationStartResponse expectedStartVerificationEmailDto =
+      VerificationStartResponseEmail.builder()
+          .setId("the id")
+          .setLinks(LinkTest.expectedLinks)
+          .build();
+
   @Test
   void deserializeStartPhoneCall() {
     TestHelpers.recursiveEquals(
@@ -105,5 +120,10 @@ public class VerificationStartResponseTest extends VerificationBaseTest {
   void deserializeStartWhatsApp() {
     TestHelpers.recursiveEquals(
         loadedStartVerificationWhatsAppDto, expectedStartVerificationWhatsAppDto);
+  }
+
+  @Test
+  void deserializeStartEmail() {
+    TestHelpers.recursiveEquals(loadedStartVerificationEmailDto, expectedStartVerificationEmailDto);
   }
 }
