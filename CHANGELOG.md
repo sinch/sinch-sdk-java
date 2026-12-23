@@ -19,6 +19,7 @@ All notable changes to the **Sinch Java SDK** are documented in this file.
 
 ### SDK
 - **[doc]** Replace the community.sinch.com links in the code documentation with their support.sinch.com equivalents
+- **[dependency]** Bump `httpclient5.version` to `5.6.4` to solve an improper TLS hostname verification in the async `httpclient5` client (CVE-2026-71290 and GHSA-72q8-9rgw-5g6j).
 
 ### Conversation
 - **[feature]** Sinch Events: new `channelMetadata` field with additional metadata provided by the channel
