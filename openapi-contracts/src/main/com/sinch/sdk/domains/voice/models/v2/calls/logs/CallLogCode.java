@@ -56,6 +56,15 @@ public class CallLogCode extends EnumDynamic<String, CallLogCode> {
   /** Recording failed. */
   public static final CallLogCode RECORDING_FAILED = new CallLogCode("RECORDING_FAILED");
 
+  /** Recording stopped (<code>stopRecording</code> SVAML command). */
+  public static final CallLogCode RECORDING_STOPPED = new CallLogCode("RECORDING_STOPPED");
+
+  /**
+   * Stop requested for a recording that was never started or has already finished; nothing was
+   * stopped.
+   */
+  public static final CallLogCode RECORDING_NOT_FOUND = new CallLogCode("RECORDING_NOT_FOUND");
+
   /** Recording delivered to its destination. */
   public static final CallLogCode RECORDING_DELIVERED = new CallLogCode("RECORDING_DELIVERED");
 
@@ -183,6 +192,9 @@ public class CallLogCode extends EnumDynamic<String, CallLogCode> {
   /** Answering machine detection finished without detecting a beep. */
   public static final CallLogCode AMD_NO_BEEP = new CallLogCode("AMD_NO_BEEP");
 
+  /** Answering machine detection could not be started or ended without a result. */
+  public static final CallLogCode AMD_FAILED = new CallLogCode("AMD_FAILED");
+
   /** Call leg connected to the Voice Relay service. */
   public static final CallLogCode VOICE_RELAY_CALL_CONNECTED =
       new CallLogCode("VOICE_RELAY_CALL_CONNECTED");
@@ -229,6 +241,8 @@ public class CallLogCode extends EnumDynamic<String, CallLogCode> {
               RECORDING_STARTED,
               RECORDING_FINISHED,
               RECORDING_FAILED,
+              RECORDING_STOPPED,
+              RECORDING_NOT_FOUND,
               RECORDING_DELIVERED,
               RECORDING_DELIVERY_FAILED,
               RECORDING_PROCESSING_RETRY,
@@ -263,6 +277,7 @@ public class CallLogCode extends EnumDynamic<String, CallLogCode> {
               DUPLICATE_CALL_NAME,
               MESSAGE_ALREADY_STOPPED,
               AMD_NO_BEEP,
+              AMD_FAILED,
               VOICE_RELAY_CALL_CONNECTED,
               VOICE_RELAY_CALL_DISCONNECTED,
               VOICE_RELAY_CALL_FAILED,

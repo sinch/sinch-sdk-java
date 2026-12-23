@@ -87,7 +87,7 @@ public class CallLogsServiceTest extends BaseTest {
 
     ListCallLogsResponse response = service.list(callId);
 
-    Assertions.assertEquals(57, response.getLogs().size());
+    Assertions.assertEquals(60, response.getLogs().size());
     CallLogEntry callEnded =
         response.getLogs().stream()
             .filter(entry -> CallLogCode.CALL_ENDED.equals(entry.getCode()))

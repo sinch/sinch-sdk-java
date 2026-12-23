@@ -111,6 +111,7 @@ public class BatchesSteps {
             .setInProgress(0)
             .setCompleted(2)
             .setExpired(0)
+            .setFailed(0)
             .setTtlSeconds(1800)
             .setRequestedCps(5)
             .build();

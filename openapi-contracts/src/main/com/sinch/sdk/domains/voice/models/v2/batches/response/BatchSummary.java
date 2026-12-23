@@ -74,6 +74,16 @@ public interface BatchSummary {
   Integer getExpired();
 
   /**
+   * Number of call sessions that were never queued, because their parameter set produced invalid
+   * commands. These sessions have no calls.
+   *
+   * <p>Field is required
+   *
+   * @return failed
+   */
+  Integer getFailed();
+
+  /**
    * Batch time-to-live (TTL) in seconds. The maximum amount of time the platform will keep
    * attempting to start queued call sessions in this batch.
    *
@@ -170,6 +180,15 @@ public interface BatchSummary {
      * @see #getExpired
      */
     Builder setExpired(Integer expired);
+
+    /**
+     * see getter
+     *
+     * @param failed see getter
+     * @return Current builder
+     * @see #getFailed
+     */
+    Builder setFailed(Integer failed);
 
     /**
      * see getter

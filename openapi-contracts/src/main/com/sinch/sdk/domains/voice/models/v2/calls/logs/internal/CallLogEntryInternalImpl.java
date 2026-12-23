@@ -16,6 +16,7 @@ import com.sinch.sdk.core.utils.databind.JSONNavigator;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntry;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryAmdBeepImpl;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryAmdCommandExecutedImpl;
+import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryAmdFailedImpl;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryAmdNoBeepImpl;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryAmdResultImpl;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryBatchCalloutApiRequestImpl;
@@ -56,8 +57,10 @@ import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryRecordingDel
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryRecordingDeliveryNotificationImpl;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryRecordingFailedImpl;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryRecordingFinishedImpl;
+import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryRecordingNotFoundImpl;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryRecordingProcessingRetryImpl;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryRecordingStartedImpl;
+import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryRecordingStoppedImpl;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryStreamCallConnectedImpl;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryStreamCallDisconnectedImpl;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryStreamCallFailedImpl;
@@ -166,6 +169,7 @@ public class CallLogEntryInternalImpl extends AbstractOpenApiSchema
     schemas.put("CallLogEntryAmdBeepImpl", CallLogEntryAmdBeepImpl.class);
     schemas.put("CallLogEntryAmdCommandExecutedImpl", CallLogEntryAmdCommandExecutedImpl.class);
     schemas.put("CallLogEntryAmdNoBeepImpl", CallLogEntryAmdNoBeepImpl.class);
+    schemas.put("CallLogEntryAmdFailedImpl", CallLogEntryAmdFailedImpl.class);
     schemas.put("CallLogEntryAmdResultImpl", CallLogEntryAmdResultImpl.class);
     schemas.put(
         "CallLogEntryBatchCalloutApiRequestImpl", CallLogEntryBatchCalloutApiRequestImpl.class);
@@ -221,6 +225,8 @@ public class CallLogEntryInternalImpl extends AbstractOpenApiSchema
         "CallLogEntryRecordingDeliveryNotificationImpl",
         CallLogEntryRecordingDeliveryNotificationImpl.class);
     schemas.put("CallLogEntryRecordingFailedImpl", CallLogEntryRecordingFailedImpl.class);
+    schemas.put("CallLogEntryRecordingStoppedImpl", CallLogEntryRecordingStoppedImpl.class);
+    schemas.put("CallLogEntryRecordingNotFoundImpl", CallLogEntryRecordingNotFoundImpl.class);
     schemas.put("CallLogEntryRecordingFinishedImpl", CallLogEntryRecordingFinishedImpl.class);
     schemas.put(
         "CallLogEntryRecordingProcessingRetryImpl", CallLogEntryRecordingProcessingRetryImpl.class);
@@ -267,6 +273,8 @@ public class CallLogEntryInternalImpl extends AbstractOpenApiSchema
     mappings.put("RECORDING_STARTED", CallLogEntryRecordingStartedImpl.class);
     mappings.put("RECORDING_FINISHED", CallLogEntryRecordingFinishedImpl.class);
     mappings.put("RECORDING_FAILED", CallLogEntryRecordingFailedImpl.class);
+    mappings.put("RECORDING_STOPPED", CallLogEntryRecordingStoppedImpl.class);
+    mappings.put("RECORDING_NOT_FOUND", CallLogEntryRecordingNotFoundImpl.class);
     mappings.put("RECORDING_DELIVERED", CallLogEntryRecordingDeliveredImpl.class);
     mappings.put("RECORDING_DELIVERY_FAILED", CallLogEntryRecordingDeliveryFailedImpl.class);
     mappings.put("RECORDING_PROCESSING_RETRY", CallLogEntryRecordingProcessingRetryImpl.class);
@@ -306,6 +314,7 @@ public class CallLogEntryInternalImpl extends AbstractOpenApiSchema
     mappings.put("DUPLICATE_CALL_NAME", CallLogEntryDuplicateCallNameImpl.class);
     mappings.put("MESSAGE_ALREADY_STOPPED", CallLogEntryMessageAlreadyStoppedImpl.class);
     mappings.put("AMD_NO_BEEP", CallLogEntryAmdNoBeepImpl.class);
+    mappings.put("AMD_FAILED", CallLogEntryAmdFailedImpl.class);
     mappings.put("VOICE_RELAY_CALL_CONNECTED", CallLogEntryVoiceRelayCallConnectedImpl.class);
     mappings.put("VOICE_RELAY_CALL_DISCONNECTED", CallLogEntryVoiceRelayCallDisconnectedImpl.class);
     mappings.put("VOICE_RELAY_CALL_FAILED", CallLogEntryVoiceRelayCallFailedImpl.class);

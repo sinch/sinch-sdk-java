@@ -18,6 +18,7 @@ import java.util.Objects;
   BatchSummaryImpl.JSON_PROPERTY_IN_PROGRESS,
   BatchSummaryImpl.JSON_PROPERTY_COMPLETED,
   BatchSummaryImpl.JSON_PROPERTY_EXPIRED,
+  BatchSummaryImpl.JSON_PROPERTY_FAILED,
   BatchSummaryImpl.JSON_PROPERTY_TTL_SECONDS,
   BatchSummaryImpl.JSON_PROPERTY_REQUESTED_CPS
 })
@@ -54,6 +55,10 @@ public class BatchSummaryImpl implements BatchSummary {
 
   private OptionalValue<Integer> expired;
 
+  public static final String JSON_PROPERTY_FAILED = "failed";
+
+  private OptionalValue<Integer> failed;
+
   public static final String JSON_PROPERTY_TTL_SECONDS = "ttlSeconds";
 
   private OptionalValue<Integer> ttlSeconds;
@@ -72,6 +77,7 @@ public class BatchSummaryImpl implements BatchSummary {
       OptionalValue<Integer> inProgress,
       OptionalValue<Integer> completed,
       OptionalValue<Integer> expired,
+      OptionalValue<Integer> failed,
       OptionalValue<Integer> ttlSeconds,
       OptionalValue<Integer> requestedCps) {
     this.batchId = batchId;
@@ -81,6 +87,7 @@ public class BatchSummaryImpl implements BatchSummary {
     this.inProgress = inProgress;
     this.completed = completed;
     this.expired = expired;
+    this.failed = failed;
     this.ttlSeconds = ttlSeconds;
     this.requestedCps = requestedCps;
   }
@@ -163,6 +170,17 @@ public class BatchSummaryImpl implements BatchSummary {
   }
 
   @JsonIgnore
+  public Integer getFailed() {
+    return failed.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_FAILED)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public OptionalValue<Integer> failed() {
+    return failed;
+  }
+
+  @JsonIgnore
   public Integer getTtlSeconds() {
     return ttlSeconds.orElse(null);
   }
@@ -201,6 +219,7 @@ public class BatchSummaryImpl implements BatchSummary {
         && Objects.equals(this.inProgress, batchSummary.inProgress)
         && Objects.equals(this.completed, batchSummary.completed)
         && Objects.equals(this.expired, batchSummary.expired)
+        && Objects.equals(this.failed, batchSummary.failed)
         && Objects.equals(this.ttlSeconds, batchSummary.ttlSeconds)
         && Objects.equals(this.requestedCps, batchSummary.requestedCps);
   }
@@ -215,6 +234,7 @@ public class BatchSummaryImpl implements BatchSummary {
         inProgress,
         completed,
         expired,
+        failed,
         ttlSeconds,
         requestedCps);
   }
@@ -230,6 +250,7 @@ public class BatchSummaryImpl implements BatchSummary {
     sb.append("    inProgress: ").append(toIndentedString(inProgress)).append("\n");
     sb.append("    completed: ").append(toIndentedString(completed)).append("\n");
     sb.append("    expired: ").append(toIndentedString(expired)).append("\n");
+    sb.append("    failed: ").append(toIndentedString(failed)).append("\n");
     sb.append("    ttlSeconds: ").append(toIndentedString(ttlSeconds)).append("\n");
     sb.append("    requestedCps: ").append(toIndentedString(requestedCps)).append("\n");
     sb.append("}");
@@ -255,6 +276,7 @@ public class BatchSummaryImpl implements BatchSummary {
     OptionalValue<Integer> inProgress = OptionalValue.empty();
     OptionalValue<Integer> completed = OptionalValue.empty();
     OptionalValue<Integer> expired = OptionalValue.empty();
+    OptionalValue<Integer> failed = OptionalValue.empty();
     OptionalValue<Integer> ttlSeconds = OptionalValue.empty();
     OptionalValue<Integer> requestedCps = OptionalValue.empty();
 
@@ -300,6 +322,12 @@ public class BatchSummaryImpl implements BatchSummary {
       return this;
     }
 
+    @JsonProperty(value = JSON_PROPERTY_FAILED, required = true)
+    public Builder setFailed(Integer failed) {
+      this.failed = OptionalValue.of(failed);
+      return this;
+    }
+
     @JsonProperty(JSON_PROPERTY_TTL_SECONDS)
     public Builder setTtlSeconds(Integer ttlSeconds) {
       this.ttlSeconds = OptionalValue.of(ttlSeconds);
@@ -321,6 +349,7 @@ public class BatchSummaryImpl implements BatchSummary {
           inProgress,
           completed,
           expired,
+          failed,
           ttlSeconds,
           requestedCps);
     }
