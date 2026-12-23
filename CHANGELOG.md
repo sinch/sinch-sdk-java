@@ -15,7 +15,7 @@ All notable changes to the **Sinch Java SDK** are documented in this file.
 > - `[tech]` — technical improvement
 
 ---
-## v2.6.0 - Unreleased
+## v2.6.0 - 2026-12-23
 
 ### SDK
 - **[doc]** Replace the community.sinch.com links in the code documentation with their support.sinch.com equivalents
