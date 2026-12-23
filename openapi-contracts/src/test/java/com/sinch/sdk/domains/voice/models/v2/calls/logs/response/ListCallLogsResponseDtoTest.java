@@ -12,6 +12,7 @@ import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogCode;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntry;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryAmdBeep;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryAmdCommandExecuted;
+import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryAmdFailed;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryAmdNoBeep;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryAmdResult;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryBatchCalloutApiRequest;
@@ -52,8 +53,10 @@ import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryRecordingDel
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryRecordingDeliveryNotification;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryRecordingFailed;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryRecordingFinished;
+import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryRecordingNotFound;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryRecordingProcessingRetry;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryRecordingStarted;
+import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryRecordingStopped;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryStreamCallConnected;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryStreamCallDisconnected;
 import com.sinch.sdk.domains.voice.models.v2.calls.logs.CallLogEntryStreamCallFailed;
@@ -144,6 +147,8 @@ public class ListCallLogsResponseDtoTest extends BaseTest {
           CallLogEntryRecordingStarted.class,
           CallLogEntryRecordingFinished.class,
           CallLogEntryRecordingFailed.class,
+          CallLogEntryRecordingStopped.class,
+          CallLogEntryRecordingNotFound.class,
           CallLogEntryRecordingDelivered.class,
           CallLogEntryRecordingDeliveryFailed.class,
           CallLogEntryRecordingProcessingRetry.class,
@@ -178,6 +183,7 @@ public class ListCallLogsResponseDtoTest extends BaseTest {
           CallLogEntryDuplicateCallName.class,
           CallLogEntryMessageAlreadyStopped.class,
           CallLogEntryAmdNoBeep.class,
+          CallLogEntryAmdFailed.class,
           CallLogEntryVoiceRelayCallConnected.class,
           CallLogEntryVoiceRelayCallDisconnected.class,
           CallLogEntryVoiceRelayCallFailed.class,
@@ -232,6 +238,24 @@ public class ListCallLogsResponseDtoTest extends BaseTest {
     CallLogEventRequestSentPayload payload = entry.getPayload();
 
     Assertions.assertEquals("onAnswer", payload.getEventName());
+  }
+
+  @Test
+  void recordingStopAndAmdFailureEntries() throws JsonProcessingException {
+    List<CallLogEntry> logs =
+        objectMapper.readValue(jsonListCallLogsResponse, ListCallLogsResponse.class).getLogs();
+
+    CallLogEntryRecordingStopped stopped =
+        (CallLogEntryRecordingStopped) find(logs, CallLogCode.RECORDING_STOPPED);
+    CallLogEntryRecordingNotFound notFound =
+        (CallLogEntryRecordingNotFound) find(logs, CallLogCode.RECORDING_NOT_FOUND);
+    CallLogEntryAmdFailed amdFailed = (CallLogEntryAmdFailed) find(logs, CallLogCode.AMD_FAILED);
+
+    Assertions.assertEquals("main-recording", stopped.getPayload().getRecordingName());
+    Assertions.assertEquals(CallLogLevel.WARNING, notFound.getLogLevel());
+    Assertions.assertEquals("main-recording", notFound.getPayload().getRecordingName());
+    Assertions.assertEquals(CallLogLevel.ERROR, amdFailed.getLogLevel());
+    Assertions.assertEquals(4200, amdFailed.getPayload().getDurationMs());
   }
 
   private static CallLogEntry find(List<CallLogEntry> logs, CallLogCode code) {

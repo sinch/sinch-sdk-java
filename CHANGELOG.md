@@ -57,6 +57,7 @@ All notable changes to the **Sinch Java SDK** are documented in this file.
 - **[feature]** V2 `Call`: new `callHeaders` field, the custom SIP headers of an inbound SIP call
 - **[feature]** V2 `BatchSummary`: new `failed` count, sessions whose parameters produced invalid commands
 - **[feature]** V2 `SessionState`: new `FAILED` value
+- **[feature]** V2 call logs: new `RECORDING_STOPPED`, `RECORDING_NOT_FOUND` and `AMD_FAILED` entries
 
 ## v2.5.0 - 2026-11-19
 
