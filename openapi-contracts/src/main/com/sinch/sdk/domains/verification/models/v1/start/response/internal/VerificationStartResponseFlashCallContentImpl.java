@@ -15,6 +15,10 @@ import java.util.Objects;
 
 @JsonPropertyOrder({
   VerificationStartResponseFlashCallContentImpl.JSON_PROPERTY_CLI_FILTER,
+  VerificationStartResponseFlashCallContentImpl.JSON_PROPERTY_COUNTRY_CODE,
+  VerificationStartResponseFlashCallContentImpl.JSON_PROPERTY_CLI_PREFIX,
+  VerificationStartResponseFlashCallContentImpl.JSON_PROPERTY_CLI_START_RANGE,
+  VerificationStartResponseFlashCallContentImpl.JSON_PROPERTY_CLI_END_RANGE,
   VerificationStartResponseFlashCallContentImpl.JSON_PROPERTY_INTERCEPTION_TIMEOUT,
   VerificationStartResponseFlashCallContentImpl.JSON_PROPERTY_REPORT_TIMEOUT,
   VerificationStartResponseFlashCallContentImpl.JSON_PROPERTY_DENY_CALL_AFTER
@@ -28,6 +32,22 @@ public class VerificationStartResponseFlashCallContentImpl
   public static final String JSON_PROPERTY_CLI_FILTER = "cliFilter";
 
   private OptionalValue<String> cliFilter;
+
+  public static final String JSON_PROPERTY_COUNTRY_CODE = "countryCode";
+
+  private OptionalValue<String> countryCode;
+
+  public static final String JSON_PROPERTY_CLI_PREFIX = "cliPrefix";
+
+  private OptionalValue<String> cliPrefix;
+
+  public static final String JSON_PROPERTY_CLI_START_RANGE = "cliStartRange";
+
+  private OptionalValue<String> cliStartRange;
+
+  public static final String JSON_PROPERTY_CLI_END_RANGE = "cliEndRange";
+
+  private OptionalValue<String> cliEndRange;
 
   public static final String JSON_PROPERTY_INTERCEPTION_TIMEOUT = "interceptionTimeout";
 
@@ -51,11 +71,19 @@ public class VerificationStartResponseFlashCallContentImpl
 
   protected VerificationStartResponseFlashCallContentImpl(
       OptionalValue<String> cliFilter,
+      OptionalValue<String> countryCode,
+      OptionalValue<String> cliPrefix,
+      OptionalValue<String> cliStartRange,
+      OptionalValue<String> cliEndRange,
       OptionalValue<Integer> interceptionTimeout,
       OptionalValue<Integer> reportTimeout,
       OptionalValue<Integer> denyCallAfter,
       OptionalValue<Map<String, Object>> additionalProperties) {
     this.cliFilter = cliFilter;
+    this.countryCode = countryCode;
+    this.cliPrefix = cliPrefix;
+    this.cliStartRange = cliStartRange;
+    this.cliEndRange = cliEndRange;
     this.interceptionTimeout = interceptionTimeout;
     this.reportTimeout = reportTimeout;
     this.denyCallAfter = denyCallAfter;
@@ -71,6 +99,50 @@ public class VerificationStartResponseFlashCallContentImpl
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public OptionalValue<String> cliFilter() {
     return cliFilter;
+  }
+
+  @JsonIgnore
+  public String getCountryCode() {
+    return countryCode.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_COUNTRY_CODE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OptionalValue<String> countryCode() {
+    return countryCode;
+  }
+
+  @JsonIgnore
+  public String getCliPrefix() {
+    return cliPrefix.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_CLI_PREFIX)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OptionalValue<String> cliPrefix() {
+    return cliPrefix;
+  }
+
+  @JsonIgnore
+  public String getCliStartRange() {
+    return cliStartRange.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_CLI_START_RANGE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OptionalValue<String> cliStartRange() {
+    return cliStartRange;
+  }
+
+  @JsonIgnore
+  public String getCliEndRange() {
+    return cliEndRange.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_CLI_END_RANGE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OptionalValue<String> cliEndRange() {
+    return cliEndRange;
   }
 
   @JsonIgnore
@@ -139,6 +211,14 @@ public class VerificationStartResponseFlashCallContentImpl
     return Objects.equals(
             this.cliFilter, verificationStartResponseFlashCallAllOfFlashCall.cliFilter)
         && Objects.equals(
+            this.countryCode, verificationStartResponseFlashCallAllOfFlashCall.countryCode)
+        && Objects.equals(
+            this.cliPrefix, verificationStartResponseFlashCallAllOfFlashCall.cliPrefix)
+        && Objects.equals(
+            this.cliStartRange, verificationStartResponseFlashCallAllOfFlashCall.cliStartRange)
+        && Objects.equals(
+            this.cliEndRange, verificationStartResponseFlashCallAllOfFlashCall.cliEndRange)
+        && Objects.equals(
             this.interceptionTimeout,
             verificationStartResponseFlashCallAllOfFlashCall.interceptionTimeout)
         && Objects.equals(
@@ -153,7 +233,15 @@ public class VerificationStartResponseFlashCallContentImpl
   @Override
   public int hashCode() {
     return Objects.hash(
-        cliFilter, interceptionTimeout, reportTimeout, denyCallAfter, additionalProperties);
+        cliFilter,
+        countryCode,
+        cliPrefix,
+        cliStartRange,
+        cliEndRange,
+        interceptionTimeout,
+        reportTimeout,
+        denyCallAfter,
+        additionalProperties);
   }
 
   @Override
@@ -161,6 +249,10 @@ public class VerificationStartResponseFlashCallContentImpl
     StringBuilder sb = new StringBuilder();
     sb.append("class VerificationStartResponseFlashCallContentImpl {\n");
     sb.append("    cliFilter: ").append(toIndentedString(cliFilter)).append("\n");
+    sb.append("    countryCode: ").append(toIndentedString(countryCode)).append("\n");
+    sb.append("    cliPrefix: ").append(toIndentedString(cliPrefix)).append("\n");
+    sb.append("    cliStartRange: ").append(toIndentedString(cliStartRange)).append("\n");
+    sb.append("    cliEndRange: ").append(toIndentedString(cliEndRange)).append("\n");
     sb.append("    interceptionTimeout: ")
         .append(toIndentedString(interceptionTimeout))
         .append("\n");
@@ -186,6 +278,10 @@ public class VerificationStartResponseFlashCallContentImpl
   @JsonPOJOBuilder(withPrefix = "set")
   static class Builder implements VerificationStartResponseFlashCallContent.Builder {
     OptionalValue<String> cliFilter = OptionalValue.empty();
+    OptionalValue<String> countryCode = OptionalValue.empty();
+    OptionalValue<String> cliPrefix = OptionalValue.empty();
+    OptionalValue<String> cliStartRange = OptionalValue.empty();
+    OptionalValue<String> cliEndRange = OptionalValue.empty();
     OptionalValue<Integer> interceptionTimeout = OptionalValue.empty();
     OptionalValue<Integer> reportTimeout = OptionalValue.empty();
     OptionalValue<Integer> denyCallAfter = OptionalValue.empty();
@@ -194,6 +290,30 @@ public class VerificationStartResponseFlashCallContentImpl
     @JsonProperty(value = JSON_PROPERTY_CLI_FILTER, required = true)
     public Builder setCliFilter(String cliFilter) {
       this.cliFilter = OptionalValue.of(cliFilter);
+      return this;
+    }
+
+    @JsonProperty(JSON_PROPERTY_COUNTRY_CODE)
+    public Builder setCountryCode(String countryCode) {
+      this.countryCode = OptionalValue.of(countryCode);
+      return this;
+    }
+
+    @JsonProperty(JSON_PROPERTY_CLI_PREFIX)
+    public Builder setCliPrefix(String cliPrefix) {
+      this.cliPrefix = OptionalValue.of(cliPrefix);
+      return this;
+    }
+
+    @JsonProperty(JSON_PROPERTY_CLI_START_RANGE)
+    public Builder setCliStartRange(String cliStartRange) {
+      this.cliStartRange = OptionalValue.of(cliStartRange);
+      return this;
+    }
+
+    @JsonProperty(JSON_PROPERTY_CLI_END_RANGE)
+    public Builder setCliEndRange(String cliEndRange) {
+      this.cliEndRange = OptionalValue.of(cliEndRange);
       return this;
     }
 
@@ -226,7 +346,15 @@ public class VerificationStartResponseFlashCallContentImpl
 
     public VerificationStartResponseFlashCallContent build() {
       return new VerificationStartResponseFlashCallContentImpl(
-          cliFilter, interceptionTimeout, reportTimeout, denyCallAfter, additionalProperties);
+          cliFilter,
+          countryCode,
+          cliPrefix,
+          cliStartRange,
+          cliEndRange,
+          interceptionTimeout,
+          reportTimeout,
+          denyCallAfter,
+          additionalProperties);
     }
   }
 }

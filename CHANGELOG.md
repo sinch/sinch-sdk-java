@@ -33,6 +33,7 @@ All notable changes to the **Sinch Java SDK** are documented in this file.
 - **[feature]** `verifications`: new `startEmail`, `reportEmailById` and `reportEmailByIdentity` functions
 - **[feature]** `EmailIdentity`: new identity for an email address
 - **[feature]** `verificationStatus.getByIdentity`: new overload for an `EmailIdentity`
+- **[feature]** `VerificationStartResponseFlashCall`: new `countryCode`, `cliPrefix`, `cliStartRange`, `cliEndRange`
 - **[fix]** Identities of type `email` are no longer read as an empty `NumberIdentity`
 
 ### Voice

@@ -3,6 +3,10 @@
   "method": "flashcall",
   "flashCall": {
     "cliFilter": "(.*)5312(.*)",
+    "countryCode": "46",
+    "cliPrefix": "70123",
+    "cliStartRange": "000",
+    "cliEndRange": "999",
     "interceptionTimeout": 45,
     "reportTimeout": 75,
     "denyCallAfter": 0,
