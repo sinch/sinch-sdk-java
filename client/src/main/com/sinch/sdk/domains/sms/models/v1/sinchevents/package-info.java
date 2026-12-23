@@ -25,7 +25,7 @@
  * <p>The callback URL can either be provided for each batch or provisioned globally for your
  * account in your <a href="https://dashboard.sinch.com/sms/api/rest">Sinch Customer Dashboard</a>.
  * Learn how to configure a Sinch Event <a
- * href="https://community.sinch.com/t5/SMS/How-do-I-assign-a-callback-URL-to-an-SMS-service-plan/ta-p/8414">here</a>
+ * href="https://support.sinch.com/hc/en-us/articles/56592718727315-How-do-I-assign-a-callback-URL-to-an-SMS-service">here</a>
  *
  * <p><b>Type</b>
  *

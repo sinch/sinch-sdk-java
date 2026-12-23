@@ -1,0 +1,26 @@
+{
+  "format": "WAV",
+  "recordingType": "INBOUND",
+  "destination": {
+    "aws": {
+      "url": "s3://voice-recordings-prod/calls",
+      "credentials": {
+        "type": "ACCESS_KEY_PAIR",
+        "accessKeyPair": {
+          "accessKey": "AKIAIOSFODNN7EXAMPLE",
+          "secretKey": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+        }
+      },
+      "region": "eu-central-1"
+    }
+  },
+  "transcriptionOptions": {
+    "isEnabled": true,
+    "locale": "en-US",
+    "destination": {
+      "https": {
+        "url": "https://voice-recordings-prod.s3.eu-central-1.amazonaws.com/calls/recording.mp3?X-Amz-Signature=abc123"
+      }
+    }
+  }
+}

@@ -1,6 +1,10 @@
 package com.sinch.sdk.domains.voice.models.v2.helpers;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingAccessKeyPair;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingAwsCredentials;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingAwsDestination;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingDestination;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingDestinationType;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingFormatType;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingOptions;
@@ -201,7 +205,11 @@ class RecordingTest extends HelpersBaseTest {
   void rejectsNullValues() {
     Assertions.assertThatThrownBy(() -> Recording.options(null, "s3://b", "c"))
         .isInstanceOf(NullPointerException.class);
-    Assertions.assertThatThrownBy(() -> Recording.start(null))
+    Assertions.assertThatThrownBy(() -> Recording.start((RecordingOptions) null))
+        .isInstanceOf(NullPointerException.class);
+    Assertions.assertThatThrownBy(() -> Recording.start((RecordingDestination) null))
+        .isInstanceOf(NullPointerException.class);
+    Assertions.assertThatThrownBy(() -> Recording.options((RecordingDestination) null))
         .isInstanceOf(NullPointerException.class);
     Assertions.assertThatThrownBy(() -> Recording.start(RecordingDestinationType.AWS, null, "c"))
         .isInstanceOf(NullPointerException.class);
@@ -209,5 +217,88 @@ class RecordingTest extends HelpersBaseTest {
         .isInstanceOf(NullPointerException.class);
     Assertions.assertThatThrownBy(() -> Recording.stop(null))
         .isInstanceOf(NullPointerException.class);
+  }
+
+  static final String AWS_DESTINATION_JSON =
+      "{\"aws\":{\"url\":\"s3://voice-recordings/support\",\"credentials\":"
+          + "{\"type\":\"ACCESS_KEY_PAIR\",\"accessKeyPair\":"
+          + "{\"accessKey\":\"key\",\"secretKey\":\"secret\"}},"
+          + "\"region\":\"eu-west-1\"}}";
+
+  static RecordingDestination awsDestination() {
+    return RecordingDestination.builder()
+        .setAws(
+            RecordingAwsDestination.builder()
+                .setUrl("s3://voice-recordings/support")
+                .setCredentials(
+                    RecordingAwsCredentials.builder()
+                        .setAccessKeyPair(
+                            RecordingAccessKeyPair.builder()
+                                .setAccessKey("key")
+                                .setSecretKey("secret")
+                                .build())
+                        .build())
+                .setRegion("eu-west-1")
+                .build())
+        .build();
+  }
+
+  @Test
+  void optionsWithDestination() throws JsonProcessingException, JSONException {
+    RecordingOptions options = Recording.options(awsDestination());
+
+    assertJson(options, "{\"destination\":" + AWS_DESTINATION_JSON + "}");
+    Assertions.assertThat(options.getDestination()).isEqualTo(awsDestination());
+  }
+
+  @Test
+  void optionsWithDestinationAndOptionalFields() throws JsonProcessingException, JSONException {
+    assertJson(
+        Recording.options(awsDestination(), o -> o.setFormat(RecordingFormatType.WAV)),
+        "{\"destination\":" + AWS_DESTINATION_JSON + ",\"format\":\"WAV\"}");
+  }
+
+  @Test
+  void startWithDestination() throws JsonProcessingException, JSONException {
+    assertJson(
+        Recording.start(awsDestination()).format(RecordingFormatType.MP3).name("rec").build(),
+        "{\"command\":\"startRecording\",\"recordingName\":\"rec\","
+            + "\"recordingOptions\":{\"destination\":"
+            + AWS_DESTINATION_JSON
+            + ",\"format\":\"MP3\"}}");
+  }
+
+  @Test
+  void creatorOverrideKeepsTheDestinationObject() throws JsonProcessingException, JSONException {
+    RecordingOptions options =
+        Recording.options(awsDestination(), o -> o.setRecordingType(RecordingType.OUTBOUND));
+
+    assertJson(
+        Recording.start(options).format(RecordingFormatType.WAV).build(),
+        "{\"command\":\"startRecording\",\"recordingOptions\":{\"destination\":"
+            + AWS_DESTINATION_JSON
+            + ",\"format\":\"WAV\",\"recordingType\":\"OUTBOUND\"}}");
+  }
+
+  @Test
+  void rejectsNullDestinationOptionsLambda() {
+    Assertions.assertThatThrownBy(() -> Recording.options(awsDestination(), null))
+        .isInstanceOf(NullPointerException.class);
+  }
+
+  @Test
+  @SuppressWarnings("deprecation")
+  void rejectsMixedDestinationForms() {
+    Assertions.assertThatThrownBy(
+            () -> Recording.options(awsDestination(), o -> o.setDestinationUrl("s3://b")))
+        .isInstanceOf(IllegalArgumentException.class);
+    Assertions.assertThatThrownBy(
+            () -> Recording.options(awsDestination(), o -> o.setCredentials("c")))
+        .isInstanceOf(IllegalArgumentException.class);
+    Assertions.assertThatThrownBy(
+            () ->
+                Recording.options(
+                    awsDestination(), o -> o.setDestination(RecordingDestinationType.AWS)))
+        .isInstanceOf(IllegalArgumentException.class);
   }
 }

@@ -1,0 +1,11 @@
+{
+  "azure": {
+    "url": "azure://mystorageaccount/recordings/calls",
+    "credentials": {
+      "type": "ACCOUNT_KEY",
+      "accountKey": {
+        "secretKey": "exampleAccountKeyBase64=="
+      }
+    }
+  }
+}

@@ -26,11 +26,14 @@ public class VerificationMethod extends EnumDynamic<String, VerificationMethod> 
   /** Verification by WhatsApp message with an OTP code. */
   public static final VerificationMethod WHATSAPP = new VerificationMethod("whatsapp");
 
+  /** Verification of an email address by email message with an OTP code. */
+  public static final VerificationMethod EMAIL = new VerificationMethod("email");
+
   private static final EnumSupportDynamic<String, VerificationMethod> ENUM_SUPPORT =
       new EnumSupportDynamic<>(
           VerificationMethod.class,
           VerificationMethod::new,
-          Arrays.asList(SMS, FLASH_CALL, PHONE_CALL, WHATSAPP));
+          Arrays.asList(SMS, FLASH_CALL, PHONE_CALL, WHATSAPP, EMAIL));
 
   private VerificationMethod(String value) {
     super(value);

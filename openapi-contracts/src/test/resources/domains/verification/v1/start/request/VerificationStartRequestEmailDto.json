@@ -1,0 +1,18 @@
+{
+  "identity": {
+    "type": "email",
+    "endpoint": "user@example.com"
+  },
+  "reference": "a reference",
+  "custom": "a custom",
+  "method": "email",
+  "emailOptions": {
+    "templateName": "verification_en-us",
+    "templateParameters": {
+      "APP_NAME": "Example App"
+    },
+    "from": "no-reply@example.com",
+    "codeType": "Alphanumeric",
+    "my key": "my value"
+  }
+}

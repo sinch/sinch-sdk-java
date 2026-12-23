@@ -1,0 +1,5 @@
+{
+  "command": "sendDtmf",
+  "sequence": "1w2w3#",
+  "callName": "origin"
+}

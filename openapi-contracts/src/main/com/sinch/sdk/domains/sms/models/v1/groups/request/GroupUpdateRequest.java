@@ -20,8 +20,8 @@ public interface GroupUpdateRequest {
 
   /**
    * Add a list of phone numbers (MSISDNs) to this group. The phone numbers are a strings within an
-   * array and must be in <a href="https://community.sinch.com/t5/Glossary/E-164/ta-p/7537">E.164
-   * format</a>.
+   * array and must be in <a
+   * href="https://support.sinch.com/hc/en-us/articles/52299961578771-E-164">E.164 format</a>.
    *
    * @return add
    */
@@ -29,8 +29,8 @@ public interface GroupUpdateRequest {
 
   /**
    * Remove a list of phone numbers (MSISDNs) to this group.The phone numbers are a strings within
-   * an array and must be in <a href="https://community.sinch.com/t5/Glossary/E-164/ta-p/7537">E.164
-   * format</a>.
+   * an array and must be in <a
+   * href="https://support.sinch.com/hc/en-us/articles/52299961578771-E-164">E.164 format</a>.
    *
    * @return remove
    */

@@ -34,7 +34,7 @@ public interface BinaryMessage extends InboundMessage {
 
   /**
    * The phone number that sent the message. <a
-   * href="https://community.sinch.com/t5/Glossary/MSISDN/ta-p/7628">More info</a>
+   * href="https://support.sinch.com/hc/en-us/articles/52299915309075-MSISDN">More info</a>
    *
    * <p>Field is required
    *
@@ -88,8 +88,8 @@ public interface BinaryMessage extends InboundMessage {
   String getTo();
 
   /**
-   * SMS in <a href="https://community.sinch.com/t5/Glossary/Binary-SMS/ta-p/7470">binary</a>
-   * format.
+   * SMS in <a
+   * href="https://support.sinch.com/hc/en-us/articles/52088939246995-Binary-SMS">binary</a> format.
    */
   public class TypeEnum extends EnumDynamic<String, TypeEnum> {
     public static final TypeEnum MO_BINARY = new TypeEnum("mo_binary");

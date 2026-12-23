@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.deser.std.StdDeserializer;
 import com.fasterxml.jackson.databind.module.SimpleModule;
 import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import com.sinch.sdk.core.utils.databind.Mapper;
+import com.sinch.sdk.domains.verification.models.v1.EmailIdentity;
 import com.sinch.sdk.domains.verification.models.v1.Identity;
 import com.sinch.sdk.domains.verification.models.v1.NumberIdentity;
 import com.sinch.sdk.domains.verification.models.v1.internal.IdentityInternal;
@@ -39,14 +40,22 @@ public class IdentityMapper {
     @Override
     public void serialize(Identity raw, JsonGenerator jgen, SerializerProvider provider)
         throws IOException {
-      if (!(raw instanceof NumberIdentity)) {
+      IdentityInternal.Builder internal;
+      if (raw instanceof NumberIdentity) {
+        internal =
+            IdentityInternal.builder()
+                .setType(TypeEnum.NUMBER)
+                .setEndpoint(((NumberIdentity) raw).getEndpoint());
+      } else if (raw instanceof EmailIdentity) {
+        internal =
+            IdentityInternal.builder()
+                .setType(TypeEnum.EMAIL)
+                .setEndpoint(((EmailIdentity) raw).getEndpoint());
+      } else {
         // avoid exception
         LOGGER.severe("Unexpected type'" + raw + "'");
         return;
       }
-      NumberIdentity identity = (NumberIdentity) raw;
-      IdentityInternal.Builder internal =
-          IdentityInternal.builder().setType(TypeEnum.NUMBER).setEndpoint(identity.getEndpoint());
 
       jgen.writeObject(internal.build());
     }
@@ -68,12 +77,15 @@ public class IdentityMapper {
     public Identity deserialize(JsonParser jp, DeserializationContext ctxt) throws IOException {
 
       IdentityInternal internal = Mapper.getInstance().readValue(jp, IdentityInternal.class);
-      if (!internal.getType().equals(TypeEnum.NUMBER)) {
-        // avoid exception
-        LOGGER.severe("Unexpected type'" + internal + "'");
-        return NumberIdentity.valueOf("");
+      if (TypeEnum.NUMBER.equals(internal.getType())) {
+        return NumberIdentity.valueOf(internal.getEndpoint());
       }
-      return NumberIdentity.valueOf(internal.getEndpoint());
+      if (TypeEnum.EMAIL.equals(internal.getType())) {
+        return EmailIdentity.valueOf(internal.getEndpoint());
+      }
+      // avoid exception
+      LOGGER.severe("Unexpected type'" + internal + "'");
+      return NumberIdentity.valueOf("");
     }
   }
 }

@@ -8,6 +8,15 @@ import com.sinch.sdk.domains.voice.models.v2.svaml.SvamlCommand;
  * messages with specified <code>messagesName</code> that will appear in the call session in the
  * future.
  *
+ * <p>Effect on the <code>onFinish</code> event of the stopped <code>messages</code> command:
+ *
+ * <ul>
+ *   <li>If playback of the sequence has already started, playback stops, the remaining messages are
+ *       not played, and <code>onFinish</code> is triggered.
+ *   <li>If playback of the sequence has not started yet, the sequence is cancelled and never
+ *       played, and <code>onFinish</code> is not triggered.
+ * </ul>
+ *
  * <p>This is a non-blocking command.
  */
 @JsonDeserialize(builder = StopMessagesCommandImpl.Builder.class)

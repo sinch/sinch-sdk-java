@@ -5,6 +5,7 @@ import com.sinch.sdk.domains.voice.models.v2.svaml.calls.AnswerCommand;
 import com.sinch.sdk.domains.voice.models.v2.svaml.calls.BridgeCallCommand;
 import com.sinch.sdk.domains.voice.models.v2.svaml.calls.HangupCommand;
 import com.sinch.sdk.domains.voice.models.v2.svaml.calls.PauseCommand;
+import com.sinch.sdk.domains.voice.models.v2.svaml.calls.SendDtmfCommand;
 import java.util.Objects;
 
 /**
@@ -36,6 +37,52 @@ public final class Calls {
   public static BridgeCallCommand bridgeCall(String name) {
     Objects.requireNonNull(name, "name must not be null");
     return BridgeCallCommand.builder().setBridgeName(name).build();
+  }
+
+  /**
+   * Add a call leg to a bridge, created if no bridge with this name exists in the session
+   *
+   * @param name Name of the bridge, sent as <code>bridgeName</code>
+   * @param callName Name of the call leg to add, as set by <code>callName</code> in the <code>dial
+   *     </code> command. Without it, the current call leg is added
+   * @return The <code>bridgeCall</code> command
+   * @since 2.6
+   */
+  public static BridgeCallCommand bridgeCall(String name, String callName) {
+    Objects.requireNonNull(name, "name must not be null");
+    Objects.requireNonNull(callName, "callName must not be null");
+    return BridgeCallCommand.builder().setBridgeName(name).setCallName(callName).build();
+  }
+
+  /**
+   * Send DTMF tones to the current call leg. The command does not block: the next command runs
+   * while the tones are played
+   *
+   * @param sequence DTMF tones: <code>0</code>-<code>9</code>, <code>*</code>, <code>#</code>, and
+   *     <code>w</code> for a 500 ms delay
+   * @return The <code>sendDtmf</code> command
+   * @since 2.6
+   */
+  public static SendDtmfCommand sendDtmf(String sequence) {
+    Objects.requireNonNull(sequence, "sequence must not be null");
+    return SendDtmfCommand.of(sequence);
+  }
+
+  /**
+   * Send DTMF tones to a named call leg. The command does not block: the next command runs while
+   * the tones are played
+   *
+   * @param sequence DTMF tones: <code>0</code>-<code>9</code>, <code>*</code>, <code>#</code>, and
+   *     <code>w</code> for a 500 ms delay
+   * @param callName Name of the call leg, as set by <code>callName</code> in the <code>dial</code>
+   *     command
+   * @return The <code>sendDtmf</code> command
+   * @since 2.6
+   */
+  public static SendDtmfCommand sendDtmf(String sequence, String callName) {
+    Objects.requireNonNull(sequence, "sequence must not be null");
+    Objects.requireNonNull(callName, "callName must not be null");
+    return SendDtmfCommand.builder().setSequence(sequence).setCallName(callName).build();
   }
 
   /**

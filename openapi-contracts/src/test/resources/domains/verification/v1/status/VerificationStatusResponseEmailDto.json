@@ -1,0 +1,19 @@
+{
+  "id": "the id",
+  "method": "email",
+  "status": "FAIL",
+  "reason": "Email message delivery failed",
+  "reference": "my reference",
+  "identity": {
+    "type": "email",
+    "endpoint": "user@example.com"
+  },
+  "countryId": "ES",
+  "verificationTimestamp": "2024-05-22T09:38:59.5590437",
+  "price": {
+    "verificationPrice": {
+      "currencyId": "verificationPrice currency id",
+      "amount": 3.141516
+    }
+  }
+}
