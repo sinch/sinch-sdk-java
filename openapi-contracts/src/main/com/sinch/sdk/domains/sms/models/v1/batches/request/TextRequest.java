@@ -26,7 +26,7 @@ public interface TextRequest extends BatchRequest {
 
   /**
    * List of Phone numbers and group IDs that will receive the batch. <a
-   * href="https://community.sinch.com/t5/Glossary/MSISDN/ta-p/7628">More info</a>
+   * href="https://support.sinch.com/hc/en-us/articles/52299915309075-MSISDN">More info</a>
    *
    * <p>Field is required
    *
@@ -114,7 +114,7 @@ public interface TextRequest extends BatchRequest {
   /**
    * Override the <em>default</em> callback URL for this batch. Must be a valid URL. Learn how to
    * set a default callback URL <a
-   * href="https://community.sinch.com/t5/SMS/How-do-I-assign-a-callback-URL-to-an-SMS-service-plan/ta-p/8414">here</a>.
+   * href="https://support.sinch.com/hc/en-us/articles/56592718727315-How-do-I-assign-a-callback-URL-to-an-SMS-service">here</a>.
    *
    * @return eventDestinationTarget
    */

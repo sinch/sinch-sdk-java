@@ -11,11 +11,13 @@
 package com.sinch.sdk.domains.verification.api.v1;
 
 import com.sinch.sdk.domains.verification.models.v1.start.request.VerificationStartRequestData;
+import com.sinch.sdk.domains.verification.models.v1.start.request.VerificationStartRequestEmail;
 import com.sinch.sdk.domains.verification.models.v1.start.request.VerificationStartRequestFlashCall;
 import com.sinch.sdk.domains.verification.models.v1.start.request.VerificationStartRequestPhoneCall;
 import com.sinch.sdk.domains.verification.models.v1.start.request.VerificationStartRequestSms;
 import com.sinch.sdk.domains.verification.models.v1.start.request.VerificationStartRequestWhatsApp;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponseData;
+import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponseEmail;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponseFlashCall;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponsePhoneCall;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponseSms;
@@ -69,4 +71,15 @@ public interface VerificationsStartService {
    * @since 2.0
    */
   VerificationStartResponseWhatsApp startWhatsApp(VerificationStartRequestWhatsApp parameters);
+
+  /**
+   * Start verification by Email
+   *
+   * @apiNote Email verification is in Private Preview. If you want to use email verification,
+   *     please contact your account manager.
+   * @param parameters Parameters to be used to start verification
+   * @return Verification response
+   * @since 2.6
+   */
+  VerificationStartResponseEmail startEmail(VerificationStartRequestEmail parameters);
 }

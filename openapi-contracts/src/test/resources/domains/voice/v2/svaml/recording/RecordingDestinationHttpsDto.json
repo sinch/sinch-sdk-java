@@ -1,0 +1,5 @@
+{
+  "https": {
+    "url": "https://voice-recordings-prod.s3.eu-central-1.amazonaws.com/calls/recording.mp3?X-Amz-Signature=abc123"
+  }
+}

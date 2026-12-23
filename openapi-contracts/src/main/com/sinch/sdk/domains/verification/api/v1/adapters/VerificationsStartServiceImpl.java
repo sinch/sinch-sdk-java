@@ -24,12 +24,14 @@ import com.sinch.sdk.core.http.URLParameter;
 import com.sinch.sdk.core.models.ServerConfiguration;
 import com.sinch.sdk.domains.verification.models.v1.start.request.VerificationStartRequest;
 import com.sinch.sdk.domains.verification.models.v1.start.request.VerificationStartRequestData;
+import com.sinch.sdk.domains.verification.models.v1.start.request.VerificationStartRequestEmail;
 import com.sinch.sdk.domains.verification.models.v1.start.request.VerificationStartRequestFlashCall;
 import com.sinch.sdk.domains.verification.models.v1.start.request.VerificationStartRequestPhoneCall;
 import com.sinch.sdk.domains.verification.models.v1.start.request.VerificationStartRequestSms;
 import com.sinch.sdk.domains.verification.models.v1.start.request.VerificationStartRequestWhatsApp;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponse;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponseData;
+import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponseEmail;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponseFlashCall;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponsePhoneCall;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponseSms;
@@ -158,6 +160,11 @@ public class VerificationsStartServiceImpl
   public VerificationStartResponseWhatsApp startWhatsApp(
       VerificationStartRequestWhatsApp parameters) {
     return (VerificationStartResponseWhatsApp) start(parameters).orElse(null);
+  }
+
+  @Override
+  public VerificationStartResponseEmail startEmail(VerificationStartRequestEmail parameters) {
+    return (VerificationStartResponseEmail) start(parameters).orElse(null);
   }
 
   private Optional<VerificationStartResponse> start(VerificationStartRequest parameters) {

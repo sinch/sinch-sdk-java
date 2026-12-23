@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.sinch.sdk.domains.voice.models.v2.destination.CallDestination;
 import com.sinch.sdk.domains.voice.models.v2.destination.CallOrigin;
 import java.time.Instant;
+import java.util.List;
 
 /** Call details */
 @JsonDeserialize(builder = CallImpl.Builder.class)
@@ -77,7 +78,7 @@ public interface Call {
   CallOrigin getFrom();
 
   /**
-   * Call destination - Phone Number or Stream URI
+   * Call destination. A phone number, a SIP endpoint, a stream or the Voice Relay service.
    *
    * @return to
    */
@@ -179,6 +180,24 @@ public interface Call {
    * @return callRate
    */
   Money getCallRate();
+
+  /**
+   * Custom SIP headers received with an inbound SIP call: the <code>X-</code> headers the caller
+   * put on the <code>INVITE</code>, in the order they were received. The same key can appear more
+   * than once.
+   *
+   * <p>Only custom headers are included. Standard SIP headers, such as <code>From</code>, <code>To
+   * </code> or <code>Via</code>, and the <code>X-</code> headers added by the Sinch platform are
+   * left out. Of the custom headers, only the first 16 whose key and value are each at most 255
+   * characters long are included.
+   *
+   * <p>Present only in webhook events of inbound SIP calls that carried custom headers, not
+   * returned for other calls. If no header value provided in original request, empty string is set
+   * as <code>value</code> property.
+   *
+   * @return callHeaders
+   */
+  List<ReceivedCallHeader> getCallHeaders();
 
   /**
    * Absolute URI to this call resource. Use this URL to retrieve the call details
@@ -380,6 +399,15 @@ public interface Call {
      * @see #getCallRate
      */
     Builder setCallRate(Money callRate);
+
+    /**
+     * see getter
+     *
+     * @param callHeaders see getter
+     * @return Current builder
+     * @see #getCallHeaders
+     */
+    Builder setCallHeaders(List<ReceivedCallHeader> callHeaders);
 
     /**
      * see getter

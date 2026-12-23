@@ -17,6 +17,7 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import com.sinch.sdk.core.models.AbstractOpenApiSchema;
 import com.sinch.sdk.core.utils.databind.JSONNavigator;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponseDataImpl;
+import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponseEmailImpl;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponseFlashCallImpl;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponsePhoneCallImpl;
 import com.sinch.sdk.domains.verification.models.v1.start.response.VerificationStartResponseSmsImpl;
@@ -115,13 +116,18 @@ public class VerificationStartResponseInternalImpl extends AbstractOpenApiSchema
               tree.traverse(jp.getCodec()).readValueAs(VerificationStartResponseWhatsAppImpl.class);
           newVerificationStartResponseInternalImpl.setActualInstance(deserialized);
           return newVerificationStartResponseInternalImpl;
+        case "email":
+          deserialized =
+              tree.traverse(jp.getCodec()).readValueAs(VerificationStartResponseEmailImpl.class);
+          newVerificationStartResponseInternalImpl.setActualInstance(deserialized);
+          return newVerificationStartResponseInternalImpl;
         default:
           log.log(
               Level.WARNING,
               String.format(
                   "Failed to lookup discriminator value `%s` for"
                       + " VerificationStartResponseInternalImpl. Possible values: callout flashcall"
-                      + " seamless sms whatsapp",
+                      + " seamless sms whatsapp email",
                   discriminatorValue));
       }
 
@@ -353,6 +359,51 @@ public class VerificationStartResponseInternalImpl extends AbstractOpenApiSchema
             e);
       }
 
+      // deserialize VerificationStartResponseEmailImpl
+      try {
+        boolean attemptParsing = true;
+        // ensure that we respect type coercion as set on the client ObjectMapper
+        if (VerificationStartResponseEmailImpl.class.equals(Integer.class)
+            || VerificationStartResponseEmailImpl.class.equals(Long.class)
+            || VerificationStartResponseEmailImpl.class.equals(Float.class)
+            || VerificationStartResponseEmailImpl.class.equals(Double.class)
+            || VerificationStartResponseEmailImpl.class.equals(Boolean.class)
+            || VerificationStartResponseEmailImpl.class.equals(String.class)) {
+          attemptParsing = typeCoercion;
+          if (!attemptParsing) {
+            attemptParsing |=
+                ((VerificationStartResponseEmailImpl.class.equals(Integer.class)
+                        || VerificationStartResponseEmailImpl.class.equals(Long.class))
+                    && token == JsonToken.VALUE_NUMBER_INT);
+            attemptParsing |=
+                ((VerificationStartResponseEmailImpl.class.equals(Float.class)
+                        || VerificationStartResponseEmailImpl.class.equals(Double.class))
+                    && token == JsonToken.VALUE_NUMBER_FLOAT);
+            attemptParsing |=
+                (VerificationStartResponseEmailImpl.class.equals(Boolean.class)
+                    && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
+            attemptParsing |=
+                (VerificationStartResponseEmailImpl.class.equals(String.class)
+                    && token == JsonToken.VALUE_STRING);
+          }
+        }
+        if (attemptParsing) {
+          deserialized =
+              tree.traverse(jp.getCodec()).readValueAs(VerificationStartResponseEmailImpl.class);
+          // TODO: there is no validation against JSON schema constraints
+          // (min, max, enum, pattern...), this does not perform a strict JSON
+          // validation, which means the 'match' count may be higher than it should be.
+          match++;
+          log.log(Level.FINER, "Input data matches schema 'VerificationStartResponseEmailImpl'");
+        }
+      } catch (Exception e) {
+        // deserialization failed, continue
+        log.log(
+            Level.FINER,
+            "Input data does not match schema 'VerificationStartResponseEmailImpl'",
+            e);
+      }
+
       if (match == 1) {
         VerificationStartResponseInternalImpl ret = new VerificationStartResponseInternalImpl();
         ret.setActualInstance(deserialized);
@@ -406,6 +457,11 @@ public class VerificationStartResponseInternalImpl extends AbstractOpenApiSchema
     setActualInstance(o);
   }
 
+  public VerificationStartResponseInternalImpl(VerificationStartResponseEmailImpl o) {
+    super("oneOf", Boolean.FALSE);
+    setActualInstance(o);
+  }
+
   static {
     schemas.put("VerificationStartResponseDataImpl", VerificationStartResponseDataImpl.class);
     schemas.put(
@@ -415,6 +471,7 @@ public class VerificationStartResponseInternalImpl extends AbstractOpenApiSchema
     schemas.put("VerificationStartResponseSmsImpl", VerificationStartResponseSmsImpl.class);
     schemas.put(
         "VerificationStartResponseWhatsAppImpl", VerificationStartResponseWhatsAppImpl.class);
+    schemas.put("VerificationStartResponseEmailImpl", VerificationStartResponseEmailImpl.class);
     JSONNavigator.registerDescendants(
         VerificationStartResponseInternalImpl.class, Collections.unmodifiableMap(schemas));
     // Initialize and register the discriminator mappings.
@@ -424,6 +481,7 @@ public class VerificationStartResponseInternalImpl extends AbstractOpenApiSchema
     mappings.put("seamless", VerificationStartResponseDataImpl.class);
     mappings.put("sms", VerificationStartResponseSmsImpl.class);
     mappings.put("whatsapp", VerificationStartResponseWhatsAppImpl.class);
+    mappings.put("email", VerificationStartResponseEmailImpl.class);
     mappings.put("VerificationStartResponse", VerificationStartResponseInternalImpl.class);
     JSONNavigator.registerDiscriminator(
         VerificationStartResponseInternalImpl.class, "method", mappings);
@@ -438,7 +496,8 @@ public class VerificationStartResponseInternalImpl extends AbstractOpenApiSchema
    * Set the instance that matches the oneOf child schema, check the instance parameter is valid
    * against the oneOf child schemas: VerificationStartResponseDataImpl,
    * VerificationStartResponseFlashCallImpl, VerificationStartResponsePhoneCallImpl,
-   * VerificationStartResponseSmsImpl, VerificationStartResponseWhatsAppImpl
+   * VerificationStartResponseSmsImpl, VerificationStartResponseWhatsAppImpl,
+   * VerificationStartResponseEmailImpl
    *
    * <p>It could be an instance of the 'oneOf' schemas. The oneOf child schemas may themselves be a
    * composed schema (allOf, anyOf, oneOf).
@@ -474,21 +533,29 @@ public class VerificationStartResponseInternalImpl extends AbstractOpenApiSchema
       super.setActualInstance(instance);
       return;
     }
+    if (JSONNavigator.isInstanceOf(
+        VerificationStartResponseEmailImpl.class, instance, new HashSet<Class<?>>())) {
+      super.setActualInstance(instance);
+      return;
+    }
 
     throw new RuntimeException(
         "Invalid instance type. Must be VerificationStartResponseDataImpl,"
             + " VerificationStartResponseFlashCallImpl, VerificationStartResponsePhoneCallImpl,"
-            + " VerificationStartResponseSmsImpl, VerificationStartResponseWhatsAppImpl");
+            + " VerificationStartResponseSmsImpl, VerificationStartResponseWhatsAppImpl,"
+            + " VerificationStartResponseEmailImpl");
   }
 
   /**
    * Get the actual instance, which can be the following: VerificationStartResponseDataImpl,
    * VerificationStartResponseFlashCallImpl, VerificationStartResponsePhoneCallImpl,
-   * VerificationStartResponseSmsImpl, VerificationStartResponseWhatsAppImpl
+   * VerificationStartResponseSmsImpl, VerificationStartResponseWhatsAppImpl,
+   * VerificationStartResponseEmailImpl
    *
    * @return The actual instance (VerificationStartResponseDataImpl,
    *     VerificationStartResponseFlashCallImpl, VerificationStartResponsePhoneCallImpl,
-   *     VerificationStartResponseSmsImpl, VerificationStartResponseWhatsAppImpl)
+   *     VerificationStartResponseSmsImpl, VerificationStartResponseWhatsAppImpl,
+   *     VerificationStartResponseEmailImpl)
    */
   @Override
   public Object getActualInstance() {
@@ -553,5 +620,17 @@ public class VerificationStartResponseInternalImpl extends AbstractOpenApiSchema
   public VerificationStartResponseWhatsAppImpl getVerificationStartResponseWhatsAppImpl()
       throws ClassCastException {
     return (VerificationStartResponseWhatsAppImpl) super.getActualInstance();
+  }
+
+  /**
+   * Get the actual instance of `VerificationStartResponseEmailImpl`. If the actual instance is not
+   * `VerificationStartResponseEmailImpl`, the ClassCastException will be thrown.
+   *
+   * @return The actual instance of `VerificationStartResponseEmailImpl`
+   * @throws ClassCastException if the instance is not `VerificationStartResponseEmailImpl`
+   */
+  public VerificationStartResponseEmailImpl getVerificationStartResponseEmailImpl()
+      throws ClassCastException {
+    return (VerificationStartResponseEmailImpl) super.getActualInstance();
   }
 }

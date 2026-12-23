@@ -23,8 +23,8 @@ public interface VoiceSinchEventResponse {
    * </code>, <code>webhook</code>, <code>menu</code>, <code>gotoMenu</code>), while others return
    * immediately and run in parallel (<code>dial</code>, <code>messages</code>, <code>amd</code>,
    * <code>answer</code>, <code>hangup</code>, <code>startRecording</code>, <code>stopRecording
-   * </code>, <code>bridgeCall</code>, <code>stopMessages</code>). Each command's description
-   * specifies its behavior.
+   * </code>, <code>bridgeCall</code>, <code>stopMessages</code>, <code>sendDtmf</code>). Each
+   * command's description specifies its behavior.
    *
    * <p>Nesting scope: Commands that appear inside event handlers (e.g., <code>dial.events.onAnswer
    * </code>, <code>messages.events.onFinish</code>) form independent sequences and execute in their

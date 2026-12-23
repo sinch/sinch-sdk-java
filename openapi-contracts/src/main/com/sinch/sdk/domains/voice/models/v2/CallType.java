@@ -8,8 +8,8 @@ import java.util.stream.Stream;
 /**
  * The type of channel used for the call.
  *
- * <p>This value indicates what kind of endpoint the call is connected to (PSTN phone number or
- * WebSocket stream).
+ * <p>This value indicates what kind of endpoint the call is connected to: a phone number, a SIP
+ * endpoint, a stream or the Voice Relay service.
  */
 public class CallType extends EnumDynamic<String, CallType> {
 

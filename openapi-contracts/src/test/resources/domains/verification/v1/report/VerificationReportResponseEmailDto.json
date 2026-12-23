@@ -1,0 +1,6 @@
+{
+  "id": "the id",
+  "method": "email",
+  "status": "FAIL",
+  "reason": "Email message delivery failed"
+}

@@ -1,0 +1,5 @@
+{
+  "command": "bridgeCall",
+  "bridgeName": "bridge",
+  "callName": "incoming"
+}

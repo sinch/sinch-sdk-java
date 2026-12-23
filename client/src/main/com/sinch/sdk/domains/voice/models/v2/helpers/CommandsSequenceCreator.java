@@ -3,6 +3,7 @@ package com.sinch.sdk.domains.voice.models.v2.helpers;
 import com.sinch.sdk.domains.voice.models.v2.VoiceName;
 import com.sinch.sdk.domains.voice.models.v2.destination.CallDestination;
 import com.sinch.sdk.domains.voice.models.v2.svaml.SvamlCommand;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingDestination;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingDestinationType;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingOptions;
 import java.util.ArrayList;
@@ -74,6 +75,44 @@ public final class CommandsSequenceCreator {
    */
   public CommandsSequenceCreator bridgeCall(String name) {
     return command(Calls.bridgeCall(name));
+  }
+
+  /**
+   * Add a <code>bridgeCall</code> command for a named call leg
+   *
+   * @param name Name of the bridge
+   * @param callName Name of the call leg to add
+   * @return This creator
+   * @see Calls#bridgeCall(String, String)
+   * @since 2.6
+   */
+  public CommandsSequenceCreator bridgeCall(String name, String callName) {
+    return command(Calls.bridgeCall(name, callName));
+  }
+
+  /**
+   * Add a <code>sendDtmf</code> command for the current call leg
+   *
+   * @param sequence DTMF tones
+   * @return This creator
+   * @see Calls#sendDtmf(String)
+   * @since 2.6
+   */
+  public CommandsSequenceCreator sendDtmf(String sequence) {
+    return command(Calls.sendDtmf(sequence));
+  }
+
+  /**
+   * Add a <code>sendDtmf</code> command for a named call leg
+   *
+   * @param sequence DTMF tones
+   * @param callName Name of the call leg
+   * @return This creator
+   * @see Calls#sendDtmf(String, String)
+   * @since 2.6
+   */
+  public CommandsSequenceCreator sendDtmf(String sequence, String callName) {
+    return command(Calls.sendDtmf(sequence, callName));
   }
 
   /**
@@ -348,13 +387,44 @@ public final class CommandsSequenceCreator {
   /**
    * Add a <code>startRecording</code> command with no other field than its recording options
    *
+   * @param destination The storage the recording is delivered to
+   * @return This creator
+   * @see Recording#start(RecordingDestination)
+   * @since 2.6
+   */
+  public CommandsSequenceCreator recording(RecordingDestination destination) {
+    return command(Recording.start(destination).build());
+  }
+
+  /**
+   * Add a <code>startRecording</code> command
+   *
+   * @param destination The storage the recording is delivered to
+   * @param recording Lambda filling the other fields and the events
+   * @return This creator
+   * @see Recording#start(RecordingDestination)
+   * @since 2.6
+   */
+  public CommandsSequenceCreator recording(
+      RecordingDestination destination, Consumer<RecordingCreator> recording) {
+    RecordingCreator creator = Recording.start(destination);
+    Objects.requireNonNull(recording, "recording must not be null").accept(creator);
+    return command(creator.build());
+  }
+
+  /**
+   * Add a <code>startRecording</code> command with no other field than its recording options
+   *
    * @param destination Third party storage the recording is delivered to
    * @param url Destination URL
    * @param credentials Credentials to the third party storage
    * @return This creator
    * @see Recording#start(RecordingDestinationType, String, String)
    * @since 2.4
+   * @deprecated The API no longer accepts a string <code>destination</code>: use {@link
+   *     #recording(RecordingDestination)} instead.
    */
+  @Deprecated
   public CommandsSequenceCreator recording(
       RecordingDestinationType destination, String url, String credentials) {
     return command(Recording.start(destination, url, credentials).build());
@@ -370,7 +440,10 @@ public final class CommandsSequenceCreator {
    * @return This creator
    * @see Recording#start(RecordingDestinationType, String, String)
    * @since 2.4
+   * @deprecated The API no longer accepts a string <code>destination</code>: use {@link
+   *     #recording(RecordingDestination)} instead.
    */
+  @Deprecated
   public CommandsSequenceCreator recording(
       RecordingDestinationType destination,
       String url,

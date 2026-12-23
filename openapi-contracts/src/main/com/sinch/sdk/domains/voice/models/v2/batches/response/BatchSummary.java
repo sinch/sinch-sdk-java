@@ -54,7 +54,8 @@ public interface BatchSummary {
   Integer getInProgress();
 
   /**
-   * Number of call sessions that have completed successfully.
+   * Number of call sessions that have ended, whatever the result of their calls. Busy, rejected and
+   * failed calls are counted here too.
    *
    * <p>Field is required
    *
@@ -63,8 +64,8 @@ public interface BatchSummary {
   Integer getCompleted();
 
   /**
-   * Number of queued call sessions that were not initiated before the batch TTL ({@link
-   * #getTtlSeconds()}) elapsed and therefore expired.
+   * Number of queued call sessions that were never initiated, because the batch TTL ({@link
+   * #getTtlSeconds()}) elapsed or the batch was stopped.
    *
    * <p>Field is required
    *

@@ -145,4 +145,34 @@ class CallsTest extends HelpersBaseTest {
     Assertions.assertThatThrownBy(() -> Calls.hangup(null))
         .isInstanceOf(NullPointerException.class);
   }
+
+  @Test
+  void bridgeCallNamedLeg() throws JsonProcessingException, JSONException {
+    assertJson(
+        Calls.bridgeCall("support-queue", "customer"),
+        "{\"command\":\"bridgeCall\",\"bridgeName\":\"support-queue\","
+            + "\"callName\":\"customer\"}");
+  }
+
+  @Test
+  void sendDtmf() throws JsonProcessingException, JSONException {
+    assertJson(Calls.sendDtmf("1234#"), "{\"command\":\"sendDtmf\",\"sequence\":\"1234#\"}");
+  }
+
+  @Test
+  void sendDtmfNamedLeg() throws JsonProcessingException, JSONException {
+    assertJson(
+        Calls.sendDtmf("ww1#", "customer"),
+        "{\"command\":\"sendDtmf\",\"sequence\":\"ww1#\",\"callName\":\"customer\"}");
+  }
+
+  @Test
+  void rejectsNullValuesOfNewCommands() {
+    Assertions.assertThatThrownBy(() -> Calls.sendDtmf(null))
+        .isInstanceOf(NullPointerException.class);
+    Assertions.assertThatThrownBy(() -> Calls.sendDtmf("1", null))
+        .isInstanceOf(NullPointerException.class);
+    Assertions.assertThatThrownBy(() -> Calls.bridgeCall("queue", null))
+        .isInstanceOf(NullPointerException.class);
+  }
 }

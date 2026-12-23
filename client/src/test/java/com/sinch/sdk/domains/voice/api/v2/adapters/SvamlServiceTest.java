@@ -21,6 +21,7 @@ import com.sinch.sdk.core.http.URLPathUtils;
 import com.sinch.sdk.core.models.ServerConfiguration;
 import com.sinch.sdk.domains.voice.api.v2.SvamlService;
 import com.sinch.sdk.domains.voice.models.v2.svaml.request.DescribeSvamlRequestDtoTest;
+import com.sinch.sdk.domains.voice.models.v2.svaml.request.ValidateSvamlBatchRequestDtoTest;
 import com.sinch.sdk.domains.voice.models.v2.svaml.request.ValidateSvamlRequestDtoTest;
 import com.sinch.sdk.domains.voice.models.v2.svaml.response.SvamlDescriptionResponse;
 import com.sinch.sdk.domains.voice.models.v2.svaml.response.SvamlDescriptionResponseDtoTest;
@@ -57,6 +58,9 @@ public class SvamlServiceTest extends BaseTest {
 
   @GivenTextResource("/domains/voice/v2/svaml/request/ValidateSvamlRequestDto.json")
   String jsonValidateSvamlRequestDto;
+
+  @GivenTextResource("/domains/voice/v2/svaml/request/ValidateSvamlBatchRequestDto.json")
+  String jsonValidateSvamlBatchRequestDto;
 
   @GivenTextResource("/domains/voice/v2/svaml/response/ValidateSvamlResponseDto.json")
   String jsonValidateSvamlResponseDto;
@@ -124,11 +128,12 @@ public class SvamlServiceTest extends BaseTest {
   }
 
   @Test
+  @SuppressWarnings("deprecation")
   void validate() throws ApiException {
 
     HttpRequest httpRequest =
         new HttpRequest(
-            "/v2/projects/" + URLPathUtils.encodePathSegment(PROJECT_ID) + "/svaml/validate",
+            "/v2/projects/" + URLPathUtils.encodePathSegment(PROJECT_ID) + "/svaml/validate/calls",
             HttpMethod.POST,
             Collections.emptyList(),
             jsonValidateSvamlRequestDto,
@@ -154,6 +159,87 @@ public class SvamlServiceTest extends BaseTest {
   }
 
   @Test
+  void validateCall() throws ApiException {
+
+    HttpRequest httpRequest =
+        new HttpRequest(
+            "/v2/projects/" + URLPathUtils.encodePathSegment(PROJECT_ID) + "/svaml/validate/calls",
+            HttpMethod.POST,
+            Collections.emptyList(),
+            jsonValidateSvamlRequestDto,
+            Collections.emptyMap(),
+            ACCEPTS,
+            Collections.singletonList(HttpContentType.APPLICATION_JSON),
+            AUTH_NAMES);
+    HttpResponse httpResponse =
+        new HttpResponse(
+            200, null, Collections.emptyMap(), jsonValidateSvamlResponseDto.getBytes());
+
+    when(httpClient.invokeAPI(
+            eq(serverConfiguration),
+            eq(authManagers),
+            argThat(new HttpRequestMatcher(httpRequest))))
+        .thenReturn(httpResponse);
+
+    ValidateSvamlResponse response =
+        service.validateCall(ValidateSvamlRequestDtoTest.expectedValidateSvamlRequest);
+
+    TestHelpers.recursiveEquals(
+        response, ValidateSvamlResponseDtoTest.expectedValidateSvamlResponse);
+  }
+
+  @Test
+  void validateBatch() throws ApiException {
+
+    HttpRequest httpRequest =
+        new HttpRequest(
+            "/v2/projects/"
+                + URLPathUtils.encodePathSegment(PROJECT_ID)
+                + "/svaml/validate/batches",
+            HttpMethod.POST,
+            Collections.emptyList(),
+            jsonValidateSvamlBatchRequestDto,
+            Collections.emptyMap(),
+            ACCEPTS,
+            Collections.singletonList(HttpContentType.APPLICATION_JSON),
+            AUTH_NAMES);
+    HttpResponse httpResponse =
+        new HttpResponse(
+            200, null, Collections.emptyMap(), jsonValidateSvamlResponseDto.getBytes());
+
+    when(httpClient.invokeAPI(
+            eq(serverConfiguration),
+            eq(authManagers),
+            argThat(new HttpRequestMatcher(httpRequest))))
+        .thenReturn(httpResponse);
+
+    ValidateSvamlResponse response =
+        service.validateBatch(ValidateSvamlBatchRequestDtoTest.expectedValidateSvamlBatchRequest);
+
+    TestHelpers.recursiveEquals(
+        response, ValidateSvamlResponseDtoTest.expectedValidateSvamlResponse);
+  }
+
+  @Test
+  void validateCallMissingRequestThrows() {
+
+    ApiException thrown =
+        Assertions.assertThrows(ApiException.class, () -> service.validateCall(null));
+
+    Assertions.assertEquals(400, thrown.getCode());
+  }
+
+  @Test
+  void validateBatchMissingRequestThrows() {
+
+    ApiException thrown =
+        Assertions.assertThrows(ApiException.class, () -> service.validateBatch(null));
+
+    Assertions.assertEquals(400, thrown.getCode());
+  }
+
+  @Test
+  @SuppressWarnings("deprecation")
   void validateMissingRequestThrows() {
 
     ApiException thrown = Assertions.assertThrows(ApiException.class, () -> service.validate(null));
@@ -162,6 +248,7 @@ public class SvamlServiceTest extends BaseTest {
   }
 
   @Test
+  @SuppressWarnings("deprecation")
   void validateMissingProjectIdThrows() {
 
     SvamlService serviceWithoutProjectId =
