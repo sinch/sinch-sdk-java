@@ -24,6 +24,7 @@ All notable changes to the **Sinch Java SDK** are documented in this file.
 - **[feature]** Sinch Events: new `channelMetadata` field with additional metadata provided by the channel
 - **[feature]** `EventDestinationTrigger`: new `MESSAGE_OBSERVED` value
 - **[feature]** `MessageObservedEvent`: new Sinch Event, for business messages sent outside Conversation API
+- **[feature]** `ThreadControlEvent`: new app event to pass, take or release a WhatsApp thread
 
 ### Verification
 - **[feature]** `VerificationMethod`: new `EMAIL` value, for Email verification (Private Preview)
