@@ -8,7 +8,8 @@ import com.sinch.sdk.domains.voice.models.v2.services.CallBehavior;
 public interface CreateServiceRequest {
 
   /**
-   * Voice service name. No leading or trailing whitespaces allowed.
+   * Voice service name, unique within the project. No leading or trailing whitespace allowed.
+   * Creating or renaming a service to a name that's already used returns <code>409</code>.
    *
    * <p>Field is required
    *
@@ -43,6 +44,11 @@ public interface CreateServiceRequest {
    * recognize retries of the same request. If a request with the same key is received within 10
    * minutes, the server returns the cached response from the original request. Using a random UUID
    * (v4) is strongly recommended.
+   *
+   * <p>If the original request is still being processed, the retry returns <code>409</code> with
+   * the <code>idempotency-conflict</code> error; retry it again later. Keys are kept in the region
+   * that handled the request, so a retry is recognized when it reaches the same region. During a
+   * regional failover, keys are copied to the region that takes over.
    *
    * <p>Sent as the <code>Idempotency-Key</code> header. If not set, the SDK generates one for the
    * call and sends it again on the retries of that call. Set your own key if you need to retry the

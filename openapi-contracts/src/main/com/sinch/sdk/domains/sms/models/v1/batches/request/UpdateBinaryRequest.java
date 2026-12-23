@@ -31,8 +31,8 @@ public interface UpdateBinaryRequest extends UpdateBatchRequest {
   String getFrom();
 
   /**
-   * SMS in <a href="https://community.sinch.com/t5/Glossary/Binary-SMS/ta-p/7470">binary</a>
-   * format.
+   * SMS in <a
+   * href="https://support.sinch.com/hc/en-us/articles/52088939246995-Binary-SMS">binary</a> format.
    */
   public class TypeEnum extends EnumDynamic<String, TypeEnum> {
     public static final TypeEnum MT_BINARY = new TypeEnum("mt_binary");

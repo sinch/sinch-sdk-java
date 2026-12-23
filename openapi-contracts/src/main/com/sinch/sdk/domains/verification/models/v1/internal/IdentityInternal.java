@@ -17,18 +17,23 @@ import java.util.Arrays;
 import java.util.stream.Stream;
 
 /**
- * Specifies the type of endpoint that will be verified and the particular endpoint. <code>number
- * </code> is currently the only supported endpoint type.
+ * Specifies the type of endpoint that will be verified and the particular endpoint. Email
+ * verification uses the <code>email</code> type; all other methods use the <code>number</code>
+ * type.
  */
 @JsonDeserialize(builder = IdentityInternalImpl.Builder.class)
 public interface IdentityInternal {
 
-  /** Currently only <code>number</code> type is supported. */
+  /**
+   * The type of the endpoint. Use <code>email</code> for Email verification and <code>number
+   * </code> for all other methods.
+   */
   public class TypeEnum extends EnumDynamic<String, TypeEnum> {
     public static final TypeEnum NUMBER = new TypeEnum("number");
+    public static final TypeEnum EMAIL = new TypeEnum("email");
 
     private static final EnumSupportDynamic<String, TypeEnum> ENUM_SUPPORT =
-        new EnumSupportDynamic<>(TypeEnum.class, TypeEnum::new, Arrays.asList(NUMBER));
+        new EnumSupportDynamic<>(TypeEnum.class, TypeEnum::new, Arrays.asList(NUMBER, EMAIL));
 
     private TypeEnum(String value) {
       super(value);
@@ -48,7 +53,8 @@ public interface IdentityInternal {
   }
 
   /**
-   * Currently only <code>number</code> type is supported.
+   * The type of the endpoint. Use <code>email</code> for Email verification and <code>number
+   * </code> for all other methods.
    *
    * <p>Field is required
    *
@@ -58,8 +64,8 @@ public interface IdentityInternal {
 
   /**
    * For type <code>number</code> use an <a
-   * href="https://community.sinch.com/t5/Glossary/E-164/ta-p/7537">E.164</a>-compatible phone
-   * number.
+   * href="https://support.sinch.com/hc/en-us/articles/52299961578771-E-164">E.164</a>-compatible
+   * phone number. For type <code>email</code> use the email address.
    *
    * <p>Field is required
    *

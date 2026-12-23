@@ -15,8 +15,14 @@ public class BridgeCallCommandDtoTest extends BaseTest {
   public static final BridgeCallCommand expectedBridgeCallCommand =
       BridgeCallCommand.builder().setBridgeName("bridge").build();
 
+  public static final BridgeCallCommand expectedBridgeCallCommandWithCallName =
+      BridgeCallCommand.builder().setBridgeName("bridge").setCallName("incoming").build();
+
   @GivenTextResource("/domains/voice/v2/svaml/calls/BridgeCallCommandDto.json")
   String jsonBridgeCallCommand;
+
+  @GivenTextResource("/domains/voice/v2/svaml/calls/BridgeCallCommandWithCallNameDto.json")
+  String jsonBridgeCallCommandWithCallName;
 
   @Test
   void serialize() throws JsonProcessingException, JSONException {
@@ -36,5 +42,21 @@ public class BridgeCallCommandDtoTest extends BaseTest {
   @Test
   void of() {
     TestHelpers.recursiveEquals(BridgeCallCommand.of("bridge"), expectedBridgeCallCommand);
+  }
+
+  @Test
+  void serializeWithCallName() throws JsonProcessingException, JSONException {
+    String serializedString =
+        objectMapper.writeValueAsString(expectedBridgeCallCommandWithCallName);
+
+    JSONAssert.assertEquals(jsonBridgeCallCommandWithCallName, serializedString, true);
+  }
+
+  @Test
+  void deserializeWithCallName() throws JsonProcessingException {
+    BridgeCallCommand deserialized =
+        objectMapper.readValue(jsonBridgeCallCommandWithCallName, BridgeCallCommand.class);
+
+    TestHelpers.recursiveEquals(deserialized, expectedBridgeCallCommandWithCallName);
   }
 }

@@ -20,7 +20,8 @@ public interface ServiceResponse {
   String getServiceId();
 
   /**
-   * The secret of the service used.
+   * The secret that signs the webhook requests sent for this service. See <em>Request signing</em>
+   * on the Call webhook operation. Keep it confidential.
    *
    * <p>Field is required
    *
@@ -58,7 +59,7 @@ public interface ServiceResponse {
   Instant getUpdateTime();
 
   /**
-   * Voice service name. No leading or trailing whitespaces allowed.
+   * Voice service name, unique within the project.
    *
    * <p>Field is required
    *

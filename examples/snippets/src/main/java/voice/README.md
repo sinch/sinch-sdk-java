@@ -29,6 +29,7 @@ See main [README.md](../../../../README.md) for how to execute snippets
     - [voice/v2/calls/List](./v2/calls/List.java)
     - [voice/v2/calls/InteractByCallId](./v2/calls/InteractByCallId.java)
     - [voice/v2/calls/InteractByCallName](./v2/calls/InteractByCallName.java)
+    - [voice/v2/calls/logs/List](./v2/calls/logs/List.java)
   - Batches
     - [voice/v2/batches/Start](./v2/batches/Start.java)
     - [voice/v2/batches/Get](./v2/batches/Get.java)
@@ -45,3 +46,5 @@ See main [README.md](../../../../README.md) for how to execute snippets
   - Svaml
     - [voice/v2/svaml/Describe](./v2/svaml/Describe.java)
     - [voice/v2/svaml/Validate](./v2/svaml/Validate.java)
+    - [voice/v2/svaml/ValidateCall](./v2/svaml/ValidateCall.java)
+    - [voice/v2/svaml/ValidateBatch](./v2/svaml/ValidateBatch.java)

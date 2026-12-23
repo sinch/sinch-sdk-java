@@ -48,10 +48,19 @@ public class SinchEventType extends EnumDynamic<String, SinchEventType> {
   public static final SinchEventType CALL_AMD_BEEP = new SinchEventType("call.amd.beep");
 
   /**
+   * Triggered when answering machine detection determines that a machine answered the call, but no
+   * voicemail beep is detected.
+   */
+  public static final SinchEventType CALL_AMD_NO_BEEP = new SinchEventType("call.amd.no_beep");
+
+  /**
    * Triggered when answering machine detection cannot determine whether a human, machine, or beep
    * was detected.
    */
   public static final SinchEventType CALL_AMD_UNKNOWN = new SinchEventType("call.amd.unknown");
+
+  /** Triggered when answering machine detection fails and no result can be produced. */
+  public static final SinchEventType CALL_AMD_FAILED = new SinchEventType("call.amd.failed");
 
   /** Triggered when all messages in a <code>messages</code> sequence have finished playing. */
   public static final SinchEventType CALL_MESSAGE_FINISHED =
@@ -93,7 +102,9 @@ public class SinchEventType extends EnumDynamic<String, SinchEventType> {
               CALL_AMD_HUMAN,
               CALL_AMD_MACHINE,
               CALL_AMD_BEEP,
+              CALL_AMD_NO_BEEP,
               CALL_AMD_UNKNOWN,
+              CALL_AMD_FAILED,
               CALL_MESSAGE_FINISHED,
               CALL_RECORDING_FINISHED,
               CALL_RECORDING_FAILED,

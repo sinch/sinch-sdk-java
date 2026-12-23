@@ -6,8 +6,8 @@ import java.util.Arrays;
 import java.util.stream.Stream;
 
 /**
- * Displays the reason why a verification has <code>FAILED</code>, was <code>DENIED</code>, or was
- * <code>ABORTED</code>.
+ * Displays the reason why a verification has the status <code>FAIL</code>, <code>DENIED</code>,
+ * <code>ABORTED</code>, or <code>ERROR</code>.
  */
 public class VerificationStatusReason extends EnumDynamic<String, VerificationStatusReason> {
 
@@ -64,6 +64,25 @@ public class VerificationStatusReason extends EnumDynamic<String, VerificationSt
   public static final VerificationStatusReason HUNG_UP_WITHOUT_ENTERING_VALID_CODE =
       new VerificationStatusReason("Hung up without entering valid code");
 
+  /**
+   * The verification email couldn't be delivered, or the recipient marked it as spam or
+   * unsubscribed.
+   */
+  public static final VerificationStatusReason EMAIL_MESSAGE_DELIVERY_FAILED =
+      new VerificationStatusReason("Email message delivery failed");
+
+  /** Mailgun address validation found that the email address can't receive email. */
+  public static final VerificationStatusReason MAILGUN_EMAIL_VALIDATION_FAILED =
+      new VerificationStatusReason("Mailgun email validation failed");
+
+  /**
+   * The email sender couldn't be resolved. Either <code>emailOptions.from</code> was set while your
+   * application uses the Sinch Mailgun account, no default sender is configured for your
+   * application, or the sender address is invalid.
+   */
+  public static final VerificationStatusReason EMAIL_FROM_ADDRESS_IS_NOT_A_VALID_EMAIL_ADDRESS =
+      new VerificationStatusReason("Email from address is not a valid email address");
+
   private static final EnumSupportDynamic<String, VerificationStatusReason> ENUM_SUPPORT =
       new EnumSupportDynamic<>(
           VerificationStatusReason.class,
@@ -82,7 +101,10 @@ public class VerificationStatusReason extends EnumDynamic<String, VerificationSt
               INVALID_CLI,
               INVALID_CODE,
               EXPIRED,
-              HUNG_UP_WITHOUT_ENTERING_VALID_CODE));
+              HUNG_UP_WITHOUT_ENTERING_VALID_CODE,
+              EMAIL_MESSAGE_DELIVERY_FAILED,
+              MAILGUN_EMAIL_VALIDATION_FAILED,
+              EMAIL_FROM_ADDRESS_IS_NOT_A_VALID_EMAIL_ADDRESS));
 
   private VerificationStatusReason(String value) {
     super(value);

@@ -1,0 +1,13 @@
+{
+  "aws": {
+    "url": "s3://voice-recordings-prod/calls",
+    "credentials": {
+      "type": "ACCESS_KEY_PAIR",
+      "accessKeyPair": {
+        "accessKey": "AKIAIOSFODNN7EXAMPLE",
+        "secretKey": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+      }
+    },
+    "region": "eu-central-1"
+  }
+}

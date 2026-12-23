@@ -5,8 +5,10 @@ import com.sinch.sdk.domains.voice.models.v2.VoiceName;
 import com.sinch.sdk.domains.voice.models.v2.calls.request.StartCallRequest;
 import com.sinch.sdk.domains.voice.models.v2.svaml.SvamlCommand;
 import com.sinch.sdk.domains.voice.models.v2.svaml.menu.MenuCommand;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingDestination;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingDestinationType;
 import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingFormatType;
+import com.sinch.sdk.domains.voice.models.v2.svaml.recording.RecordingHttpsDestination;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
@@ -375,5 +377,38 @@ class CommandsSequenceCreatorTest extends HelpersBaseTest {
     Assertions.assertThatThrownBy(
             () -> CommandsSequenceCreator.create().command((SvamlCommand) null))
         .isInstanceOf(NullPointerException.class);
+  }
+
+  @Test
+  void sendDtmfAndNamedBridgeCall() throws JsonProcessingException, JSONException {
+    assertJson(
+        CommandsSequenceCreator.create()
+            .sendDtmf("1#")
+            .sendDtmf("2#", "customer")
+            .bridgeCall("queue", "customer")
+            .build(),
+        "[{\"command\":\"sendDtmf\",\"sequence\":\"1#\"},"
+            + "{\"command\":\"sendDtmf\",\"sequence\":\"2#\",\"callName\":\"customer\"},"
+            + "{\"command\":\"bridgeCall\",\"bridgeName\":\"queue\","
+            + "\"callName\":\"customer\"}]");
+  }
+
+  @Test
+  void recordingWithDestination() throws JsonProcessingException, JSONException {
+    RecordingDestination destination =
+        RecordingDestination.builder()
+            .setHttps(RecordingHttpsDestination.builder().setUrl("https://rec.example.com").build())
+            .build();
+
+    assertJson(
+        CommandsSequenceCreator.create()
+            .recording(destination)
+            .recording(destination, recording -> recording.name("second"))
+            .build(),
+        "[{\"command\":\"startRecording\",\"recordingOptions\":{\"destination\":"
+            + "{\"https\":{\"url\":\"https://rec.example.com\"}}}},"
+            + "{\"command\":\"startRecording\",\"recordingName\":\"second\","
+            + "\"recordingOptions\":{\"destination\":"
+            + "{\"https\":{\"url\":\"https://rec.example.com\"}}}}]");
   }
 }

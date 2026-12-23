@@ -29,8 +29,8 @@ public interface AvailableNumberService {
    * supporting documentation is required.
    *
    * @param phoneNumber Output only. The phone number in
-   *     [E.164](https://community.sinch.com/t5/Glossary/E-164/ta-p/7537) format with leading
-   *     &#x60;+&#x60;. (required)
+   *     [E.164](https://support.sinch.com/hc/en-us/articles/52299961578771-E-164) format with
+   *     leading &#x60;+&#x60;. (required)
    * @return AvailableNumber
    * @throws ApiException if fails to make API call
    */
@@ -47,8 +47,8 @@ public interface AvailableNumberService {
    * messaging, do not add the &#x60;voiceConfiguration&#x60; object or it will result in an error.
    *
    * @param phoneNumber Output only. The phone number in
-   *     [E.164](https://community.sinch.com/t5/Glossary/E-164/ta-p/7537) format with leading
-   *     &#x60;+&#x60;. (required)
+   *     [E.164](https://support.sinch.com/hc/en-us/articles/52299961578771-E-164) format with
+   *     leading &#x60;+&#x60;. (required)
    * @param availableNumberRentRequest The request to rent a number. (required)
    * @return ActiveNumber
    * @throws ApiException if fails to make API call

@@ -25,7 +25,7 @@ public interface TtsCalloutInternal {
   /**
    * The number that will be displayed as the incoming caller. To set your own CLI, you may use your
    * verified number or your Dashboard number. The number must be in <a
-   * href="https://community.sinch.com/t5/Glossary/E-164/ta-p/7537">E.164</a> format.
+   * href="https://support.sinch.com/hc/en-us/articles/52299961578771-E-164">E.164</a> format.
    *
    * @return cli
    */

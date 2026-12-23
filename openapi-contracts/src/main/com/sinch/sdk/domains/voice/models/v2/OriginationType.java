@@ -8,7 +8,8 @@ import java.util.stream.Stream;
 /**
  * Indicates the origin/source of the call.
  *
- * <p>This describes <b>how the call was initiated</b> (PSTN or via the API).
+ * <p>This describes <b>how the call was initiated</b>: from the telephone network, from a SIP trunk
+ * or through the API.
  */
 public class OriginationType extends EnumDynamic<String, OriginationType> {
 

@@ -16,6 +16,7 @@ import com.fasterxml.jackson.databind.deser.std.StdDeserializer;
 import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import com.sinch.sdk.core.models.AbstractOpenApiSchema;
 import com.sinch.sdk.core.utils.databind.JSONNavigator;
+import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponseEmailImpl;
 import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponseFlashCallImpl;
 import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponsePhoneCallImpl;
 import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponseSmsImpl;
@@ -111,13 +112,18 @@ public class VerificationReportResponseInternalImpl extends AbstractOpenApiSchem
                   .readValueAs(VerificationReportResponseWhatsAppImpl.class);
           newVerificationReportResponseInternalImpl.setActualInstance(deserialized);
           return newVerificationReportResponseInternalImpl;
+        case "email":
+          deserialized =
+              tree.traverse(jp.getCodec()).readValueAs(VerificationReportResponseEmailImpl.class);
+          newVerificationReportResponseInternalImpl.setActualInstance(deserialized);
+          return newVerificationReportResponseInternalImpl;
         default:
           log.log(
               Level.WARNING,
               String.format(
                   "Failed to lookup discriminator value `%s` for"
                       + " VerificationReportResponseInternalImpl. Possible values: callout"
-                      + " flashcall sms whatsapp",
+                      + " flashcall sms whatsapp email",
                   discriminatorValue));
       }
 
@@ -308,6 +314,51 @@ public class VerificationReportResponseInternalImpl extends AbstractOpenApiSchem
             e);
       }
 
+      // deserialize VerificationReportResponseEmailImpl
+      try {
+        boolean attemptParsing = true;
+        // ensure that we respect type coercion as set on the client ObjectMapper
+        if (VerificationReportResponseEmailImpl.class.equals(Integer.class)
+            || VerificationReportResponseEmailImpl.class.equals(Long.class)
+            || VerificationReportResponseEmailImpl.class.equals(Float.class)
+            || VerificationReportResponseEmailImpl.class.equals(Double.class)
+            || VerificationReportResponseEmailImpl.class.equals(Boolean.class)
+            || VerificationReportResponseEmailImpl.class.equals(String.class)) {
+          attemptParsing = typeCoercion;
+          if (!attemptParsing) {
+            attemptParsing |=
+                ((VerificationReportResponseEmailImpl.class.equals(Integer.class)
+                        || VerificationReportResponseEmailImpl.class.equals(Long.class))
+                    && token == JsonToken.VALUE_NUMBER_INT);
+            attemptParsing |=
+                ((VerificationReportResponseEmailImpl.class.equals(Float.class)
+                        || VerificationReportResponseEmailImpl.class.equals(Double.class))
+                    && token == JsonToken.VALUE_NUMBER_FLOAT);
+            attemptParsing |=
+                (VerificationReportResponseEmailImpl.class.equals(Boolean.class)
+                    && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
+            attemptParsing |=
+                (VerificationReportResponseEmailImpl.class.equals(String.class)
+                    && token == JsonToken.VALUE_STRING);
+          }
+        }
+        if (attemptParsing) {
+          deserialized =
+              tree.traverse(jp.getCodec()).readValueAs(VerificationReportResponseEmailImpl.class);
+          // TODO: there is no validation against JSON schema constraints
+          // (min, max, enum, pattern...), this does not perform a strict JSON
+          // validation, which means the 'match' count may be higher than it should be.
+          match++;
+          log.log(Level.FINER, "Input data matches schema 'VerificationReportResponseEmailImpl'");
+        }
+      } catch (Exception e) {
+        // deserialization failed, continue
+        log.log(
+            Level.FINER,
+            "Input data does not match schema 'VerificationReportResponseEmailImpl'",
+            e);
+      }
+
       if (match == 1) {
         VerificationReportResponseInternalImpl ret = new VerificationReportResponseInternalImpl();
         ret.setActualInstance(deserialized);
@@ -356,6 +407,11 @@ public class VerificationReportResponseInternalImpl extends AbstractOpenApiSchem
     setActualInstance(o);
   }
 
+  public VerificationReportResponseInternalImpl(VerificationReportResponseEmailImpl o) {
+    super("oneOf", Boolean.FALSE);
+    setActualInstance(o);
+  }
+
   static {
     schemas.put(
         "VerificationReportResponseFlashCallImpl", VerificationReportResponseFlashCallImpl.class);
@@ -364,6 +420,7 @@ public class VerificationReportResponseInternalImpl extends AbstractOpenApiSchem
     schemas.put("VerificationReportResponseSmsImpl", VerificationReportResponseSmsImpl.class);
     schemas.put(
         "VerificationReportResponseWhatsAppImpl", VerificationReportResponseWhatsAppImpl.class);
+    schemas.put("VerificationReportResponseEmailImpl", VerificationReportResponseEmailImpl.class);
     JSONNavigator.registerDescendants(
         VerificationReportResponseInternalImpl.class, Collections.unmodifiableMap(schemas));
     // Initialize and register the discriminator mappings.
@@ -372,6 +429,7 @@ public class VerificationReportResponseInternalImpl extends AbstractOpenApiSchem
     mappings.put("flashcall", VerificationReportResponseFlashCallImpl.class);
     mappings.put("sms", VerificationReportResponseSmsImpl.class);
     mappings.put("whatsapp", VerificationReportResponseWhatsAppImpl.class);
+    mappings.put("email", VerificationReportResponseEmailImpl.class);
     mappings.put("VerificationReportResponse", VerificationReportResponseInternalImpl.class);
     JSONNavigator.registerDiscriminator(
         VerificationReportResponseInternalImpl.class, "method", mappings);
@@ -386,7 +444,7 @@ public class VerificationReportResponseInternalImpl extends AbstractOpenApiSchem
    * Set the instance that matches the oneOf child schema, check the instance parameter is valid
    * against the oneOf child schemas: VerificationReportResponseFlashCallImpl,
    * VerificationReportResponsePhoneCallImpl, VerificationReportResponseSmsImpl,
-   * VerificationReportResponseWhatsAppImpl
+   * VerificationReportResponseWhatsAppImpl, VerificationReportResponseEmailImpl
    *
    * <p>It could be an instance of the 'oneOf' schemas. The oneOf child schemas may themselves be a
    * composed schema (allOf, anyOf, oneOf).
@@ -416,21 +474,27 @@ public class VerificationReportResponseInternalImpl extends AbstractOpenApiSchem
       super.setActualInstance(instance);
       return;
     }
+    if (JSONNavigator.isInstanceOf(
+        VerificationReportResponseEmailImpl.class, instance, new HashSet<Class<?>>())) {
+      super.setActualInstance(instance);
+      return;
+    }
 
     throw new RuntimeException(
         "Invalid instance type. Must be VerificationReportResponseFlashCallImpl,"
             + " VerificationReportResponsePhoneCallImpl, VerificationReportResponseSmsImpl,"
-            + " VerificationReportResponseWhatsAppImpl");
+            + " VerificationReportResponseWhatsAppImpl,"
+            + " VerificationReportResponseEmailImpl");
   }
 
   /**
    * Get the actual instance, which can be the following: VerificationReportResponseFlashCallImpl,
    * VerificationReportResponsePhoneCallImpl, VerificationReportResponseSmsImpl,
-   * VerificationReportResponseWhatsAppImpl
+   * VerificationReportResponseWhatsAppImpl, VerificationReportResponseEmailImpl
    *
    * @return The actual instance (VerificationReportResponseFlashCallImpl,
    *     VerificationReportResponsePhoneCallImpl, VerificationReportResponseSmsImpl,
-   *     VerificationReportResponseWhatsAppImpl)
+   *     VerificationReportResponseWhatsAppImpl, VerificationReportResponseEmailImpl)
    */
   @Override
   public Object getActualInstance() {
@@ -483,5 +547,17 @@ public class VerificationReportResponseInternalImpl extends AbstractOpenApiSchem
   public VerificationReportResponseWhatsAppImpl getVerificationReportResponseWhatsAppImpl()
       throws ClassCastException {
     return (VerificationReportResponseWhatsAppImpl) super.getActualInstance();
+  }
+
+  /**
+   * Get the actual instance of `VerificationReportResponseEmailImpl`. If the actual instance is not
+   * `VerificationReportResponseEmailImpl`, the ClassCastException will be thrown.
+   *
+   * @return The actual instance of `VerificationReportResponseEmailImpl`
+   * @throws ClassCastException if the instance is not `VerificationReportResponseEmailImpl`
+   */
+  public VerificationReportResponseEmailImpl getVerificationReportResponseEmailImpl()
+      throws ClassCastException {
+    return (VerificationReportResponseEmailImpl) super.getActualInstance();
   }
 }

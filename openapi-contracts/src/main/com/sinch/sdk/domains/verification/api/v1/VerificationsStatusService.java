@@ -11,6 +11,7 @@
 package com.sinch.sdk.domains.verification.api.v1;
 
 import com.sinch.sdk.core.exceptions.ApiException;
+import com.sinch.sdk.domains.verification.models.v1.EmailIdentity;
 import com.sinch.sdk.domains.verification.models.v1.NumberIdentity;
 import com.sinch.sdk.domains.verification.models.v1.VerificationMethod;
 import com.sinch.sdk.domains.verification.models.v1.status.response.VerificationStatusResponse;
@@ -31,16 +32,29 @@ public interface VerificationsStatusService {
   VerificationStatusResponse getById(String id) throws ApiException;
 
   /**
-   * Queries the verification result by sending the verification Identity (usually a phone number)
-   * and its method. With this query you can get the result of a verification.
+   * Queries the verification result by sending the verification Identity (a phone number) and its
+   * method. With this query you can get the result of a verification.
    *
-   * @param identity Currently <b>Only</b> {@link
-   *     com.sinch.sdk.domains.verification.models.v1.NumberIdentity} is supported
+   * @param identity Number identity used to start the verification
    * @param method Method used for verification
    * @return Verification status response
    * @since 1.1
    */
   VerificationStatusResponse getByIdentity(NumberIdentity identity, VerificationMethod method);
+
+  /**
+   * Queries the verification result by sending the verification Identity (an email address) and its
+   * method. With this query you can get the result of a verification.
+   *
+   * @param identity Email identity used to start the verification
+   * @param method Method used for verification ({@link
+   *     com.sinch.sdk.domains.verification.models.v1.VerificationMethod#EMAIL})
+   * @return Verification status response
+   * @apiNote Email verification is in Private Preview. If you want to use email verification,
+   *     please contact your account manager.
+   * @since 2.6
+   */
+  VerificationStatusResponse getByIdentity(EmailIdentity identity, VerificationMethod method);
 
   /**
    * Get verification by Reference

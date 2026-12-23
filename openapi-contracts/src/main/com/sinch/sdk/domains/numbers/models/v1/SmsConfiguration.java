@@ -35,8 +35,10 @@ public interface SmsConfiguration {
 
   /**
    * Only for US phone numbers. This <code>campaignId</code> is required to send SMS traffic to US;
-   * click <a href="https://community.sinch.com/t5/10DLC/What-is-10DLC/ta-p/7845">here</a> to read
-   * more about 10DLC A2P messaging. So, it is the current campaign ID for this number. The <code>
+   * click <a
+   * href="https://support.sinch.com/hc/en-us/articles/55657448023443-What-is-10DLC">here</a> to
+   * read more about 10DLC A2P messaging. So, it is the current campaign ID for this number. The
+   * <code>
    * campaignId</code> is found on your TCR platform.
    *
    * @return campaignId

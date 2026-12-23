@@ -23,13 +23,16 @@ import com.sinch.sdk.core.http.HttpStatus;
 import com.sinch.sdk.core.http.URLParameter;
 import com.sinch.sdk.core.http.URLPathUtils;
 import com.sinch.sdk.core.models.ServerConfiguration;
+import com.sinch.sdk.domains.verification.models.v1.EmailIdentity;
 import com.sinch.sdk.domains.verification.models.v1.NumberIdentity;
 import com.sinch.sdk.domains.verification.models.v1.report.request.VerificationReportRequest;
+import com.sinch.sdk.domains.verification.models.v1.report.request.VerificationReportRequestEmail;
 import com.sinch.sdk.domains.verification.models.v1.report.request.VerificationReportRequestFlashCall;
 import com.sinch.sdk.domains.verification.models.v1.report.request.VerificationReportRequestPhoneCall;
 import com.sinch.sdk.domains.verification.models.v1.report.request.VerificationReportRequestSms;
 import com.sinch.sdk.domains.verification.models.v1.report.request.VerificationReportRequestWhatsApp;
 import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponse;
+import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponseEmail;
 import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponseFlashCall;
 import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponsePhoneCall;
 import com.sinch.sdk.domains.verification.models.v1.report.response.VerificationReportResponseSms;
@@ -134,11 +137,15 @@ public class VerificationsReportServiceImpl
   }
 
   private VerificationReportResponse reportVerificationByIdentity(
-      String endpoint, VerificationReportRequest verificationReportRequest) throws ApiException {
+      String identityType, String endpoint, VerificationReportRequest verificationReportRequest)
+      throws ApiException {
 
     LOGGER.finest(
         "[reportVerificationByIdentity]"
             + " "
+            + "identityType: "
+            + identityType
+            + ", "
             + "endpoint: "
             + endpoint
             + ", "
@@ -146,7 +153,8 @@ public class VerificationsReportServiceImpl
             + verificationReportRequest);
 
     HttpRequest httpRequest =
-        reportVerificationByIdentityRequestBuilder(endpoint, verificationReportRequest);
+        reportVerificationByIdentityRequestBuilder(
+            identityType, endpoint, verificationReportRequest);
     HttpResponse response =
         httpClient.invokeAPI(
             this.serverConfiguration, this.authManagersByOasSecuritySchemes, httpRequest);
@@ -164,7 +172,15 @@ public class VerificationsReportServiceImpl
   }
 
   private HttpRequest reportVerificationByIdentityRequestBuilder(
-      String endpoint, VerificationReportRequest verificationReportRequest) throws ApiException {
+      String identityType, String endpoint, VerificationReportRequest verificationReportRequest)
+      throws ApiException {
+    // verify the required parameter 'identityType' is set
+    if (identityType == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'identityType' when calling"
+              + " reportVerificationByIdentity");
+    }
     // verify the required parameter 'endpoint' is set
     if (endpoint == null) {
       throw new ApiException(
@@ -180,7 +196,10 @@ public class VerificationsReportServiceImpl
     }
 
     String localVarPath =
-        "/verification/v1/verifications/number/{endpoint}"
+        "/verification/v1/verifications/{identityType}/{endpoint}"
+            .replaceAll(
+                "\\{" + "identityType" + "\\}",
+                URLPathUtils.encodePathSegment(identityType.toString()))
             .replaceAll(
                 "\\{" + "endpoint" + "\\}", URLPathUtils.encodePathSegment(endpoint.toString()));
 
@@ -235,6 +254,14 @@ public class VerificationsReportServiceImpl
   }
 
   @Override
+  public VerificationReportResponseEmail reportEmailByIdentity(
+      EmailIdentity identity, VerificationReportRequestEmail parameters) {
+
+    return (VerificationReportResponseEmail)
+        reportVerificationByIdentity("email", identity.getEndpoint(), parameters);
+  }
+
+  @Override
   public VerificationReportResponseSms reportSmsById(
       String id, VerificationReportRequestSms parameters) {
 
@@ -262,9 +289,16 @@ public class VerificationsReportServiceImpl
     return (VerificationReportResponseWhatsApp) reportById(id, parameters);
   }
 
+  @Override
+  public VerificationReportResponseEmail reportEmailById(
+      String id, VerificationReportRequestEmail parameters) {
+
+    return (VerificationReportResponseEmail) reportById(id, parameters);
+  }
+
   private VerificationReportResponse reportByIdentity(
       NumberIdentity identity, VerificationReportRequest parameters) {
-    return reportVerificationByIdentity(identity.getEndpoint(), parameters);
+    return reportVerificationByIdentity("number", identity.getEndpoint(), parameters);
   }
 
   private VerificationReportResponse reportById(String id, VerificationReportRequest parameters) {

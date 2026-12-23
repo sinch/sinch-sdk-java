@@ -50,8 +50,8 @@ public interface ActiveNumberService {
    * <p>With this endpoint, you can deprovision the emergency address associated with this number.
    *
    * @param phoneNumber Output only. The phone number in
-   *     [E.164](https://community.sinch.com/t5/Glossary/E-164/ta-p/7537) format with leading
-   *     &#x60;+&#x60;. (required)
+   *     [E.164](https://support.sinch.com/hc/en-us/articles/52299961578771-E-164) format with
+   *     leading &#x60;+&#x60;. (required)
    * @throws ApiException if fails to make API call
    */
   void deprovisionEmergencyAddress(String phoneNumber) throws ApiException;
@@ -62,8 +62,8 @@ public interface ActiveNumberService {
    * <p>Retrieve a specific active phone number.
    *
    * @param phoneNumber Output only. The phone number in
-   *     [E.164](https://community.sinch.com/t5/Glossary/E-164/ta-p/7537) format with leading
-   *     &#x60;+&#x60;. (required)
+   *     [E.164](https://support.sinch.com/hc/en-us/articles/52299961578771-E-164) format with
+   *     leading &#x60;+&#x60;. (required)
    * @return ActiveNumber
    * @throws ApiException if fails to make API call
    */
@@ -75,8 +75,8 @@ public interface ActiveNumberService {
    * <p>With this endpoint, you can retrieve the emergency address associated with this number.
    *
    * @param phoneNumber Output only. The phone number in
-   *     [E.164](https://community.sinch.com/t5/Glossary/E-164/ta-p/7537) format with leading
-   *     &#x60;+&#x60;. (required)
+   *     [E.164](https://support.sinch.com/hc/en-us/articles/52299961578771-E-164) format with
+   *     leading &#x60;+&#x60;. (required)
    * @return EmergencyAddress
    * @throws ApiException if fails to make API call
    */
@@ -88,8 +88,8 @@ public interface ActiveNumberService {
    * <p>With this endpoint, you can provision an emergency address associated with this number.
    *
    * @param phoneNumber Output only. The phone number in
-   *     [E.164](https://community.sinch.com/t5/Glossary/E-164/ta-p/7537) format with leading
-   *     &#x60;+&#x60;. (required)
+   *     [E.164](https://support.sinch.com/hc/en-us/articles/52299961578771-E-164) format with
+   *     leading &#x60;+&#x60;. (required)
    * @param emergencyAddressRequest Request to provision an emergency address for a number.
    *     (optional)
    * @return EmergencyAddress
@@ -104,8 +104,8 @@ public interface ActiveNumberService {
    * <p>With this endpoint, you can cancel your subscription for a specific phone number.
    *
    * @param phoneNumber Output only. The phone number in
-   *     [E.164](https://community.sinch.com/t5/Glossary/E-164/ta-p/7537) format with leading
-   *     &#x60;+&#x60;. (required)
+   *     [E.164](https://support.sinch.com/hc/en-us/articles/52299961578771-E-164) format with
+   *     leading &#x60;+&#x60;. (required)
    * @return ActiveNumber
    * @throws ApiException if fails to make API call
    */
@@ -127,8 +127,8 @@ public interface ActiveNumberService {
    * empty configuration object, the request will fail.
    *
    * @param phoneNumber Output only. The phone number in
-   *     [E.164](https://community.sinch.com/t5/Glossary/E-164/ta-p/7537) format with leading
-   *     &#x60;+&#x60;. (required)
+   *     [E.164](https://support.sinch.com/hc/en-us/articles/52299961578771-E-164) format with
+   *     leading &#x60;+&#x60;. (required)
    * @param activeNumberUpdateRequest The number body to be updated. (optional)
    * @return ActiveNumber
    * @throws ApiException if fails to make API call
@@ -142,8 +142,8 @@ public interface ActiveNumberService {
    * <p>With this endpoint, you can validate the emergency address associated with this number.
    *
    * @param phoneNumber Output only. The phone number in
-   *     [E.164](https://community.sinch.com/t5/Glossary/E-164/ta-p/7537) format with leading
-   *     &#x60;+&#x60;. (required)
+   *     [E.164](https://support.sinch.com/hc/en-us/articles/52299961578771-E-164) format with
+   *     leading &#x60;+&#x60;. (required)
    * @param emergencyAddressRequest Request to validate an emergency address for a number.
    *     (optional)
    * @return ValidateAddressResponse

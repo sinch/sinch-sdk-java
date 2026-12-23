@@ -45,8 +45,10 @@ public interface BatchesService {
    * BatchSummary#getFailed()} and listed in the batch details.
    *
    * <p>Queued sessions are initiated asynchronously, paced according to {@link
-   * StartBatchRequest#getBatchOptions()}. The IDs of the individual call sessions are not part of
-   * the response: retrieve them with {@link #getDetails}.
+   * StartBatchRequest#getBatchOptions()}. A successful response means the batch was accepted and
+   * its sessions are queued, not that any call was placed: follow its progress with {@link #get}
+   * and {@link #getDetails}. The IDs of the individual call sessions are not part of the response:
+   * retrieve them with {@link #getDetails}.
    *
    * @param queryParameter (optional)
    * @param startBatchRequest The batch of call sessions to start (required)
@@ -94,8 +96,12 @@ public interface BatchesService {
   /**
    * Stop processing a batch of call sessions
    *
-   * <p>Prevents any queued calls in the batch from being initiated. Calls that are already in
-   * progress are not affected and continue until completion.
+   * <p>Despite its name, the batch isn't deleted: its summary and details stay available.
+   *
+   * <p>Sessions that are still queued are never initiated. They become <code>EXPIRED</code> and are
+   * counted in the summary's <code>expired</code> count, the same way as sessions that reach the
+   * batch TTL. The summary has no separate flag for a stopped batch. Calls that are already in
+   * progress aren't affected and continue until they end.
    *
    * @param batchId The ID of the batch, as returned by {@link #start} (required)
    * @return BatchStopResponse

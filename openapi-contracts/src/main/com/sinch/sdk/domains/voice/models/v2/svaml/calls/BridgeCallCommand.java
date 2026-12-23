@@ -25,6 +25,16 @@ public interface BridgeCallCommand extends SvamlCommand {
   String getBridgeName();
 
   /**
+   * Name of the call leg to add to the bridge, as set by <code>callName</code> in the <code>dial
+   * </code> command.
+   *
+   * <p>If omitted, the current call leg is added to the bridge.
+   *
+   * @return callName
+   */
+  String getCallName();
+
+  /**
    * Create a bridgeCall command joining the given bridge
    *
    * @param bridgeName see {@link #getBridgeName()}
@@ -54,6 +64,15 @@ public interface BridgeCallCommand extends SvamlCommand {
      * @see #getBridgeName
      */
     Builder setBridgeName(String bridgeName);
+
+    /**
+     * see getter
+     *
+     * @param callName see getter
+     * @return Current builder
+     * @see #getCallName
+     */
+    Builder setCallName(String callName);
 
     /**
      * Create instance

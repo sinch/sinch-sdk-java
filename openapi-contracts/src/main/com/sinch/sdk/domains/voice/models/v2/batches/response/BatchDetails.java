@@ -13,8 +13,9 @@ public interface BatchDetails {
   /**
    * Per-session details for the batch.
    *
-   * <p>Every session in the batch is returned, including <code>EXPIRED</code> and <code>FAILED
-   * </code> sessions.
+   * <p>Every session in the batch is returned, including <code>EXPIRED</code> sessions, which were
+   * never initiated because the batch TTL elapsed or the batch was stopped, and <code>FAILED</code>
+   * sessions, whose parameter set produced invalid commands.
    *
    * <p>Field is required
    *
