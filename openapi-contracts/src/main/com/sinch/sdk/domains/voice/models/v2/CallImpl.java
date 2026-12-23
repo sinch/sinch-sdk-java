@@ -10,6 +10,7 @@ import com.sinch.sdk.core.models.OptionalValue;
 import com.sinch.sdk.domains.voice.models.v2.destination.CallDestination;
 import com.sinch.sdk.domains.voice.models.v2.destination.CallOrigin;
 import java.time.Instant;
+import java.util.List;
 import java.util.Objects;
 
 @JsonPropertyOrder({
@@ -33,6 +34,7 @@ import java.util.Objects;
   CallImpl.JSON_PROPERTY_CALL_REASON,
   CallImpl.JSON_PROPERTY_ORIGINATION_TYPE,
   CallImpl.JSON_PROPERTY_CALL_RATE,
+  CallImpl.JSON_PROPERTY_CALL_HEADERS,
   CallImpl.JSON_PROPERTY_CALL_RESOURCE_URL
 })
 @JsonFilter("uninitializedFilter")
@@ -120,6 +122,10 @@ public class CallImpl implements Call {
 
   private OptionalValue<Money> callRate;
 
+  public static final String JSON_PROPERTY_CALL_HEADERS = "callHeaders";
+
+  private OptionalValue<List<ReceivedCallHeader>> callHeaders;
+
   public static final String JSON_PROPERTY_CALL_RESOURCE_URL = "callResourceUrl";
 
   private OptionalValue<String> callResourceUrl;
@@ -147,6 +153,7 @@ public class CallImpl implements Call {
       OptionalValue<CallReason> callReason,
       OptionalValue<OriginationType> originationType,
       OptionalValue<Money> callRate,
+      OptionalValue<List<ReceivedCallHeader>> callHeaders,
       OptionalValue<String> callResourceUrl) {
     this.callId = callId;
     this.projectId = projectId;
@@ -168,6 +175,7 @@ public class CallImpl implements Call {
     this.callReason = callReason;
     this.originationType = originationType;
     this.callRate = callRate;
+    this.callHeaders = callHeaders;
     this.callResourceUrl = callResourceUrl;
   }
 
@@ -392,6 +400,17 @@ public class CallImpl implements Call {
   }
 
   @JsonIgnore
+  public List<ReceivedCallHeader> getCallHeaders() {
+    return callHeaders.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_CALL_HEADERS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OptionalValue<List<ReceivedCallHeader>> callHeaders() {
+    return callHeaders;
+  }
+
+  @JsonIgnore
   public String getCallResourceUrl() {
     return callResourceUrl.orElse(null);
   }
@@ -432,6 +451,7 @@ public class CallImpl implements Call {
         && Objects.equals(this.callReason, call.callReason)
         && Objects.equals(this.originationType, call.originationType)
         && Objects.equals(this.callRate, call.callRate)
+        && Objects.equals(this.callHeaders, call.callHeaders)
         && Objects.equals(this.callResourceUrl, call.callResourceUrl);
   }
 
@@ -458,6 +478,7 @@ public class CallImpl implements Call {
         callReason,
         originationType,
         callRate,
+        callHeaders,
         callResourceUrl);
   }
 
@@ -487,6 +508,7 @@ public class CallImpl implements Call {
     sb.append("    callReason: ").append(toIndentedString(callReason)).append("\n");
     sb.append("    originationType: ").append(toIndentedString(originationType)).append("\n");
     sb.append("    callRate: ").append(toIndentedString(callRate)).append("\n");
+    sb.append("    callHeaders: ").append(toIndentedString(callHeaders)).append("\n");
     sb.append("    callResourceUrl: ").append(toIndentedString(callResourceUrl)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -524,6 +546,7 @@ public class CallImpl implements Call {
     OptionalValue<CallReason> callReason = OptionalValue.empty();
     OptionalValue<OriginationType> originationType = OptionalValue.empty();
     OptionalValue<Money> callRate = OptionalValue.empty();
+    OptionalValue<List<ReceivedCallHeader>> callHeaders = OptionalValue.empty();
     OptionalValue<String> callResourceUrl = OptionalValue.empty();
 
     @JsonProperty(value = JSON_PROPERTY_CALL_ID, required = true)
@@ -646,6 +669,12 @@ public class CallImpl implements Call {
       return this;
     }
 
+    @JsonProperty(JSON_PROPERTY_CALL_HEADERS)
+    public Builder setCallHeaders(List<ReceivedCallHeader> callHeaders) {
+      this.callHeaders = OptionalValue.of(callHeaders);
+      return this;
+    }
+
     @JsonProperty(value = JSON_PROPERTY_CALL_RESOURCE_URL, required = true)
     public Builder setCallResourceUrl(String callResourceUrl) {
       this.callResourceUrl = OptionalValue.of(callResourceUrl);
@@ -674,6 +703,7 @@ public class CallImpl implements Call {
           callReason,
           originationType,
           callRate,
+          callHeaders,
           callResourceUrl);
     }
   }

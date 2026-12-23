@@ -35,6 +35,16 @@
         "currencyCode": "USD",
         "amount": "0.0123"
       },
+      "callHeaders": [
+        {
+          "key": "X-Correlation-Id",
+          "value": "12345"
+        },
+        {
+          "key": "X-Customer-Tier",
+          "value": "gold"
+        }
+      ],
       "callResourceUrl": "https://voice.api.sinch.com/v2/projects/5c5bf2b1-35ae-4825-ab89-457e07bb60e6/calls/01ARZ3NDEKTSV4RRFFQ69G5FAA"
     },
     {

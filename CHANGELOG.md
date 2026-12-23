@@ -54,6 +54,7 @@ All notable changes to the **Sinch Java SDK** are documented in this file.
 - **[doc]** Getting-started: `validateCall` in place of `validate`; recording tutorial uses `RecordingDestination`
 - **[feature]** V2 `CallResult`: new `NOT_ANSWERED` and `CANCELLED` values, now returned by the API
 - **[deprecation notice]** V2 `CallResult`: `NO_ANSWER` and `CANCEL` are deprecated, no longer returned
+- **[feature]** V2 `Call`: new `callHeaders` field, the custom SIP headers of an inbound SIP call
 
 ## v2.5.0 - 2026-11-19
 
